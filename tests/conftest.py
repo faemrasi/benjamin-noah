@@ -47,3 +47,22 @@ def make_page(browser):
         pg = ctx.new_page(); pg.set_default_timeout(5000); return pg
     yield _mk
     for c in ctxs: c.close()
+
+FORCE8 = "Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});"
+def fake_now(iso, corre=False):
+    """Relógio falso: Date() sem argumentos devolve `iso` (andando em tempo real se corre=True)."""
+    if corre:
+        return f"(()=>{{const R=Date,T=R.parse('{iso}'),S=R.now();window.Date=class extends R{{constructor(...a){{a.length?super(...a):super(T+R.now()-S)}}static now(){{return T+R.now()-S}}}}}})();"
+    return f"(()=>{{const R=Date,T=R.parse('{iso}');window.Date=class extends R{{constructor(...a){{a.length?super(...a):super(T)}}static now(){{return T}}}}}})();"
+
+@pytest.fixture
+def aberto(make_page, site_url):
+    """Abre o convite pulando o envelope. Devolve a página já com body[data-aberto]."""
+    def _a(w=390, h=844, init="", pular=True, espera=300, **kw):
+        pg = make_page(w, h, **kw); pg.errs = []
+        pg.on("pageerror", lambda e: pg.errs.append(str(e)))
+        pg.add_init_script(FORCE8 + init); pg.goto(site_url); pg.wait_for_function("window.BN && BN.Abertura")
+        if pular:
+            pg.click("#pular"); pg.wait_for_function("document.body.hasAttribute('data-aberto')", timeout=9000); pg.wait_for_timeout(espera)
+        return pg
+    return _a

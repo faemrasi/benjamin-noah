@@ -10,11 +10,6 @@ var MEL = [ /* [tempo, nota MIDI, duração em tempos] — melodia de ninar em R
 var ARP = [0,2,1,2,0,2,1,2];
 var hz = function(m){ return 440 * Math.pow(2, (m - 69) / 12); };
 
-function ruido(ctx, seg){ /* ruído determinístico (LCG) */
-  var n = Math.floor(ctx.sampleRate * seg), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), s = 12345;
-  for (var i = 0; i < n; i++) { s = (s * 1664525 + 1013904223) >>> 0; d[i] = s / 2147483648 - 1; }
-  return b;
-}
 function reverb(ctx){
   var seg = 2.4, n = Math.floor(ctx.sampleRate * seg), b = ctx.createBuffer(2, n, ctx.sampleRate), s = 987654321;
   for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); for (var i = 0; i < n; i++) { s = (s * 1664525 + 1013904223) >>> 0; d[i] = (s / 2147483648 - 1) * Math.pow(1 - i / n, 2.6); } }
@@ -27,7 +22,7 @@ function montar(ctx){
   sh.curve = c; /* limitador suave final: nunca passa de ±0,9 */
   wet.gain.value = .3; bus.connect(comp); bus.connect(wet); wet.connect(cv); cv.connect(comp); comp.connect(master); master.connect(sh); sh.connect(ctx.destination);
   master.gain.value = .0001;
-  return { bus: bus, master: master, ruido: ruido(ctx, 1) };
+  return { bus: bus, master: master };
 }
 function osc(ctx, tipo, f, t, dur){ var o = ctx.createOscillator(); o.type = tipo; o.frequency.value = f; o.start(t); o.stop(t + dur); return o; }
 function env(ctx, dest, t, a, pico, dec, fim){ var g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(pico, t + a);
@@ -51,28 +46,13 @@ function compasso(ctx, bus, i, t){
   for (var j = 0; j < 8; j++) celesta(ctx, bus, CHORD[k][ARP[j]] + 24, t + j * BEAT / 2, j % 2 ? .045 : .07);
   if (i >= 2) MEL[k].forEach(function(n){ melodia(ctx, bus, n[1], t + n[0] * BEAT, n[2]); });
 }
-/* efeitos curtos */
-var SFX = {
-  tap: function(c, b, t, r){ var o = osc(c, 'sine', 1300, t, .09); o.frequency.exponentialRampToValueAtTime(650, t + .07); o.connect(env(c, b, t, .004, .14, 0, .09)); },
-  bip: function(c, b, t){ osc(c, 'sine', 880, t, .12).connect(env(c, b, t, .005, .13, 0, .11)); },
-  boot: function(c, b, t){ [[660,0],[990,.11],[1320,.22]].forEach(function(p){ osc(c, 'sine', p[0], t + p[1], .14).connect(env(c, b, t + p[1], .005, .11, 0, .13)); }); },
-  trinco: function(c, b, t, r){ var n = c.createBufferSource(), bp = c.createBiquadFilter(); n.buffer = r; bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 4;
-    n.connect(bp); bp.connect(env(c, b, t, .002, .35, 0, .08)); n.start(t); n.stop(t + .1);
-    var o = osc(c, 'sine', 150, t, .22); o.frequency.exponentialRampToValueAtTime(60, t + .18); o.connect(env(c, b, t, .004, .4, 0, .2)); },
-  iris: function(c, b, t){ var lp = c.createBiquadFilter(), o = osc(c, 'sawtooth', 220, t, 1), o2 = osc(c, 'sine', 440, t, 1); lp.type = 'lowpass'; lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(3200, t + .85);
-    o.frequency.exponentialRampToValueAtTime(440, t + .9); o2.frequency.exponentialRampToValueAtTime(880, t + .9); var g = env(c, b, t, .25, .09, 0, .95); lp.connect(g); o.connect(lp); o2.connect(lp); },
-  whoosh: function(c, b, t, r){ var n = c.createBufferSource(), bp = c.createBiquadFilter(); n.buffer = r; bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(2600, t + .6);
-    n.connect(bp); bp.connect(env(c, b, t, .22, .2, 0, .75)); n.start(t); n.stop(t + .8); }
-};
-
 var S = { ctx: 0, g: 0, ativo: false, pausado: false, bloqueado: false, timer: 0, prox: 0, i: 0 };
 function pref(){ return BN.store.get('bn.som', 'off') === 'on'; }
 function ui(){
   var on = BN.Som.estado() === 'tocando';
   [].forEach.call(document.querySelectorAll('[data-som]'), function(b){
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? 'Desligar som' : (S.bloqueado ? 'Ativar som' : 'Ligar som'));
-    var l = b.querySelector('.mlbl'); if (l) l.textContent = on ? 'Som ligado' : (S.bloqueado ? 'Toque para ativar' : 'Som desligado');
+    b.setAttribute('aria-label', on ? 'Desligar música' : (S.bloqueado ? 'Tocar para ativar a música' : 'Ligar música'));
   });
 }
 function laco(){
@@ -109,10 +89,6 @@ BN.Som = {
       return BN.Som.estado(); });
   },
   desligar: function(){ parar(); BN.store.set('bn.som', 'off'); ui(); },
-  sfx: function(nome){
-    if (BN.Som.estado() !== 'tocando' || !S.ctx || !SFX[nome]) return;
-    try { SFX[nome](S.ctx, S.g.bus, S.ctx.currentTime + .01, S.g.ruido); } catch (e) {}
-  },
   /* renderização offline (teste e trilha de demonstração): devolve WAV 16 bits estéreo em base64 */
   offline: function(sr, compassos){
     sr = sr || 44100; compassos = compassos || 14;

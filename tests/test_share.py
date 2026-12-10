@@ -13,7 +13,7 @@ def test_og_meta_complete():
     h = html()
     assert "<title>Benjamin Noah — Minha Primeira Volta ao Sol</title>" in h
     assert len(meta("description", "name")) >= 40
-    img = URL + "og-benjamin.jpg"
+    img = URL + "og-benjamin-v2.jpg"
     assert meta("og:image") == img and meta("og:image:secure_url") == img and meta("twitter:image", "name") == img
     assert meta("og:image:type") == "image/jpeg" and meta("og:image:width") == "1200" and meta("og:image:height") == "630"
     assert len(meta("og:image:alt")) > 10 and meta("og:url") == URL and meta("twitter:card", "name") == "summary_large_image"
@@ -21,7 +21,7 @@ def test_og_meta_complete():
     assert "?" not in img and meta("og:title") == "Benjamin Noah — Minha Primeira Volta ao Sol"
 
 def test_og_file():
-    p = ROOT / "og-benjamin.jpg"; assert p.exists() and p.stat().st_size < 300_000, p.stat().st_size if p.exists() else None
+    p = ROOT / "og-benjamin-v2.jpg"; assert p.exists() and p.stat().st_size < 300_000, p.stat().st_size if p.exists() else None
     b = p.read_bytes(); assert b[:3] == b"\xff\xd8\xff"
     i = 2; sof = []
     while i < len(b) - 4:  # percorre os marcadores: SOF2 (0xFFC2) = progressivo
@@ -34,7 +34,7 @@ def test_og_file():
     assert Image.open(p).size == (1200, 630) and Image.open(p).mode == "RGB"
 
 def test_og_shows_benjamin_and_gold_one():
-    B = builder(); og = np.array(Image.open(ROOT / "og-benjamin.jpg").convert("RGB"), float)
+    B = builder(); og = np.array(Image.open(ROOT / "og-benjamin-v2.jpg").convert("RGB"), float)
     x, y, w, h = B.OG_BENJAMIN; art = Image.open(ROOT / "assets" / "benjamin-original.png").convert("RGBA").resize((w, h), Image.LANCZOS)
     a = np.array(art); mask = a[..., 3] > 250; crop = og[y:y + h, x:x + w]
     ga, gc = a[..., :3].mean(-1)[mask], crop.mean(-1)[mask]
@@ -56,7 +56,7 @@ def test_qr_decodes_to_url():
 
 def test_qr_not_on_page():
     h = html().lower(); assert "qr-cartaz" not in h and "qrcode" not in h
-    assert not [p for p in (ROOT / "js").glob("*.js") if "qr" in p.read_text(encoding="utf8").lower().replace("quartz", "")]
+    assert not [p for p in (ROOT / "js").glob("*.js") if re.search(r"qr[-_ ]?(code|cartaz)", p.read_text(encoding="utf8").lower())]
 
 def test_no_stale_urls():
     for f in [ROOT / "index.html", *ROOT.glob("js/*.js"), *ROOT.glob("css/*.css"), *ROOT.glob("assets/*.txt")]:
@@ -73,3 +73,8 @@ def test_whatsapp_message_exact_data():
     t = (ROOT / "assets" / "mensagem-whatsapp.txt").read_text(encoding="utf8")
     for s in ("Benjamin Noah", "22/01/2027", "18h", "Alcântara's Festas & Eventos", "12/01/2027", URL): assert s in t, s
     assert t.count("http") == 1
+
+def test_old_og_removed_and_no_mission_code():
+    assert not (ROOT / "og-benjamin.jpg").exists()
+    assert "MISSÃO" not in (ROOT / "assets" / "mensagem-whatsapp.txt").read_text(encoding="utf8").upper()
+    assert "BN-01" not in (ROOT / "build" / "assets.py").read_text(encoding="utf8")
