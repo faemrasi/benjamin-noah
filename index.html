@@ -74,7 +74,28 @@
     <div class="stage">
       <div class="halo" aria-hidden="true"></div>
       <div class="flutua"><img id="benjamin" src="assets/benjamin.webp" width="1285" height="1224" alt="Benjamin Noah vestido de astronauta, flutuando e sorrindo" decoding="async"></div>
-      <svg id="um" viewBox="0 0 120 180" role="img" aria-label="Número 1 dourado"></svg>
+      <svg id="um" viewBox="0 0 120 180" role="img" aria-label="Número 1 dourado" focusable="false">
+        <defs>
+          <path id="f1" d="M30 66 L60 40 L60 22 L88 22 L88 154 L60 154 L60 70 L30 90 Z"/>
+          <linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF1BD"/><stop offset=".28" stop-color="#FFC83D"/>
+            <stop offset=".62" stop-color="#E5A21F"/><stop offset="1" stop-color="#B8801A"/>
+          </linearGradient>
+          <linearGradient id="gOuroBorda" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF5DC"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#B8801A"/>
+          </linearGradient>
+          <linearGradient id="gBrilho" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="cp1"><use href="#f1"/></clipPath>
+        </defs>
+        <use class="ext" href="#f1" x="1" y="1.2"/><use class="ext" href="#f1" x="2" y="2.4"/><use class="ext" href="#f1" x="3" y="3.6"/>
+        <use class="ext" href="#f1" x="4" y="4.8"/><use class="ext" href="#f1" x="5" y="6"/><use class="ext" href="#f1" x="6" y="7.2"/>
+        <use class="ext" href="#f1" x="7" y="8.4"/><use class="ext e-fim" href="#f1" x="8" y="9.6"/>
+        <use href="#f1" fill="url(#gOuro)" stroke="url(#gOuroBorda)" stroke-width="3" stroke-linejoin="round"/>
+        <g clip-path="url(#cp1)"><path d="M40 28 L56 28 L40 160 L24 160 Z" fill="#fff" opacity=".18"/>
+          <rect class="brilho" x="-30" y="0" width="30" height="180" fill="url(#gBrilho)" transform="skewX(-18)"/></g>
+      </svg>
     </div>
     <h1 id="nome" class="nome">Benjamin Noah</h1>
     <p class="tagline">Minha primeira volta ao Sol</p>

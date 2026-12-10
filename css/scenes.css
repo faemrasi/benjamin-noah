@@ -1,1 +1,18 @@
-/* scenes — preenchido nas próximas tarefas */
+/* scenes — capítulo 1 */
+#cap1{overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s-5,24px) var(--s-4,16px);gap:12px}
+.cap-n{color:var(--c-ouro-claro);letter-spacing:.14em;font-size:.78rem;margin:0}
+.stage{position:relative;width:min(78vw,46svh,440px);aspect-ratio:1285/1224}
+.stage img{display:block;width:100%;height:auto;position:relative;z-index:2}
+.flutua{position:relative;z-index:2;animation:flutua 7s ease-in-out infinite;will-change:transform}
+@keyframes flutua{0%,100%{transform:translate(0,0) rotate(-1.6deg)}33%{transform:translate(4px,-12px) rotate(1deg)}66%{transform:translate(-5px,-5px) rotate(-.4deg)}}
+.halo{position:absolute;inset:-14%;border-radius:50%;z-index:1;background:radial-gradient(circle,rgba(255,200,61,.34) 0%,rgba(36,101,206,.28) 42%,transparent 70%);animation:halo 6s ease-in-out infinite}
+@keyframes halo{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+#um{position:absolute;z-index:3;right:-6%;bottom:-4%;width:34%;height:auto;overflow:visible;filter:none;animation:flutua 8s ease-in-out -2s infinite;will-change:transform}
+#um .ext{fill:#8a5d12}#um .e-fim{fill:#5e3d08}
+#um .brilho{animation:brilho 4.8s ease-in-out infinite}
+@keyframes brilho{0%,55%{transform:skewX(-18deg) translateX(-40px);opacity:0}65%{opacity:1}100%{transform:skewX(-18deg) translateX(190px);opacity:0}}
+.nome{font-family:'Fredoka',var(--f-texto),sans-serif;font-weight:700;font-size:clamp(2.7rem,12.5vw,5.4rem);line-height:1;margin:6px 0 0;color:#FFC83D;-webkit-text-stroke:5px #10265C;paint-order:stroke fill;text-shadow:0 2px 0 #B8801A,0 5px 0 #8a5d12,0 10px 22px rgba(0,0,0,.55),0 0 28px rgba(255,200,61,.35)}
+.tagline{font-family:var(--f-tech),sans-serif;color:var(--c-lunar);font-size:clamp(1rem,4.4vw,1.5rem);letter-spacing:.06em;margin:0}
+.chamada{color:var(--c-ouro-claro);font-size:clamp(.95rem,4vw,1.2rem);margin:4px 0 0;font-weight:700}
+@media (prefers-reduced-motion:reduce){.flutua,#um,.halo,#um .brilho{animation:none}}
+#page{position:relative;z-index:5}
