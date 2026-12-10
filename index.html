@@ -38,8 +38,9 @@
 <script>document.documentElement.className='js';setTimeout(function(){if(!(window.BN&&BN.Abertura)&&!document.body.hasAttribute('data-aberto')){document.documentElement.className+=' safe';var pg=document.getElementById('page');if(pg)pg.removeAttribute('aria-hidden')}},window.__safeMs||7000);</script>
 </head>
 <body>
+<div id="fundo" aria-hidden="true"><i class="neb n1" data-p=".03"></i><i class="neb n2" data-p=".05"></i><i class="neb n3" data-p=".04"></i></div>
 <canvas id="sky" aria-hidden="true"></canvas>
-<div id="fundo" aria-hidden="true"><i class="planeta p1"></i><i class="planeta p2"></i></div>
+<div id="orbes" aria-hidden="true"><i class="planeta p1" data-p=".10"><b class="bola"></b></i><i class="planeta p2" data-p=".07"><b class="anel"></b><b class="bola"></b><b class="anel f"></b></i><i class="planeta p3" data-p=".05"><b class="bola"></b></i></div>
 
 <div id="intro" role="dialog" aria-modal="true" aria-label="Convite do Benjamin Noah">
   <button id="pular" type="button">Pular</button>
@@ -56,41 +57,62 @@
 </div>
 <button id="som" class="chip-som" data-som type="button" aria-pressed="false" aria-label="Ligar música"></button>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="e4" viewBox="0 0 24 24"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12C7.4 11.1 11.1 7.4 12 0z"/></symbol></defs></svg>
 <main id="page" aria-hidden="true">
   <section id="volta" aria-label="Minha primeira volta ao Sol">
     <div id="orbita" role="img" aria-label="A Terra dá uma volta completa em torno do Sol: 12 meses, 365 dias — o primeiro ano do Benjamin">
       <svg viewBox="0 0 360 256" aria-hidden="true" focusable="false">
         <defs>
-          <radialGradient id="gSol"><stop offset="0" stop-color="#FFF5DC"/><stop offset=".35" stop-color="#FFC83D"/><stop offset="1" stop-color="#E5A21F"/></radialGradient>
-          <radialGradient id="gHalo"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
-          <radialGradient id="gTerra" cx=".35" cy=".3"><stop offset="0" stop-color="#7FA6E8"/><stop offset=".7" stop-color="#2465CE"/><stop offset="1" stop-color="#10265C"/></radialGradient>
+          <radialGradient id="gSol"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".3" stop-color="#FFE08A"/><stop offset=".62" stop-color="#FFC83D"/><stop offset="1" stop-color="#E5951A"/></radialGradient>
+          <radialGradient id="gHalo"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset=".45" stop-color="#FFC83D" stop-opacity=".18"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gTerra" cx=".34" cy=".3"><stop offset="0" stop-color="#9CC0F5"/><stop offset=".55" stop-color="#2465CE"/><stop offset="1" stop-color="#10265C"/></radialGradient>
+          <radialGradient id="gAtm"><stop offset=".55" stop-color="#7FA6E8" stop-opacity=".5"/><stop offset="1" stop-color="#7FA6E8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gSombraT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#030718" stop-opacity=".78"/><stop offset=".55" stop-color="#030718" stop-opacity=".2"/><stop offset="1" stop-color="#030718" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gRaio" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></linearGradient>
+          <path id="raio" d="M-3 -24 L0 -60 L3 -24Z" fill="url(#gRaio)"/><path id="raio2" d="M-2.2 -24 L0 -44 L2.2 -24Z" fill="url(#gRaio)"/>
+          <clipPath id="cpS"><circle cx="180" cy="110" r="20"/></clipPath>
+          <clipPath id="cpT"><circle r="10.5"/></clipPath>
         </defs>
         <path id="trilha" d="M180 28 A150 100 0 1 1 180 228 A150 100 0 1 1 180 28"/>
+        <path id="rastro-g" d="M180 28 A150 100 0 1 1 180 228 A150 100 0 1 1 180 28"/>
         <path id="rastro" d="M180 28 A150 100 0 1 1 180 228 A150 100 0 1 1 180 28"/>
-        <g class="meses"><g class="mes"><circle cx="255.0" cy="41.4" r="3"/><text x="262.5" y="30.1" text-anchor="middle" dominant-baseline="central">1</text></g><g class="mes"><circle cx="309.9" cy="78.0" r="3"/><text x="322.9" y="71.5" text-anchor="middle" dominant-baseline="central">2</text></g><g class="mes"><circle cx="330.0" cy="128.0" r="3"/><text x="345.0" y="128.0" text-anchor="middle" dominant-baseline="central">3</text></g><g class="mes"><circle cx="309.9" cy="178.0" r="3"/><text x="322.9" y="184.5" text-anchor="middle" dominant-baseline="central">4</text></g><g class="mes"><circle cx="255.0" cy="214.6" r="3"/><text x="262.5" y="225.9" text-anchor="middle" dominant-baseline="central">5</text></g><g class="mes"><circle cx="180.0" cy="228.0" r="3"/><text x="180.0" y="241.0" text-anchor="middle" dominant-baseline="central">6</text></g><g class="mes"><circle cx="105.0" cy="214.6" r="3"/><text x="97.5" y="225.9" text-anchor="middle" dominant-baseline="central">7</text></g><g class="mes"><circle cx="50.1" cy="178.0" r="3"/><text x="37.1" y="184.5" text-anchor="middle" dominant-baseline="central">8</text></g><g class="mes"><circle cx="30.0" cy="128.0" r="3"/><text x="15.0" y="128.0" text-anchor="middle" dominant-baseline="central">9</text></g><g class="mes"><circle cx="50.1" cy="78.0" r="3"/><text x="37.1" y="71.5" text-anchor="middle" dominant-baseline="central">10</text></g><g class="mes"><circle cx="105.0" cy="41.4" r="3"/><text x="97.5" y="30.1" text-anchor="middle" dominant-baseline="central">11</text></g><g class="mes"><circle cx="180.0" cy="28.0" r="3"/><text x="180.0" y="15.0" text-anchor="middle" dominant-baseline="central">12</text></g></g>
-        <circle cx="180" cy="128" r="54" fill="url(#gHalo)"/>
+        <g class="meses"><g class="mes"><circle class="aro" cx="255.0" cy="41.4" r="7"/><circle class="ponto" cx="255.0" cy="41.4" r="3.2"/><text x="262.5" y="30.1" text-anchor="middle" dominant-baseline="central">1</text></g><g class="mes"><circle class="aro" cx="309.9" cy="78.0" r="7"/><circle class="ponto" cx="309.9" cy="78.0" r="3.2"/><text x="322.9" y="71.5" text-anchor="middle" dominant-baseline="central">2</text></g><g class="mes"><circle class="aro" cx="330.0" cy="128.0" r="7"/><circle class="ponto" cx="330.0" cy="128.0" r="3.2"/><text x="345.0" y="128.0" text-anchor="middle" dominant-baseline="central">3</text></g><g class="mes"><circle class="aro" cx="309.9" cy="178.0" r="7"/><circle class="ponto" cx="309.9" cy="178.0" r="3.2"/><text x="322.9" y="184.5" text-anchor="middle" dominant-baseline="central">4</text></g><g class="mes"><circle class="aro" cx="255.0" cy="214.6" r="7"/><circle class="ponto" cx="255.0" cy="214.6" r="3.2"/><text x="262.5" y="225.9" text-anchor="middle" dominant-baseline="central">5</text></g><g class="mes"><circle class="aro" cx="180.0" cy="228.0" r="7"/><circle class="ponto" cx="180.0" cy="228.0" r="3.2"/><text x="180.0" y="241.0" text-anchor="middle" dominant-baseline="central">6</text></g><g class="mes"><circle class="aro" cx="105.0" cy="214.6" r="7"/><circle class="ponto" cx="105.0" cy="214.6" r="3.2"/><text x="97.5" y="225.9" text-anchor="middle" dominant-baseline="central">7</text></g><g class="mes"><circle class="aro" cx="50.1" cy="178.0" r="7"/><circle class="ponto" cx="50.1" cy="178.0" r="3.2"/><text x="37.1" y="184.5" text-anchor="middle" dominant-baseline="central">8</text></g><g class="mes"><circle class="aro" cx="30.0" cy="128.0" r="7"/><circle class="ponto" cx="30.0" cy="128.0" r="3.2"/><text x="15.0" y="128.0" text-anchor="middle" dominant-baseline="central">9</text></g><g class="mes"><circle class="aro" cx="50.1" cy="78.0" r="7"/><circle class="ponto" cx="50.1" cy="78.0" r="3.2"/><text x="37.1" y="71.5" text-anchor="middle" dominant-baseline="central">10</text></g><g class="mes"><circle class="aro" cx="105.0" cy="41.4" r="7"/><circle class="ponto" cx="105.0" cy="41.4" r="3.2"/><text x="97.5" y="30.1" text-anchor="middle" dominant-baseline="central">11</text></g><g class="mes"><circle class="aro" cx="180.0" cy="28.0" r="7"/><circle class="ponto" cx="180.0" cy="28.0" r="3.2"/><text x="180.0" y="15.0" text-anchor="middle" dominant-baseline="central">12</text></g></g>
+        <circle class="halo" cx="180" cy="110" r="62" fill="url(#gHalo)"/>
+        <g class="raios"><use href="#raio" transform="translate(180 110) rotate(0.0)"/><use href="#raio2" transform="translate(180 110) rotate(22.5)"/><use href="#raio" transform="translate(180 110) rotate(45.0)"/><use href="#raio2" transform="translate(180 110) rotate(67.5)"/><use href="#raio" transform="translate(180 110) rotate(90.0)"/><use href="#raio2" transform="translate(180 110) rotate(112.5)"/><use href="#raio" transform="translate(180 110) rotate(135.0)"/><use href="#raio2" transform="translate(180 110) rotate(157.5)"/><use href="#raio" transform="translate(180 110) rotate(180.0)"/><use href="#raio2" transform="translate(180 110) rotate(202.5)"/><use href="#raio" transform="translate(180 110) rotate(225.0)"/><use href="#raio2" transform="translate(180 110) rotate(247.5)"/><use href="#raio" transform="translate(180 110) rotate(270.0)"/><use href="#raio2" transform="translate(180 110) rotate(292.5)"/><use href="#raio" transform="translate(180 110) rotate(315.0)"/><use href="#raio2" transform="translate(180 110) rotate(337.5)"/></g>
         <circle cx="180" cy="110" r="20" fill="url(#gSol)"/>
-        <g id="terra" style="transform:translate(180px,28px)"><circle r="10" fill="url(#gTerra)"/><path class="cont" d="M-5 -4c3-2 6 0 6 3s-3 3-5 2-2-3-1-5zM2 4c2-1 4 0 3 2s-3 2-3 0z"/></g>
+        <g clip-path="url(#cpS)"><ellipse cx="173" cy="104" rx="5" ry="3" fill="#E5951A" opacity=".28"/><ellipse cx="188" cy="116" rx="4" ry="2.4" fill="#E5951A" opacity=".24"/><ellipse cx="176" cy="94" rx="9" ry="3" fill="#fff" opacity=".28"/></g>
+        <circle cx="180" cy="110" r="20" fill="none" stroke="#FFF5DC" stroke-opacity=".55" stroke-width=".9"/>
+        <g id="terra" style="transform:translate(180px,28px)"><circle r="19" fill="url(#gAtm)"/><circle r="10.5" fill="url(#gTerra)"/><g clip-path="url(#cpT)"><path class="cont" d="M-6.5 -4c3-3 7-1 7 2.4s-3.5 3.4-5.6 2.4-2.6-3.4-1.4-4.8zM2.2 3.4c2.4-1.2 4.8 0 3.6 2.4s-3.6 2.4-3.6 0zM-1 -9c2-.6 4 .4 3 1.8s-3 .4-3-1.8z"/><circle id="sombraT" r="10.5" fill="url(#gSombraT)"/></g><circle r="10.5" fill="none" stroke="#B8D2FF" stroke-opacity=".6" stroke-width="1"/><ellipse cx="-3.6" cy="-4.2" rx="3" ry="1.7" fill="#fff" opacity=".34" transform="rotate(-35 -3.6 -4.2)"/></g>
       </svg>
-      <p id="contador" aria-hidden="true"><b id="dia">365</b> <span>dias</span><br><span id="meses">12 meses</span></p>
+      <p id="contador" aria-hidden="true"><b id="dia">365</b><span class="u">dias</span><span id="meses">12 meses</span></p>
+      <div id="celebra" aria-hidden="true"></div>
     </div>
     <p id="frase">Minha primeira volta ao Sol</p>
   </section>
-
   <section id="benjamin-sec" aria-labelledby="nome">
-    <h1 id="nome" class="nome">Benjamin Noah</h1>
+    <div class="titulo-nome">
+      <svg class="spk t1" aria-hidden="true" focusable="false"><use href="#e4"/></svg><h1 id="nome" class="nome" data-t="Benjamin Noah">Benjamin Noah</h1><svg class="spk t2" aria-hidden="true" focusable="false"><use href="#e4"/></svg>
+    </div>
+    <p class="aninho"><svg class="spk pq" aria-hidden="true" focusable="false"><use href="#e4"/></svg>1 aninho<svg class="spk pq" aria-hidden="true" focusable="false"><use href="#e4"/></svg></p>
     <div class="stage">
+      <i class="luz" aria-hidden="true"></i>
+      <i class="mini pm1 tom-azul" aria-hidden="true"><b class="anel"></b><b class="bola"></b><b class="anel f"></b></i>
+      <i class="mini pm2 tom-ouro" aria-hidden="true"><b class="bola"></b></i>
+      <svg class="spk s1" aria-hidden="true" focusable="false"><use href="#e4"/></svg><svg class="spk s2" aria-hidden="true" focusable="false"><use href="#e4"/></svg><svg class="spk s3" aria-hidden="true" focusable="false"><use href="#e4"/></svg><svg class="spk s4" aria-hidden="true" focusable="false"><use href="#e4"/></svg>
       <div class="flutua">
         <img id="benjamin" src="assets/benjamin.webp" width="1285" height="1224" alt="Benjamin Noah vestido de astronauta, flutuando e sorrindo" decoding="async">
         <svg id="um" viewBox="0 0 120 180" role="img" aria-label="Número 1 dourado" focusable="false">
         <defs>
           <path id="f1" d="M30 66 L60 40 L60 22 L88 22 L88 154 L60 154 L60 70 L30 90 Z"/>
           <linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFF1BD"/><stop offset=".28" stop-color="#FFC83D"/>
-            <stop offset=".62" stop-color="#E5A21F"/><stop offset="1" stop-color="#B8801A"/>
+            <stop offset="0" stop-color="#FFF6CF"/><stop offset=".22" stop-color="#FFD966"/><stop offset=".5" stop-color="#FFC83D"/>
+            <stop offset=".78" stop-color="#E5A21F"/><stop offset="1" stop-color="#B8801A"/>
           </linearGradient>
           <linearGradient id="gOuroBorda" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#FFF5DC"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#B8801A"/>
+          </linearGradient>
+          <linearGradient id="gBrilho" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
           </linearGradient>
           <clipPath id="cp1"><use href="#f1"/></clipPath>
         </defs>
@@ -98,28 +120,31 @@
         <use class="ext" href="#f1" x="4" y="4.8"/><use class="ext" href="#f1" x="5" y="6"/><use class="ext" href="#f1" x="6" y="7.2"/>
         <use class="ext" href="#f1" x="7" y="8.4"/><use class="ext e-fim" href="#f1" x="8" y="9.6"/>
         <use href="#f1" fill="url(#gOuro)" stroke="url(#gOuroBorda)" stroke-width="3" stroke-linejoin="round"/>
-        <g clip-path="url(#cp1)"><path d="M40 28 L56 28 L40 160 L24 160 Z" fill="#fff" opacity=".18"/></g>
+        <g clip-path="url(#cp1)"><path d="M40 28 L56 28 L40 160 L24 160 Z" fill="#fff" opacity=".2"/><path d="M62 28 L66 28 L66 150 L62 150 Z" fill="#fff" opacity=".16"/><path d="M82 30 L88 30 L88 150 L82 150 Z" fill="#B8801A" opacity=".28"/>
+          <rect class="brilho" x="-40" y="0" width="34" height="180" fill="url(#gBrilho)" transform="skewX(-18)"/></g>
+        <use class="fa" href="#e4" x="74" y="8" width="24" height="24" fill="#FFF5DC"/>
       </svg>
       </div>
     </div>
-    <p class="msg">Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo. Agora, nosso pequeno astronauta está completando sua primeira volta ao Sol, e você é nosso convidado especial para celebrar essa missão!</p>
+    <p class="msg">Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo. Agora, nosso pequeno astronauta está completando sua <mark class="dest">primeira volta ao Sol</mark>, e você é nosso <mark class="dest">convidado especial</mark> para celebrar essa missão!</p>
   </section>
 
   <section id="festa" aria-labelledby="t-festa">
-    <h2 id="t-festa" class="titulo">Venha celebrar com a gente!</h2>
+    <h2 id="t-festa" class="titulo">Prepare-se para uma <span class="dest">aventura espacial!</span></h2>
+    <p class="sub">Venha celebrar com a gente!</p>
     <ul class="info">
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>22/01/2027</b>, sexta-feira, às <b>18h</b></span></li>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Alcântara's Festas &amp; Eventos</b><small>Av. João Liberato, 610 — Caranã, Boa Vista — RR, <span class="nw">CEP 69311-107</span></small></span></li>
+      <li><i class="med"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i><span><b>22/01/2027</b>, sexta-feira, às <b>18h</b></span></li>
+      <li><i class="med"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><span><b>Alcântara's Festas &amp; Eventos</b><small>Av. João Liberato, 610 — Caranã, Boa Vista — RR, <span class="nw">CEP 69311-107</span></small></span></li>
     </ul>
     <div id="count" role="timer" aria-label="Contagem regressiva para a festa"></div>
     <p class="prazo-txt">Confirme sua presença até 12/01/2027.</p>
-    <a id="wa" class="btn-principal" href="https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20" target="_blank" rel="noopener">Confirmar presença</a>
+    <a id="wa" class="btn-principal" href="https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20" target="_blank" rel="noopener"><svg class="spk pq" aria-hidden="true" focusable="false"><use href="#e4"/></svg>Confirmar presença</a>
     <p id="prazo" class="prazo-aviso" hidden>O prazo regular de confirmação foi encerrado em 12/01/2027.</p>
     <div class="acoes">
-      <a id="map" class="btn-sec" href="https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac" target="_blank" rel="noopener">Como chegar</a>
-      <a id="cal" class="btn-sec" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&amp;dates=20270122T180000%2F20270122T220000&amp;ctz=America%2FBoa_Vista&amp;details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&amp;location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107" target="_blank" rel="noopener">Salvar na agenda</a>
+      <a id="map" class="btn-sec" href="https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac" target="_blank" rel="noopener"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Como chegar</a>
+      <a id="cal" class="btn-sec" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&amp;dates=20270122T180000%2F20270122T220000&amp;ctz=America%2FBoa_Vista&amp;details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&amp;location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107" target="_blank" rel="noopener"><svg class="ico-b" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Salvar na agenda</a>
     </div>
-    <p class="fim">Nosso universo ficará ainda mais especial com a sua presença!</p>
+    <p class="fim">Nosso universo ficará ainda mais <span class="dest">especial</span> com a sua presença!</p>
     <p class="assin">Com carinho,<br>Família do Benjamin Noah.</p>
   </section>
 </main>

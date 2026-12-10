@@ -26,8 +26,10 @@ COPY = ["Toque para abrir seu convite", "Pular", "Minha primeira volta ao Sol", 
         "Nosso universo ficará ainda mais especial com a sua presença!", "Família do Benjamin Noah"]
 
 def test_html_has_all_chapter_copy():
-    h = read("index.html")
-    for s in COPY:
+    import re
+    h = re.sub(r"<[^>]+>", "", read("index.html"))          # destaques (<mark>, <span>) não mudam o texto
+    h = re.sub(r"\s+", " ", h)
+    for s in COPY + ["Prepare-se para uma aventura espacial!", "Venha celebrar com a gente!", "1 aninho"]:
         assert s in h, s
 
 def test_html_ids_contract():

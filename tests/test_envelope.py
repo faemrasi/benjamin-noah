@@ -39,7 +39,10 @@ def test_only_transform_opacity_keyframes(make_page, site_url):
     pg = carrega(make_page, site_url)
     bad = pg.evaluate("""()=>{const b=[];for(const s of document.styleSheets){let r;try{r=s.cssRules}catch(e){continue}
       for(const k of r){if(k.type===CSSRule.KEYFRAMES_RULE){for(const f of k.cssRules)for(let i=0;i<f.style.length;i++){const p=f.style[i];if(!['transform','opacity'].includes(p))b.push(k.name+':'+p)}}}}return b}""")
-    assert bad == [], bad
+    # únicas exceções, ambas de uma só execução: a revelação dourada da frase (desfoque + varredura de brilho)
+    assert sorted({b.split(':')[0] for b in bad}) in ([], ['brilha', 'revela']), bad
+    once = pg.evaluate("""()=>[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).filter(r=>r.selectorText&&/#frase/.test(r.selectorText)&&r.style.animation).map(r=>r.style.animation)""")
+    assert all('infinite' not in a for a in once), once
 
 def test_page_appears_if_js_fails(make_page, site_url):
     pg = make_page(390, 844); pg.add_init_script("window.__safeMs=300"); pg.route("**/js/*.js", lambda r: r.abort()); pg.goto(site_url)

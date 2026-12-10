@@ -61,3 +61,41 @@ def test_month_label_reads_naturally(aberto):
     pg = aberto(init="window.__orbMs=60000", espera=600)
     assert pg.inner_text("#meses").strip() == "mês 1"
     pg2 = aberto(reduced_motion="reduce"); assert pg2.inner_text("#meses").strip() == "12 meses"
+
+# ---------- v3: acabamento artístico da volta ao Sol ----------
+def test_celebration_at_365(aberto):
+    pg = aberto(init="window.__orbMs=2500;window.__ev=0;document.addEventListener('bn:volta-completa',()=>window.__ev++)", espera=0)
+    pg.wait_for_function("BN.Orbita.estado()==='fim'", timeout=9000); pg.wait_for_timeout(250)
+    assert pg.evaluate("document.getElementById('orbita').classList.contains('completo')")
+    assert pg.evaluate("document.querySelectorAll('#celebra .fx').length") >= 8        # faíscas douradas
+    assert pg.evaluate("document.querySelectorAll('#celebra .onda').length") == 1
+    assert pg.evaluate("document.getElementById('contador').classList.contains('pop')")
+    assert pg.evaluate("window.__ev") == 1
+    pg.wait_for_function("document.querySelectorAll('#celebra *').length===0", timeout=4000)      # não deixa lixo no DOM
+    assert pg.evaluate("window.__ev") == 1
+
+def test_celebration_skipped_with_reduced_motion(aberto):
+    pg = aberto(reduced_motion="reduce")
+    assert pg.evaluate("document.getElementById('orbita').classList.contains('completo')")
+    assert pg.evaluate("document.querySelectorAll('#celebra *').length") == 0
+
+def test_earth_lit_side_faces_sun(aberto):
+    pg = aberto(init="window.__orbMs=4000", espera=0); ang = []
+    for _ in range(4):
+        pg.wait_for_timeout(700); ang.append(pg.evaluate("document.getElementById('sombraT').getAttribute('transform')"))
+    assert len(set(ang)) >= 3 and all(a.startswith("rotate(") for a in ang), ang
+
+def test_gold_trail_has_glow_underlay_in_sync(aberto):
+    pg = aberto(init="window.__orbMs=4000", espera=0); pg.wait_for_timeout(1500)
+    r = pg.evaluate("[document.getElementById('rastro').style.strokeDashoffset,document.getElementById('rastro-g').style.strokeDashoffset]")
+    assert r[0] == r[1] and float(r[0]) > 0, r
+
+def test_phrase_is_gold_gradient_text(aberto):
+    pg = aberto(init="window.__orbMs=1500", espera=0); pg.wait_for_function("BN.Orbita.estado()==='fim'", timeout=9000); pg.wait_for_timeout(2600)
+    r = pg.evaluate("(()=>{const c=getComputedStyle(document.getElementById('frase'));return [c.backgroundImage,c.webkitTextFillColor,+c.opacity]})()")
+    assert "linear-gradient" in r[0] and r[1] == "rgba(0, 0, 0, 0)" and r[2] == 1, r
+
+def test_counter_is_prominent(aberto):
+    pg = aberto(reduced_motion="reduce")
+    fs = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('dia')).fontSize)")
+    assert fs >= 34, fs        # antes ~27 px; agora é o maior número da órbita
