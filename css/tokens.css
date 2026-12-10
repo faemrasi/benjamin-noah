@@ -1,0 +1,39 @@
+/* Design tokens — Missão BN-01. Única fonte de cores, tipografia, espaço, luz e tempo. */
+:root{
+  /* Paleta do briefing */
+  --c-fundo:#060D29;      /* azul espacial */
+  --c-superficie:#10265C; /* azul profundo */
+  --c-orbital:#2465CE;    /* azul orbital */
+  --c-ouro:#FFC83D;       /* dourado */
+  --c-lunar:#FFF5DC;      /* branco lunar */
+  --c-violeta:#8064C8;    /* violeta cósmico */
+  /* Cores derivadas (não constam do briefing; usadas só em reflexos/bordas) */
+  --c-ouro-claro:#FFE08A; /* derivada: brilho do ouro */
+  --c-ouro-escuro:#B8801A;/* derivada: sombra/extrusão do ouro */
+  --c-aco:#7FA6E8;        /* derivada: reflexo de metal azulado */
+  --c-texto:var(--c-lunar);
+  --c-texto-2:rgba(255,245,220,.78);
+  --c-linha:rgba(255,200,61,.28);
+
+  /* Tipografia (máx. 3 famílias) */
+  --f-nome:'Fredoka','Baloo 2',system-ui,sans-serif;
+  --f-tech:'Orbitron','Exo 2',ui-monospace,Menlo,monospace;
+  --f-texto:'Nunito','Outfit',system-ui,sans-serif;
+
+  /* Espaço, raio, toque */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:72px;
+  --r-1:10px;--r-2:18px;--r-3:28px;--r-pill:999px;
+  --toque:48px;
+
+  /* Sombras e iluminação */
+  --sombra-1:0 6px 18px rgba(0,0,0,.35);
+  --sombra-2:0 14px 40px rgba(0,0,0,.45);
+  --luz-azul:0 0 28px rgba(36,101,206,.55);
+  --luz-ouro:0 0 26px rgba(255,200,61,.45);
+
+  /* Movimento */
+  --ease-suave:cubic-bezier(.22,.8,.26,1);
+  --ease-cine:cubic-bezier(.65,0,.2,1);
+  --t-curto:.25s;--t-medio:.7s;--t-longo:1.4s;--t-flutua:7s;
+  --seq-total:5s;
+}
