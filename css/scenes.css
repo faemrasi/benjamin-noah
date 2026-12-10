@@ -94,3 +94,10 @@ html.js .est{opacity:.18;transform:scale(.7)}
   .end{max-width:44ch;font-size:1.2rem}
 }
 #page:focus{outline:none}
+/* menos vazio entre o capítulo 1 e a órbita */
+#cap1{min-height:84vh;min-height:84svh}
+#cap2{margin-top:-6vh;margin-top:-6svh}
+@media (prefers-reduced-motion:reduce){#cap2{margin-top:0}}
+#cap1{min-height:76vh;min-height:76svh}
+.orb-pin{justify-content:flex-start;padding-top:9vh;padding-top:9svh}
+@media (prefers-reduced-motion:reduce){.orb-pin{padding-top:0}}
