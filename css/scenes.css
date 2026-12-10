@@ -54,3 +54,5 @@ html.js #frase.on,.safe #frase{opacity:1;transform:none}
 .assin{color:var(--c-texto);line-height:1.55}
 @media (prefers-reduced-motion:reduce){.flutua{animation:none}}
 @media (min-width:900px){#page{padding-top:28px}.msg{max-width:42ch}}
+.nw{white-space:nowrap}
+@media (min-width:900px){#festa{max-width:600px}.info li{font-size:1.15rem}.info small{font-size:1rem}.cd{max-width:100px}}

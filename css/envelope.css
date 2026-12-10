@@ -3,7 +3,7 @@
   background:radial-gradient(ellipse at 50% 40%,rgba(36,101,206,.28),transparent 60%),var(--c-fundo);transition:opacity .5s var(--ease-suave)}
 #intro.is-out{opacity:0;pointer-events:none}
 .env-col{display:flex;flex-direction:column;align-items:center;gap:22px}
-#envelope{--w:min(84vw,430px,calc((100svh - 200px) * 1.42));position:relative;width:var(--w);aspect-ratio:7/5;padding:0;border:0;background:none;border-radius:12px;perspective:1100px;cursor:pointer;
+#envelope{--w:min(84vw,520px,calc((100svh - 200px) * 1.42));position:relative;width:var(--w);aspect-ratio:7/5;padding:0;border:0;background:none;border-radius:12px;perspective:1100px;cursor:pointer;
   filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));transition:transform var(--t-curto) var(--ease-suave)}
 #envelope:hover{transform:translateY(-3px)}
 #envelope:focus-visible{outline-offset:8px}
