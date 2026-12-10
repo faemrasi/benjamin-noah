@@ -84,3 +84,12 @@ html.js .est{opacity:.18;transform:scale(.7)}
 .assin{margin:10px 0 0;line-height:1.6;color:var(--c-texto);font-size:1.05rem}
 @media (prefers-reduced-motion:reduce){.cd b.tick,#foguete .chama,#foguete.decola,.estrelas.acende .est{animation:none}html.js .est{opacity:1;transform:none}}
 @media (min-width:768px){.acoes{flex-direction:row;justify-content:center}.acoes .btn-missao,.acoes .btn-sec{width:auto;min-width:260px}}
+.cap-n{text-shadow:0 1px 6px #060D29,0 0 14px #060D29}
+@media (min-width:768px){
+  #orbita{width:min(92vw,680px,74svh*1.2)}
+  .msg{max-width:46ch;font-size:1.3rem}
+  .hud{width:min(100%,680px)}.hud-i dd{font-size:1.2rem}
+  #count{width:min(100%,680px)}.cd b{font-size:clamp(2.6rem,5vw,3.6rem)}
+  .cartao{width:min(100%,600px)}
+  .end{max-width:44ch;font-size:1.2rem}
+}
