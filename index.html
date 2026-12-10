@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="css/space.css">
 <link rel="stylesheet" href="css/hatch.css">
 <link rel="stylesheet" href="css/scenes.css">
-<script>document.documentElement.className='js';setTimeout(function(){if(!document.body||!document.body.hasAttribute('data-aberto'))document.documentElement.className+=' safe'},window.__safeMs||7000);</script>
+<script>document.documentElement.className='js';setTimeout(function(){if(!document.body||!document.body.hasAttribute('data-aberto')){document.documentElement.className+=' safe';var pg=document.getElementById('page');if(pg)pg.removeAttribute('aria-hidden')}},window.__safeMs||7000);</script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>

@@ -65,3 +65,4 @@ body[data-aberto] .chip-som.mini{visibility:visible}
 /* A página fica oculta até a abertura concluir (ou até a rede de segurança agir) */
 html.js:not(.safe) body:not([data-aberto]) #page{visibility:hidden;opacity:0}
 #page{transition:opacity 1s ease .2s}
+html.js:not(.safe) body:not([data-aberto]){overflow:hidden;height:100svh}
