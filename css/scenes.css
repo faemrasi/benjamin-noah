@@ -39,7 +39,7 @@ mark.dest{background:none}
   background:linear-gradient(135deg,#FFF6CF,#FFC83D);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 .fx.lua{background:linear-gradient(135deg,#fff,#FFF5DC)}
 .onda{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid rgba(255,224,138,.9);opacity:0;will-change:transform,opacity}
-#frase{margin-top:8px;font-family:var(--f-nome);font-weight:600;font-size:clamp(1.5rem,7vw,2.1rem);line-height:1.12;
+#frase{margin-top:8px;font-family:var(--f-nome);font-weight:600;font-size:clamp(1.4rem,6.4vw,2.1rem);line-height:1.12;text-wrap:balance;
   background:linear-gradient(100deg,#E5A21F 0%,#FFD966 26%,#FFF6CF 44%,#FFC83D 58%,#E5A21F 100%);background-size:260% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(255,200,61,.35))}
 html.js #frase{opacity:0}

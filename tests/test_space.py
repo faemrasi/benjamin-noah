@@ -149,3 +149,34 @@ def test_estrela_cadente_aparece_e_some(aberto):
     pg = aberto(); assert pg.evaluate("BN.Espaco.cadente()") is True
     assert pg.evaluate("document.querySelectorAll('.cad').length") == 1
     pg.wait_for_function("document.querySelectorAll('.cad').length===0", timeout=4000)
+
+# ---------- robustez (navegador interno do WhatsApp, aparelhos antigos) ----------
+def test_sem_web_animations_o_convite_segue_completo(make_page, site_url):
+    pg = make_page(390, 844); erros = []; pg.on("pageerror", lambda e: erros.append(str(e)))
+    pg.add_init_script(FORCE8 + "delete Element.prototype.animate;window.__orbMs=1500;")
+    pg.goto(site_url); espera_bn(pg); pg.click("#pular"); pg.wait_for_function("BN.Orbita.estado()==='fim'", timeout=9000); pg.wait_for_timeout(300)
+    assert pg.evaluate("BN.Espaco.foguete({forcar:true})") is False          # sem WAAPI não lança foguete
+    assert pg.evaluate("document.querySelectorAll('#celebra *').length") == 0
+    assert pg.inner_text("#frase").strip() == "Minha primeira volta ao Sol" and pg.locator("#wa").is_visible()
+    assert erros == [], erros
+
+def test_sem_canvas_o_convite_segue_completo(make_page, site_url):
+    pg = make_page(390, 844); erros = []; pg.on("pageerror", lambda e: erros.append(str(e)))
+    pg.add_init_script(FORCE8 + "HTMLCanvasElement.prototype.getContext=function(){return null};window.__orbMs=1500;")
+    pg.goto(site_url); espera_bn(pg); pg.click("#pular"); pg.wait_for_function("BN.Orbita.estado()==='fim'", timeout=9000)
+    assert pg.locator("#wa").is_visible() and erros == [], erros
+
+def test_ceu_acompanha_redimensionamento_sem_embaralhar(aberto):
+    pg = aberto(390, 844)
+    a = pg.evaluate("JSON.stringify(BN.Espaco.camadas())"); pg.set_viewport_size({"width": 390, "height": 760}); pg.wait_for_timeout(400)
+    assert pg.evaluate("JSON.stringify(BN.Espaco.camadas())") == a and pg.evaluate("document.getElementById('sky').height") == 760
+
+def test_botoes_nunca_sao_cobertos_pela_decoracao(aberto):
+    pg = aberto(390, 844)
+    pg.evaluate("BN.Espaco.foguete({forcar:true,duracao:8000});BN.Espaco.cadente()")
+    pg.evaluate("document.documentElement.style.scrollBehavior='auto';document.getElementById('festa').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+    for s in ("#wa", "#map", "#cal", "#som"):
+        ok = pg.evaluate("""s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();
+          return [[.5,.5],[.15,.5],[.85,.5],[.5,.2],[.5,.8]].every(([a,b])=>{const t=document.elementFromPoint(r.left+r.width*a,r.top+r.height*b);return t&&(t===e||e.contains(t))})}""", s)
+        assert ok, s
+    pg.click("#cal", trial=True)         # o toque chega ao botão mesmo com foguete/cadente em cena

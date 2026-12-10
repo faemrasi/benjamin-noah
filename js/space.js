@@ -65,7 +65,7 @@ function bloqueios(){
   return out;
 }
 function faixa(lado){            /* centro do foguete circula só nas bordas; desktop tem faixa mais larga */
-  var larg = W >= 900 ? [.03, .15] : [-.05, 0], a = larg[0] * W, b = larg[1] * W;
+  var larg = W >= 900 ? [.03, .15] : [-.035, .015], a = larg[0] * W, b = larg[1] * W;
   return lado === 'e' ? [a, b] : [W - b, W - a];
 }
 function lacunas(f, bl, hw){
@@ -84,7 +84,7 @@ function foguete(op){
   op = op || {};
   if (BN.reduce || document.hidden || fogAtivo || !started) return false;
   var host = document.getElementById('orbes'); if (!host || !host.animate) return false;
-  var bl = bloqueios(), tam = rnd(26, 36), hw = tam * .85, lados = ['e', 'd'].sort(function(){ return Math.random() - .5; }), L = null, f, gs, g;
+  var bl = bloqueios(), tam = W >= 900 ? rnd(28, 38) : rnd(28, 34), hw = tam * (W >= 900 ? .85 : .6), lados = ['e', 'd'].sort(function(){ return Math.random() - .5; }), L = null, f, gs, g;
   for (var i = 0; i < 2 && !L; i++){ f = faixa(lados[i]); gs = op.forcar ? [[-70, H + 70]] : lacunas(f, bl, hw); if (gs.length) { L = { lado: lados[i], f: f, g: pick(gs) }; } }
   if (!L) return false;
   g = L.g; var sobe = Math.random() < .5, topo = g[0] <= -60 ? -60 : g[0] + 52, base = g[1] >= H + 60 ? H + 60 : g[1] - 52;

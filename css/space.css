@@ -26,7 +26,7 @@
     radial-gradient(closest-side,transparent 70%,rgba(160,190,245,.32) 100%)}
 @keyframes giro{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 /* p1 — gigante azul com faixas e tempestade */
-.p1{--w:clamp(170px,48vw,330px);right:calc(var(--w) * -.5);top:9vh;--giro:170s}
+.p1{--w:clamp(160px,44vw,330px);right:calc(var(--w) * -.56);top:9vh;--giro:170s}
 .p1 .bola,.tom-azul .bola{background:radial-gradient(circle at 34% 30%,#7FA6E8,#2465CE 52%,#10265C 100%),linear-gradient(160deg,#2465CE,#10265C),radial-gradient(circle at 70% 60%,rgba(255,224,138,.18),transparent 50%);
   box-shadow:0 0 calc(var(--w) * .22) rgba(36,101,206,.42)}
 .p1 .bola::before,.tom-azul .bola::before{opacity:.8;background:
@@ -34,11 +34,11 @@
   radial-gradient(ellipse 9% 7% at 75% 62%,rgba(255,224,138,.75),rgba(255,200,61,.3) 55%,transparent 100%),
   linear-gradient(180deg,#3a63b8 0,#2465CE 13%,#8fb2ee 21%,#2f56a8 30%,#1d3d88 43%,#5f86d6 53%,#2465CE 64%,#173a82 78%,#10265C 100%)}
 /* p2 — violeta anelado */
-.p2{--w:clamp(86px,25vw,170px);left:calc(var(--w) * -.42);top:44vh;--giro:200s}
+.p2{--w:clamp(76px,21vw,170px);left:calc(var(--w) * -.5);top:44vh;--giro:200s}
 .p2 .bola,.tom-violeta .bola{background:radial-gradient(circle at 34% 30%,#c6b2f2,#8064C8 54%,#3d2a7a 100%),linear-gradient(150deg,#8064C8,#2a1d5c),radial-gradient(circle at 60% 70%,rgba(36,101,206,.25),transparent 55%);
   box-shadow:0 0 calc(var(--w) * .25) rgba(128,100,200,.4)}
 .p2 .bola::before,.tom-violeta .bola::before{opacity:.75;background:linear-gradient(180deg,#a58bdb 0,#8064C8 16%,#cdb9f0 24%,#6c52b4 36%,#5d45a3 52%,#9b82d6 62%,#7358bd 78%,#4a3590 100%)}
-.anel{position:absolute;left:-40%;right:-40%;top:35%;bottom:35%;border-radius:50%;border:calc(var(--w) * .045) solid rgba(255,224,138,.55);
+.anel{position:absolute;left:-38%;right:-38%;top:35%;bottom:35%;border-radius:50%;border:calc(var(--w) * .045) solid rgba(255,224,138,.55);
   box-shadow:0 0 0 calc(var(--w) * .035) rgba(255,224,138,.14),0 0 calc(var(--w) * .14) rgba(255,200,61,.3);transform:rotate(-17deg)}
 .anel.f{clip-path:inset(52% 0 0 0)}
 /* p3 — lua dourada com crateras */

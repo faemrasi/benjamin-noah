@@ -2,7 +2,7 @@ import io, pathlib
 import numpy as np
 from PIL import Image
 from conftest import FORCE8
-ROOT = pathlib.Path(__file__).resolve().parents[1]; OUT = ROOT / "reports" / "v2-simples"
+ROOT = pathlib.Path(__file__).resolve().parents[1]; OUT = ROOT / "reports" / "v3-refinada"
 
 def test_screenshots_all_stages(make_page, site_url, viewports):
     OUT.mkdir(parents=True, exist_ok=True)
