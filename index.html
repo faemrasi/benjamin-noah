@@ -103,47 +103,66 @@
   </section>
 
   <section id="cap2" aria-labelledby="t2">
-    <p class="cap-n tech">Capítulo 02 · Uma volta ao Sol</p>
-    <h2 id="t2" class="sr">Uma volta ao Sol</h2>
-    <p class="msg">Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo. Agora, nosso pequeno astronauta está completando sua primeira volta ao Sol, e você é nosso convidado especial para celebrar essa missão!</p>
-    <div id="orbita" role="img" aria-label="A Terra completa uma volta em torno do Sol: 365 dias, o primeiro ano do Benjamin"><span id="dia" class="tech">365 dias</span></div>
+    <div class="orb-pin">
+      <p class="cap-n tech">Capítulo 02 · Uma volta ao Sol</p>
+      <h2 id="t2" class="sr">Uma volta ao Sol</h2>
+      <p class="msg">Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo. Agora, nosso pequeno astronauta está completando sua primeira volta ao Sol, e você é nosso convidado especial para celebrar essa missão!</p>
+      <div id="orbita" role="img" aria-label="A Terra completa uma volta em torno do Sol: 365 dias, o primeiro ano do Benjamin">
+        <svg viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="gSol"><stop offset="0" stop-color="#FFF5DC"/><stop offset=".35" stop-color="#FFC83D"/><stop offset="1" stop-color="#E5A21F"/></radialGradient>
+            <radialGradient id="gTerra" cx=".35" cy=".3"><stop offset="0" stop-color="#7FA6E8"/><stop offset=".7" stop-color="#2465CE"/><stop offset="1" stop-color="#10265C"/></radialGradient>
+            <radialGradient id="gHalo"><stop offset="0" stop-color="#FFC83D" stop-opacity=".5"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="180" cy="150" r="62" fill="url(#gHalo)"/>
+          <ellipse id="trilha" cx="180" cy="150" rx="128" ry="92"/>
+          <g class="meses" transform="translate(180 150)"><g class="mes" data-k="0"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">1</text></g><g class="mes" data-k="1"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">2</text></g><g class="mes" data-k="2"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">3</text></g><g class="mes" data-k="3"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">4</text></g><g class="mes" data-k="4"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">5</text></g><g class="mes" data-k="5"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">6</text></g><g class="mes" data-k="6"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">7</text></g><g class="mes" data-k="7"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">8</text></g><g class="mes" data-k="8"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">9</text></g><g class="mes" data-k="9"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">10</text></g><g class="mes" data-k="10"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">11</text></g><g class="mes" data-k="11"><circle r="3.2"/><text class="tech" text-anchor="middle" dominant-baseline="central">12</text></g></g>
+          <circle class="sol" cx="180" cy="150" r="24" fill="url(#gSol)"/>
+          <g id="terra"><circle r="11" fill="url(#gTerra)"/><path class="cont" d="M-5 -4c3-2 6 0 6 3s-3 3-5 2-2-3-1-5zM2 4c2-1 4 0 3 2s-3 2-3 0z"/></g>
+        </svg>
+        <span id="dia" class="tech">365 dias</span>
+      </div>
+    </div>
   </section>
 
   <section id="cap3" aria-labelledby="t3">
     <p class="cap-n tech">Capítulo 03 · Controle da missão</p>
-    <h2 id="t3" class="tech">Controle da missão</h2>
+    <h2 id="t3" class="tech rv">Controle da missão</h2>
     <dl class="hud">
-      <div class="hud-i"><dt class="tech">Identificação</dt><dd>MISSÃO BN-01</dd></div>
-      <div class="hud-i"><dt class="tech">Tripulante</dt><dd>Benjamin Noah</dd></div>
-      <div class="hud-i"><dt class="tech">Objetivo</dt><dd>Celebrar seu primeiro aninho.</dd></div>
-      <div class="hud-i"><dt class="tech">Data da decolagem</dt><dd>22 de janeiro de 2027, sexta-feira</dd></div>
-      <div class="hud-i"><dt class="tech">Horário</dt><dd>18h</dd></div>
-      <div class="hud-i"><dt class="tech">Base espacial</dt><dd>Alcântara's Festas &amp; Eventos</dd></div>
-      <div class="hud-i"><dt class="tech">Coordenadas da base</dt><dd>Av. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107</dd></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v10H4z"/><path d="M8 11h5M8 14h8"/></svg><div><dt class="tech">Identificação</dt><dd>MISSÃO BN-01</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg><div><dt class="tech">Tripulante</dt><dd>Benjamin Noah</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><div><dt class="tech">Objetivo</dt><dd>Celebrar seu primeiro aninho.</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><div><dt class="tech">Data da decolagem</dt><dd>22 de janeiro de 2027, sexta-feira</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><div><dt class="tech">Horário</dt><dd>18h</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg><div><dt class="tech">Base espacial</dt><dd>Alcântara's Festas &amp; Eventos</dd></div></div>
+      <div class="hud-i rv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><dt class="tech">Coordenadas da base</dt><dd>Av. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107</dd></div></div>
     </dl>
   </section>
 
   <section id="cap4" aria-labelledby="t4">
     <p class="cap-n tech">Capítulo 04 · Contagem regressiva</p>
-    <h2 id="t4" class="tech">CONTAGEM REGRESSIVA PARA A DECOLAGEM</h2>
-    <div id="count" role="timer" aria-label="Contagem regressiva para a decolagem"></div>
+    <h2 id="t4" class="tech rv">CONTAGEM REGRESSIVA PARA A DECOLAGEM</h2>
+    <div id="count" class="rv" role="timer" aria-label="Contagem regressiva para a decolagem"></div>
   </section>
 
   <section id="cap5" aria-labelledby="t5">
     <p class="cap-n tech">Capítulo 05 · Confirme seu embarque</p>
-    <h2 id="t5" class="tech">CONFIRME SEU EMBARQUE</h2>
-    <p class="msg">Estamos preparando uma missão inesquecível e precisamos confirmar nossa tripulação!</p>
-    <p class="prazo-txt"><b>Confirme sua presença até 12/01/2027.</b></p>
-    <a id="wa" class="btn-missao tech" href="https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20" target="_blank" rel="noopener">Confirmar meu embarque</a>
-    <p id="prazo" class="prazo-aviso" hidden>O prazo regular de confirmação foi encerrado em 12/01/2027.</p>
+    <div class="cartao rv">
+      <h2 id="t5" class="tech">CONFIRME SEU EMBARQUE</h2>
+      <p class="msg">Estamos preparando uma missão inesquecível e precisamos confirmar nossa tripulação!</p>
+      <p class="prazo-txt"><b>Confirme sua presença até 12/01/2027.</b></p>
+      <a id="wa" class="btn-missao tech" href="https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20" target="_blank" rel="noopener">Confirmar meu embarque</a>
+      <p id="prazo" class="prazo-aviso" hidden>O prazo regular de confirmação foi encerrado em 12/01/2027.</p>
+      <div class="barras" aria-hidden="true"></div>
+    </div>
   </section>
 
   <section id="cap6" aria-labelledby="t6">
     <p class="cap-n tech">Capítulo 06 · Navegação espacial</p>
-    <h2 id="t6" class="tech">DESTINO DA MISSÃO</h2>
-    <p class="local">Alcântara's Festas &amp; Eventos</p>
-    <p class="end">Av. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107</p>
-    <div class="acoes">
+    <h2 id="t6" class="tech rv">DESTINO DA MISSÃO</h2>
+    <p class="local rv">Alcântara's Festas &amp; Eventos</p>
+    <p class="end rv">Av. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107</p>
+    <div class="acoes rv">
       <a id="map" class="btn-missao tech" href="https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac" target="_blank" rel="noopener">Traçar rota até a base</a>
       <a id="cal" class="btn-sec tech" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&amp;dates=20270122T180000%2F20270122T220000&amp;ctz=America%2FBoa_Vista&amp;details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&amp;location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107" target="_blank" rel="noopener">Adicionar à agenda</a>
     </div>
@@ -151,10 +170,16 @@
 
   <section id="cap7" aria-labelledby="t7">
     <p class="cap-n tech">Capítulo 07 · Encerramento</p>
-    <div id="foguete" aria-hidden="true"></div>
-    <h2 id="t7" class="fim">Nosso universo ficará ainda mais especial com a sua presença!</h2>
-    <p class="fim2">Nos encontramos nessa missão inesquecível!</p>
-    <p class="assin">Com carinho,<br>Família do Benjamin Noah.</p>
+    <div class="estrelas" aria-hidden="true"><svg class="est" style="--i:0" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:5" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg class="est" style="--i:6" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.6 7L12 17.4 5.7 21.1l1.6-7L2 9.3l7.1-.7z"/></svg></div>
+    <div id="foguete" aria-hidden="true">
+      <svg viewBox="0 0 60 130" focusable="false"><g class="chama"><path d="M24 92c0 14 6 30 6 30s6-16 6-30z" fill="#FFC83D"/><path d="M27 92c0 8 3 16 3 16s3-8 3-16z" fill="#FFF5DC"/></g>
+        <path d="M30 4c10 10 14 26 14 46v40H16V50C16 30 20 14 30 4z" fill="#FFF5DC"/><path d="M30 4c10 10 14 26 14 46v40H30z" fill="#C9D4EE"/>
+        <path d="M16 62L4 86v10l12-8zM44 62l12 24v10l-12-8z" fill="#FFC83D"/><circle cx="30" cy="44" r="9" fill="#10265C" stroke="#7FA6E8" stroke-width="3"/><circle cx="27" cy="41" r="2.6" fill="#7FA6E8"/>
+        <rect x="16" y="86" width="28" height="6" fill="#B8801A"/></svg>
+    </div>
+    <h2 id="t7" class="fim rv">Nosso universo ficará ainda mais especial com a sua presença!</h2>
+    <p class="fim2 rv">Nos encontramos nessa missão inesquecível!</p>
+    <p class="assin rv">Com carinho,<br>Família do Benjamin Noah.</p>
   </section>
 </main>
 

@@ -16,3 +16,71 @@
 .chamada{color:var(--c-ouro-claro);font-size:clamp(.95rem,4vw,1.2rem);margin:4px 0 0;font-weight:700}
 @media (prefers-reduced-motion:reduce){.flutua,#um,.halo,#um .brilho{animation:none}}
 #page{position:relative;z-index:5}
+
+/* ── capítulos 2–7 ── */
+section{position:relative}
+.cap-n{text-align:center}
+.msg{max-width:34ch;margin:0 auto;font-size:clamp(1rem,4.2vw,1.18rem);line-height:1.6;color:var(--c-texto)}
+section h2.tech{font-size:clamp(1.05rem,4.6vw,1.5rem);letter-spacing:.1em;color:var(--c-ouro);text-align:center;margin:0}
+/* cap 2: órbita pinada na rolagem */
+#cap2{height:260vh;height:260svh}
+.orb-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 var(--s-4,16px);text-align:center;overflow:hidden}
+#orbita{position:relative;width:min(92vw,520px,70svh*1.2)}
+#orbita svg{display:block;width:100%;height:auto;overflow:visible}
+#trilha{fill:none;stroke:rgba(127,166,232,.55);stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round}
+.mes{opacity:.38;transition:opacity .5s var(--ease-suave)}.mes.on{opacity:1}
+.mes circle{fill:var(--c-ouro)}.mes text{fill:var(--c-lunar);font-size:11px}
+.sol{filter:none}
+#terra .cont{fill:#6BCB77;opacity:.85}
+#dia{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 46px));font-size:clamp(.8rem,3.6vw,1rem);letter-spacing:.14em;color:var(--c-ouro-claro);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#cap2{height:auto;padding:var(--s-7,48px) 0}.orb-pin{position:static;height:auto}}
+/* cap 3: HUD */
+#cap3,#cap4,#cap5,#cap6{padding:var(--s-7,56px) var(--s-4,16px);display:flex;flex-direction:column;align-items:center;gap:var(--s-4,16px)}
+.hud{width:min(100%,560px);margin:0;display:grid;gap:10px}
+.hud-i{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--r-2,14px);background:linear-gradient(135deg,rgba(16,38,92,.78),rgba(6,13,41,.7));border:1px solid var(--c-linha);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hud-i .ico{flex:none;width:30px;height:30px;fill:none;stroke:var(--c-ouro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hud-i dt{font-size:.68rem;letter-spacing:.16em;color:var(--c-ouro-claro);text-transform:uppercase}
+.hud-i dd{margin:3px 0 0;font-size:clamp(1rem,4.2vw,1.12rem);font-weight:700;color:var(--c-texto);line-height:1.35}
+/* cap 4: contagem */
+#count{width:min(100%,560px)}
+.cd-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd{display:flex;flex-direction:column;align-items:center;padding:16px 4px 12px;border-radius:var(--r-2,14px);background:linear-gradient(180deg,rgba(16,38,92,.85),rgba(6,13,41,.8));border:1px solid var(--c-linha);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.cd b{font-family:'Orbitron',var(--f-tech),sans-serif;font-weight:800;font-size:clamp(1.7rem,9vw,2.9rem);line-height:1;color:var(--c-ouro);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,200,61,.35);display:inline-block}
+.cd span{margin-top:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c-lunar)}
+.cd b.tick{animation:tick .45s var(--ease-suave)}
+@keyframes tick{0%{transform:translateY(-35%);opacity:0}100%{transform:none;opacity:1}}
+.cd-msg{text-align:center;font-size:1.2rem;font-weight:700;color:var(--c-ouro-claro);margin:0 0 12px}
+/* cap 5: cartão de embarque */
+.cartao{position:relative;width:min(100%,520px);padding:30px 26px 40px;text-align:center;border-radius:22px;background:linear-gradient(160deg,#10265C 0%,#0b1a44 70%);border:1px solid rgba(255,200,61,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);
+  -webkit-mask:radial-gradient(circle 14px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat}
+.cartao>*+*{margin-top:14px}
+.prazo-txt{margin-bottom:6px;color:var(--c-ouro-claro);font-size:1.05rem}
+.cartao .btn-missao{width:100%;max-width:340px}
+.prazo-aviso{font-size:.84rem;color:var(--c-lunar);opacity:.85;line-height:1.45}
+.barras{height:34px;margin-top:22px;opacity:.5;background:repeating-linear-gradient(90deg,var(--c-lunar) 0 2px,transparent 2px 5px,var(--c-lunar) 5px 6px,transparent 6px 11px,var(--c-lunar) 11px 14px,transparent 14px 17px);border-radius:3px}
+/* cap 6: destino */
+.local{margin:0;font-family:var(--f-nome),sans-serif;font-weight:700;font-size:clamp(1.5rem,7vw,2.1rem);color:var(--c-ouro);text-align:center}
+.end{margin:0;max-width:30ch;text-align:center;line-height:1.55;color:var(--c-texto);font-size:1.05rem}
+.acoes{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+.acoes .btn-missao{width:100%;max-width:340px}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;min-height:var(--toque,48px);padding:0 24px;border-radius:var(--r-pill);border:1.5px solid var(--c-ouro);color:var(--c-ouro-claro);text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:.1em;width:100%;max-width:340px;background:rgba(16,38,92,.5)}
+.btn-sec:hover{background:rgba(255,200,61,.12)}
+/* cap 7: encerramento */
+#cap7{min-height:110svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-4,16px);padding:var(--s-8,72px) var(--s-4,16px) 96px;text-align:center;overflow-x:clip}
+.estrelas{display:flex;gap:10px;justify-content:center}
+.est{width:22px;height:22px;fill:var(--c-ouro)}
+html.js .est{opacity:.18;transform:scale(.7)}
+.estrelas.acende .est{animation:acende .7s calc(var(--i)*.22s) var(--ease-suave) both}
+@keyframes acende{0%{opacity:.18;transform:scale(.7)}60%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+#foguete{width:64px;margin:8px 0}
+#foguete svg{display:block;width:100%;height:auto}
+#foguete .chama{transform-origin:30px 92px;animation:chama .18s ease-in-out infinite alternate}
+@keyframes chama{from{transform:scaleY(.86)}to{transform:scaleY(1.12)}}
+#foguete.decola{animation:decola 2.6s cubic-bezier(.25,.8,.25,1) both,pairar 5s ease-in-out 2.6s infinite alternate}
+@keyframes decola{0%{transform:translateY(70px) scale(.9)}100%{transform:translateY(0) scale(1)}}
+@keyframes pairar{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-12px) rotate(2deg)}}
+.fim{font-family:var(--f-nome),sans-serif;font-weight:700;font-size:clamp(1.5rem,6.8vw,2.3rem);line-height:1.25;color:var(--c-ouro);max-width:20ch;margin:0}
+.fim2{margin:0;font-size:clamp(1.05rem,4.6vw,1.3rem);color:var(--c-ouro-claro);font-weight:700}
+.assin{margin:10px 0 0;line-height:1.6;color:var(--c-texto);font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){.cd b.tick,#foguete .chama,#foguete.decola,.estrelas.acende .est{animation:none}html.js .est{opacity:1;transform:none}}
+@media (min-width:768px){.acoes{flex-direction:row;justify-content:center}.acoes .btn-missao,.acoes .btn-sec{width:auto;min-width:260px}}
