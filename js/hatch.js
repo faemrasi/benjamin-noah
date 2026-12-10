@@ -18,6 +18,8 @@ function abrirPagina(){
   document.body.setAttribute('data-aberto', 'true');
   if (page) page.removeAttribute('aria-hidden');
   window.scrollTo(0, 0);
+  var ae = document.activeElement; /* o foco não pode ficar perdido no <body> quando a abertura some */
+  if (page && (!ae || ae === document.body || (intro && intro.contains(ae)))) { page.setAttribute('tabindex', '-1'); try { page.focus({ preventScroll: true }); } catch (e) {} }
   BN.Revelar.init(); BN.Espaco.start(); BN.Espaco.parallax();
   if (BN.Orbita && BN.Orbita.init) BN.Orbita.init();
   BN.store.set('bn.visto', '1');
@@ -51,6 +53,7 @@ BN.Abertura = { open: open, skip: skip, replay: replay };
 if (!intro) { abrirPagina(); return; }
 seal.addEventListener('click', open);
 pular.addEventListener('click', skip);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && intro.parentNode) skip(); });
 if (rever) rever.addEventListener('click', function(e){ e.preventDefault(); replay(); });
 BN.Espaco.start();
 if (visto && !forcar) curtinha();

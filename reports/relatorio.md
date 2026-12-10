@@ -25,3 +25,7 @@ Playwright + pytest: **96 passando** (dados, espaço, escotilha, cap. 1, órbita
 - Música avaliada numericamente (pico 0,55, centróide ≈860 Hz), não de ouvido — ouça `trilha-benjamin.wav`.
 - Prévia do WhatsApp só se confirma após publicar (cache do WhatsApp).
 - Menores adiados: luz atrás da íris é gradiente simples; revisão final feita pelo próprio autor.
+
+## Revisão ampliada (5 rodadas) — antes da publicação
+R1 leitura de código (hatch/space/countdown/orbit/audio) · R2 casos extremos (Esc, foco, duplo clique, replay, 320×568, paisagem, rotação) · R3 acessibilidade (movimento reduzido, zoom 200%, alvos 44 px, nomes) · R4 desempenho (CPU 6× mais lenta, 30 fps no scroll, aba oculta, sem crescimento do DOM) · R5 publicação (links/caixa de letras, .nojekyll, sem restos de dev, dados do evento).
+Correções: Esc pula a abertura; foco vai para a página após abrir. Suíte final: 116 testes passando.

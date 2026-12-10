@@ -93,3 +93,4 @@ html.js .est{opacity:.18;transform:scale(.7)}
   .cartao{width:min(100%,600px)}
   .end{max-width:44ch;font-size:1.2rem}
 }
+#page:focus{outline:none}
