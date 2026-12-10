@@ -23,7 +23,7 @@ def _um_svg():
     svg = re.search(r'<svg id="um".*?</svg>', h, re.S).group(0)
     return svg.replace('id="um"', 'id="um2"').replace(' role="img"', '').replace(' aria-label="Número 1 dourado"', '')
 
-def make_og(out=ROOT / "og-benjamin.jpg"):
+def make_og(out=ROOT / "og-benjamin-v2.jpg"):
     """1200x630 baseline JPEG < 300 KB: arte original + 1 dourado (o mesmo SVG da página) + dados do evento."""
     from playwright.sync_api import sync_playwright
     x, y, w, hh = OG_BENJAMIN
@@ -46,7 +46,7 @@ i{{position:absolute;border-radius:50%;background:#FFF5DC}}
 <div style="position:absolute;left:{x-30}px;top:{y-25}px;width:{w+60}px;height:{hh+50}px;background:radial-gradient(circle,#FFC83D44 0,transparent 62%)"></div>
 <img src="data:image/png;base64,{b64}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{hh}px">
 <div style="position:absolute;left:535px;top:330px;width:150px">{_um_svg().replace('<svg ', '<svg width="150" height="225" ')}</div>
-<div class="t"><div class="k">MISSÃO BN-01</div><div class="n">Benjamin<br>Noah</div><div class="s">Minha primeira volta ao Sol</div>
+<div class="t"><div class="k">1 ANINHO</div><div class="n">Benjamin<br>Noah</div><div class="s">Minha primeira volta ao Sol</div>
 <div class="d">22/01/2027 · 18h</div><div class="l">Alcântara's Festas &amp; Eventos</div></div></body>'''
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630}); pg.set_content(html); pg.wait_for_timeout(400)
@@ -88,7 +88,7 @@ def make_cartaz(out=A / "qr-cartaz.png"):
         sx, sy, r = rnd.randint(0, W), rnd.randint(0, H), rnd.choice([1, 1, 2, 3])
         if sy < 470 and 100 < sx < 980: continue   # sem estrelas sobre o texto
         d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=LUNAR)
-    d.text((W // 2, 100), "MISSÃO BN-01", font=F("SemiBold" if False else "Medium", 34), fill=(255, 224, 138), anchor="mm")
+    d.text((W // 2, 100), "1 aninho", font=F("Medium", 36), fill=(255, 224, 138), anchor="mm")
     d.text((W // 2, 200), "Benjamin Noah", font=F("Bold", 104), fill=GOLD, anchor="mm", stroke_width=6, stroke_fill=(16, 38, 92))
     d.text((W // 2, 295), "Minha primeira volta ao Sol", font=F("Medium", 40), fill=LUNAR, anchor="mm")
     d.text((W // 2, 370), "22/01/2027 · 18h", font=F("Bold", 46), fill=GOLD, anchor="mm")
@@ -99,9 +99,9 @@ def make_cartaz(out=A / "qr-cartaz.png"):
     p.save(out)
 
 def make_message(out=A / "mensagem-whatsapp.txt"):
-    out.write_text(f"""🚀 *Missão BN-01 — Primeira Volta ao Sol*
+    out.write_text(f"""🌍 *A primeira volta ao Sol do Benjamin Noah*
 
-Você foi convocado para uma missão muito especial! O nosso pequeno astronauta *Benjamin Noah* está completando a primeira volta ao Sol e você é nosso convidado.
+O nosso pequeno astronauta *Benjamin Noah* está completando 1 aninho, e você é nosso convidado especial!
 
 📅 22/01/2027 (sexta-feira), às 18h
 📍 Alcântara's Festas & Eventos

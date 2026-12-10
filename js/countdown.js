@@ -14,14 +14,14 @@ BN.Contagem = {
     var modo = r.estado === 'passou' ? 'p' : (r.estado === 'hoje' && zero ? 'z' : (r.estado === 'hoje' ? 'h' : 'a'));
     if (el.getAttribute('data-modo') !== modo) { /* só reconstrói quando o estado muda; os números trocam no mesmo nó (sem piscar) */
       var tile = function(c, v, l){ return '<div class="cd cd-' + c + '"><b>' + v + '</b><span>' + l + '</span></div>'; };
-      if (modo === 'p') el.innerHTML = '<p class="cd-msg">A decolagem já passou. Obrigado por embarcar com a gente! 💛</p>';
+      if (modo === 'p') el.innerHTML = '<p class="cd-msg">A festa já passou. Obrigado por celebrar com a gente! 💛</p>';
       else if (modo === 'z') el.innerHTML = '<p class="cd-msg">Hoje é o dia! 🚀</p>';
       else el.innerHTML = (modo === 'h' ? '<p class="cd-msg">Hoje é o dia! 🚀</p>' : '') + '<div class="cd-grade">' +
         tile('d', r.d, 'dias') + tile('h', r.h, 'horas') + tile('m', r.m, 'min') + tile('s', r.s, 'seg') + '</div>';
       el.setAttribute('data-modo', modo);
     }
     if (modo === 'a' || modo === 'h') {
-      var set = function(c, v){ var b = el.querySelector('.cd-' + c + ' b'); if (b && b.textContent !== String(v)) { b.textContent = v; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } };
+      var set = function(c, v){ var b = el.querySelector('.cd-' + c + ' b'); if (b && b.textContent !== String(v)) b.textContent = v; };
       set('d', r.d); set('h', r.h); set('m', r.m); set('s', r.s);
       el.querySelector('.cd-d span').textContent = r.d === 1 ? 'dia' : 'dias';
     }

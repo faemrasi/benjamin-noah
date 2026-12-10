@@ -36,16 +36,25 @@ def test_landmarks_and_heading_order(make_page, site_url):
     assert r["main"] == 1 and r["h1"] == 1 and r["lang"] == "pt-BR" and r["title"]
     hs = r["hs"]; assert hs[0] == 1 and all(b - a <= 1 for a, b in zip(hs, hs[1:])), hs
 
-def test_keyboard_flow_hatch_to_page(make_page, site_url):
+def test_keyboard_flow_envelope_to_page(make_page, site_url):
     pg = make_page(390, 844); pg.add_init_script(FORCE); pg.goto(site_url); pg.wait_for_function("window.BN && BN.Abertura")
-    pg.keyboard.press("Tab")
-    first = pg.evaluate("document.activeElement.id"); assert first in ("pular", "som", "btn-iniciar"), first
-    pg.focus("#btn-iniciar"); assert pg.evaluate("getComputedStyle(document.activeElement).outlineStyle") != "none" or pg.evaluate("getComputedStyle(document.activeElement).boxShadow") != "none"
-    pg.keyboard.press("Enter"); pg.wait_for_function("document.body.hasAttribute('data-aberto')", timeout=9000)
-    pg.wait_for_timeout(300)
-    assert pg.evaluate("document.getElementById('page').getAttribute('aria-hidden')") is None
+    seen = []
+    for _ in range(3): pg.keyboard.press("Tab"); seen.append(pg.evaluate("document.activeElement.id"))
+    assert "envelope" in seen and set(seen) <= {"pular", "envelope", "som"}, seen
+    pg.focus("#envelope"); assert pg.evaluate("getComputedStyle(document.activeElement).outlineStyle") != "none"
+    pg.keyboard.press("Enter"); pg.wait_for_function("document.body.hasAttribute('data-aberto')", timeout=9000); pg.wait_for_timeout(400)
     seen = set()
-    for _ in range(12):
-        pg.keyboard.press("Tab"); seen.add(pg.evaluate("document.activeElement.id || document.activeElement.className"))
-    assert {"wa", "map", "cal"} & seen or "som-mini" in seen, seen   # a navegação por teclado alcança os controles da página
-    pg.focus("#wa"); assert pg.evaluate("document.activeElement.id") == "wa"
+    for _ in range(8): pg.keyboard.press("Tab"); seen.add(pg.evaluate("document.activeElement.id"))
+    assert {"wa", "map", "cal"} <= seen, seen
+
+def test_touch_targets(make_page, site_url):
+    pg = make_page(390, 844); pg.add_init_script(FORCE); pg.goto(site_url); pg.wait_for_function("window.BN && BN.Abertura")
+    for s in ("#pular", "#som", "#envelope"): b = pg.locator(s).bounding_box(); assert b["width"] >= 44 and b["height"] >= 44, s
+    pg.click("#pular"); pg.wait_for_function("document.body.hasAttribute('data-aberto')")
+    for s in ("#wa", "#map", "#cal"): pg.locator(s).scroll_into_view_if_needed(); b = pg.locator(s).bounding_box(); assert b["width"] >= 44 and b["height"] >= 44, s
+
+def test_zoom_allowed_and_text_200(make_page, site_url):
+    pg = make_page(390, 844); pg.add_init_script(FORCE); pg.goto(site_url); pg.wait_for_function("window.BN && BN.Abertura"); pg.click("#pular")
+    vp = pg.evaluate("document.querySelector('meta[name=viewport]').content"); assert "user-scalable=no" not in vp and "maximum-scale" not in vp
+    pg.evaluate("document.documentElement.style.fontSize='200%'"); pg.wait_for_timeout(300)
+    assert pg.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1

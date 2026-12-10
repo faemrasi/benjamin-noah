@@ -18,16 +18,12 @@ def test_three_font_families_max():
         names.add(re.findall(r"'([^']+)'", m)[0])
     assert names == {"Fredoka", "Orbitron", "Nunito"}
 
-COPY = ["TRANSMISSÃO ESPECIAL", "MISSÃO BN-01", "Você foi convocado para uma missão muito especial.", "INICIAR MISSÃO",
-        "Benjamin Noah", "Minha primeira volta ao Sol", "Prepare-se para uma aventura espacial!",
+COPY = ["Toque para abrir seu convite", "Pular", "Minha primeira volta ao Sol", "Benjamin Noah",
         "Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo. Agora, nosso pequeno astronauta está completando sua primeira volta ao Sol, e você é nosso convidado especial para celebrar essa missão!",
-        "Celebrar seu primeiro aninho.", "22 de janeiro de 2027, sexta-feira", "18h", "Alcântara's Festas &amp; Eventos",
+        "22/01/2027", "sexta-feira", "18h", "Alcântara's Festas &amp; Eventos",
         "Av. João Liberato, 610", "Caranã, Boa Vista", "69311-107",
-        "CONTAGEM REGRESSIVA PARA A DECOLAGEM", "CONFIRME SEU EMBARQUE",
-        "Estamos preparando uma missão inesquecível e precisamos confirmar nossa tripulação!",
-        "Confirme sua presença até 12/01/2027.", "Confirmar meu embarque", "DESTINO DA MISSÃO", "Traçar rota até a base",
-        "Nosso universo ficará ainda mais especial com a sua presença!", "Nos encontramos nessa missão inesquecível!",
-        "Família do Benjamin Noah"]
+        "Confirme sua presença até 12/01/2027.", "Confirmar presença", "Como chegar", "Salvar na agenda",
+        "Nosso universo ficará ainda mais especial com a sua presença!", "Família do Benjamin Noah"]
 
 def test_html_has_all_chapter_copy():
     h = read("index.html")
@@ -36,8 +32,8 @@ def test_html_has_all_chapter_copy():
 
 def test_html_ids_contract():
     h = read("index.html")
-    for i in ("intro", "hatch", "btn-iniciar", "pular", "som", "page", "cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7",
-              "count", "wa", "map", "cal", "prazo", "orbita", "um", "nome"):
+    for i in ("intro", "envelope", "pular", "som", "page", "volta", "orbita", "trilha", "rastro", "terra", "dia", "meses", "frase",
+              "benjamin-sec", "benjamin", "um", "nome", "festa", "count", "wa", "map", "cal", "prazo"):
         assert f'id="{i}"' in h, i
 
 def test_benjamin_webp_faithful():

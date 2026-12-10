@@ -5,7 +5,7 @@ H = (ROOT / "index.html").read_text(encoding="utf8")
 def test_local_refs_exist_case_sensitive():
     refs = re.findall(r'(?:href|src)="([^"#:]+?)"', H)
     css = "".join(p.read_text(encoding="utf8") for p in ROOT.glob("css/*.css"))
-    refs += [u for u in re.findall(r"url\(['\"]?([^)'\"]+)", css) if not u.startswith(("data:", "http", "#"))]
+    refs += [u for u in re.findall(r"url\(['\"]?([^)'\"]+)", css) if not u.startswith(("data:", "http", "#", "%23"))]
     js = "".join(p.read_text(encoding="utf8") for p in ROOT.glob("js/*.js")); refs += re.findall(r"'(assets/[^']+)'", js)
     assert refs
     for r in set(refs):
@@ -15,7 +15,7 @@ def test_local_refs_exist_case_sensitive():
         assert p.name in [f.name for f in p.parent.iterdir()], r          # maiúsculas/minúsculas exatas (GitHub Pages é case-sensitive)
 
 def test_pages_files_present():
-    assert (ROOT / ".nojekyll").exists() and (ROOT / "index.html").exists() and (ROOT / "og-benjamin.jpg").exists()
+    assert (ROOT / ".nojekyll").exists() and (ROOT / "index.html").exists() and (ROOT / "og-benjamin-v2.jpg").exists()
 
 def test_no_dev_leftovers():
     for f in [ROOT / "index.html", *ROOT.glob("js/*.js"), *ROOT.glob("css/*.css")]:
