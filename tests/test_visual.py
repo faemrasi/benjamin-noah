@@ -11,7 +11,7 @@ def test_screenshots_all_stages(make_page, site_url, viewports):
         shots = {"1-envelope": pg.screenshot()}
         pg.click("#envelope"); pg.wait_for_timeout(900); shots["2-envelope-abrindo"] = pg.screenshot()
         pg.wait_for_function("document.body.hasAttribute('data-aberto')"); pg.wait_for_timeout(3200); shots["3-orbita-girando"] = pg.screenshot()
-        pg.wait_for_function("BN.Orbita.estado()==='fim'"); pg.wait_for_timeout(1300); shots["4-orbita-completa"] = pg.screenshot()
+        pg.wait_for_function("BN.Orbita.estado()==='fim'", timeout=20000); pg.wait_for_timeout(1300); shots["4-orbita-completa"] = pg.screenshot()
         pg.evaluate("document.documentElement.style.scrollBehavior='auto'")
         pg.evaluate("document.getElementById('benjamin-sec').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500); shots["5-benjamin"] = pg.screenshot()
         pg.evaluate("document.getElementById('festa').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500); shots["6-festa"] = pg.screenshot()
