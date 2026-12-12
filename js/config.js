@@ -8,7 +8,7 @@ BN.EVENTO = {
   endereco: 'Av. João Liberato, 610 - Caranã, Boa Vista - RR, 69311-107',
   mapsUrl: 'https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac',
   whatsapp: '5592991528911',                     /* número mantido do projeto atual: +55 92 99152-8911 */
-  mensagemWa: 'Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: \nQuantas pessoas: ',
+  mensagemWa: 'Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: ',
   prazoRsvp: '2027-01-12T23:59:59-04:00'
 };
 

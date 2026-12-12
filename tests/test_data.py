@@ -21,7 +21,7 @@ def test_evento_values_unchanged(make_page, site_url):
 def test_wa_link_encodes_message_and_number(make_page, site_url):
     L = load(make_page, site_url).evaluate("BN.links.build(BN.EVENTO)")
     u = urlparse(L["wa"]); assert u.path == "/5592991528911"
-    assert parse_qs(u.query)["text"][0] == "Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: \nQuantas pessoas: "
+    assert parse_qs(u.query)["text"][0] == "Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: "
 
 def test_cal_link_boa_vista(make_page, site_url):
     q = parse_qs(urlparse(load(make_page, site_url).evaluate("BN.links.build(BN.EVENTO)")["cal"]).query)
