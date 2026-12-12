@@ -1,0 +1,828 @@
+{
+ "base|hc8": {
+  "envelope": {
+   "total": 20,
+   "running": 20,
+   "infinite": 20,
+   "infiniteRunning": 20,
+   "css": 20,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {},
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo",
+    "gira @ g.raios",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "giro @ b.bola::before",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 10
+  },
+  "pagina_topo": {
+   "total": 22,
+   "running": 21,
+   "infinite": 20,
+   "infiniteRunning": 20,
+   "css": 22,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo",
+    "gira @ g.raios",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "giro @ b.bola::before",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 11
+  },
+  "pagina_fim": {
+   "total": 22,
+   "running": 20,
+   "infinite": 20,
+   "infiniteRunning": 20,
+   "css": 22,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo [fora da tela]",
+    "gira @ g.raios [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "giro @ b.bola::before [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 16,
+   "elementsAnimated": 11
+  },
+  "com_foguete": {
+   "total": 25,
+   "running": 23,
+   "infinite": 22,
+   "infiniteRunning": 22,
+   "css": 24,
+   "waapi": 1,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "i.rastro-f": 1,
+    "g.chama": 1,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1,
+    "div.foguete": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "sopro @ i.rastro-f [fora da tela]",
+    "chama @ g.chama [fora da tela]",
+    "respira @ circle.halo [fora da tela]",
+    "gira @ g.raios [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "giro @ b.bola::before [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 19,
+   "elementsAnimated": 14
+  },
+  "css_infinite_decl": null
+ },
+ "atual|hc8": {
+  "envelope": {
+   "total": 24,
+   "running": 23,
+   "infinite": 23,
+   "infiniteRunning": 23,
+   "css": 24,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "span.selo::after": 1,
+    "i.halo": 1,
+    "p.toque": 2,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {},
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "selo-pulso @ span.selo::after",
+    "selo-respira @ i.halo",
+    "toque-respira @ p.toque",
+    "respira @ circle.halo",
+    "gira @ g.raios",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "giro @ b.bola::before",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 13
+  },
+  "pagina_topo": {
+   "total": 26,
+   "running": 24,
+   "infinite": 23,
+   "infiniteRunning": 23,
+   "css": 26,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo",
+    "gira @ g.raios",
+    "cintila @ svg.spk",
+    "nome-varre @ polygon.n-varre",
+    "nome-flare @ svg.n-flare",
+    "nome-flare @ svg.n-flare",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "giro @ b.bola::before",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 14
+  },
+  "pagina_fim": {
+   "total": 26,
+   "running": 23,
+   "infinite": 23,
+   "infiniteRunning": 23,
+   "css": 26,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo [fora da tela]",
+    "gira @ g.raios [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "nome-varre @ polygon.n-varre [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "giro @ b.bola::before [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 20,
+   "elementsAnimated": 14
+  },
+  "com_foguete": {
+   "total": 29,
+   "running": 26,
+   "infinite": 25,
+   "infiniteRunning": 25,
+   "css": 28,
+   "waapi": 1,
+   "transition": 0,
+   "targets": {
+    "i.neb::before": 3,
+    "b.bola::before": 3,
+    "circle.halo": 1,
+    "g.raios": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1,
+    "i.rastro-f": 1,
+    "g.chama": 1,
+    "div.foguete": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "deriva-neb @ i.neb::before",
+    "giro @ b.bola::before",
+    "giro @ b.bola::before",
+    "respira @ circle.halo [fora da tela]",
+    "gira @ g.raios [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "nome-varre @ polygon.n-varre [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "giro @ b.bola::before [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after",
+    "sopro @ i.rastro-f [fora da tela]",
+    "chama @ g.chama [fora da tela]"
+   ],
+   "offscreen": 22,
+   "elementsAnimated": 17
+  },
+  "css_infinite_decl": null
+ },
+ "base|hc2": {
+  "envelope": {
+   "total": 12,
+   "running": 12,
+   "infinite": 12,
+   "infiniteRunning": 12,
+   "css": 12,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {},
+   "infList": [
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 6
+  },
+  "pagina_topo": {
+   "total": 14,
+   "running": 13,
+   "infinite": 12,
+   "infiniteRunning": 12,
+   "css": 14,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 7
+  },
+  "pagina_fim": {
+   "total": 14,
+   "running": 12,
+   "infinite": 12,
+   "infiniteRunning": 12,
+   "css": 14,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 13,
+   "elementsAnimated": 7
+  },
+  "com_foguete": {
+   "total": 17,
+   "running": 15,
+   "infinite": 14,
+   "infiniteRunning": 14,
+   "css": 16,
+   "waapi": 1,
+   "transition": 0,
+   "targets": {
+    "i.rastro-f": 1,
+    "g.chama": 1,
+    "#frase": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1,
+    "div.foguete": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "sopro @ i.rastro-f [fora da tela]",
+    "chama @ g.chama [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 16,
+   "elementsAnimated": 10
+  },
+  "css_infinite_decl": null
+ },
+ "atual|hc2": {
+  "envelope": {
+   "total": 15,
+   "running": 14,
+   "infinite": 14,
+   "infiniteRunning": 14,
+   "css": 15,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "span.selo::after": 1,
+    "p.toque": 2,
+    "svg.spk": 6,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {},
+   "infList": [
+    "selo-pulso @ span.selo::after",
+    "toque-respira @ p.toque",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 8
+  },
+  "pagina_topo": {
+   "total": 18,
+   "running": 16,
+   "infinite": 15,
+   "infiniteRunning": 15,
+   "css": 18,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "cintila @ svg.spk",
+    "nome-varre @ polygon.n-varre",
+    "nome-flare @ svg.n-flare",
+    "nome-flare @ svg.n-flare",
+    "cintila @ svg.spk",
+    "flutua2 @ i.mini",
+    "flutua2 @ i.mini",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "cintila @ svg.spk",
+    "flutua @ div.flutua",
+    "brilho @ rect.brilho",
+    "cintila @ use.fa",
+    "varre @ #wa::after [fora da tela]"
+   ],
+   "offscreen": 1,
+   "elementsAnimated": 10
+  },
+  "pagina_fim": {
+   "total": 18,
+   "running": 15,
+   "infinite": 15,
+   "infiniteRunning": 15,
+   "css": 18,
+   "waapi": 0,
+   "transition": 0,
+   "targets": {
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "cintila @ svg.spk [fora da tela]",
+    "nome-varre @ polygon.n-varre [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after"
+   ],
+   "offscreen": 17,
+   "elementsAnimated": 10
+  },
+  "com_foguete": {
+   "total": 21,
+   "running": 18,
+   "infinite": 17,
+   "infiniteRunning": 17,
+   "css": 20,
+   "waapi": 1,
+   "transition": 0,
+   "targets": {
+    "#frase": 2,
+    "svg.spk": 6,
+    "svg.nome-art": 1,
+    "polygon.n-varre": 1,
+    "svg.n-flare": 2,
+    "i.mini": 2,
+    "div.flutua": 1,
+    "rect.brilho": 1,
+    "use.fa": 1,
+    "#wa::after": 1,
+    "i.rastro-f": 1,
+    "g.chama": 1,
+    "div.foguete": 1
+   },
+   "nonCompositor": {
+    "revela @ #frase": [
+     "filter"
+    ],
+    "brilha @ #frase": [
+     "backgroundPositionX",
+     "backgroundPositionY"
+    ]
+   },
+   "infList": [
+    "cintila @ svg.spk [fora da tela]",
+    "nome-varre @ polygon.n-varre [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "nome-flare @ svg.n-flare [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "flutua2 @ i.mini [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "cintila @ svg.spk [fora da tela]",
+    "flutua @ div.flutua [fora da tela]",
+    "brilho @ rect.brilho [fora da tela]",
+    "cintila @ use.fa [fora da tela]",
+    "varre @ #wa::after",
+    "sopro @ i.rastro-f [fora da tela]",
+    "chama @ g.chama [fora da tela]"
+   ],
+   "offscreen": 19,
+   "elementsAnimated": 13
+  },
+  "css_infinite_decl": null
+ }
+}

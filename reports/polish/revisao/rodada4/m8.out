@@ -1,0 +1,4 @@
+base normal {'UpdateLayoutTree': (80.4, 503), 'Layout': (17.8, 503), 'PrePaint': (59.8, 983), 'Paint': (74.7, 1195), 'Layerize': (90.1, 492), 'RasterTask': (16.1, 1269), 'FireAnimationFrame': (58.4, 491)}
+atual normal {'FireAnimationFrame': (51.9, 496), 'UpdateLayoutTree': (81.2, 507), 'Layout': (20.8, 507), 'PrePaint': (64.2, 990), 'Paint': (82.5, 1276), 'Layerize': (96.8, 495), 'RasterTask': (17.2, 1380)}
+atual sem_anim_nome {'UpdateLayoutTree': (76.9, 433), 'Layout': (16.2, 433), 'PrePaint': (60.9, 841), 'Paint': (80.2, 1030), 'Layerize': (92.5, 421), 'RasterTask': (14.7, 1064), 'FireAnimationFrame': (53.3, 420)}
+atual sem_filtros_anim {'Layout': (17.6, 490), 'PrePaint': (58.6, 958), 'Paint': (83.7, 1156), 'Layerize': (94.5, 479), 'RasterTask': (14.7, 1228), 'FireAnimationFrame': (59.6, 479), 'UpdateLayoutTree': (79.8, 489)}

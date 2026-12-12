@@ -1,0 +1,714 @@
+{
+ "viewports": {
+  "base|320x568": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|360x800": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|390x844": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|430x932": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|768x1024": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|1440x900": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|1920x1080": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|320x568": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|360x800": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|390x844": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|430x932": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|768x1024": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|1440x900": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|1920x1080": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  }
+ },
+ "bloqueio_js": {
+  "base|audio.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|config.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'inicio')"
+   ]
+  },
+  "base|countdown.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'encerrado')"
+   ]
+  },
+  "base|envelope.js": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": true,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|links.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'build')"
+   ]
+  },
+  "base|main.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|orbit.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|space.js": {
+   "aberto": true,
+   "introNoDom": true,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'start')",
+    "pageerror: Cannot read properties of undefined (reading 'start')"
+   ]
+  },
+  "base|util.js": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": true,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'baixo')",
+    "pageerror: BN.$ is not a function",
+    "pageerror: BN.$ is not a function",
+    "pageerror: Cannot read properties of undefined (reading 'get')"
+   ]
+  },
+  "atual|audio.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|config.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'inicio')"
+   ]
+  },
+  "atual|countdown.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'encerrado')"
+   ]
+  },
+  "atual|envelope.js": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": true,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|links.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'build')"
+   ]
+  },
+  "atual|main.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|orbit.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|presentes.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|space.js": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|util.js": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": true,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Cannot read properties of undefined (reading 'baixo')",
+    "pageerror: BN.$ is not a function",
+    "pageerror: BN.$ is not a function",
+    "pageerror: Cannot read properties of undefined (reading 'get')"
+   ]
+  }
+ },
+ "bloqueio_css": {
+  "base|base.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|envelope.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|scenes.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|space.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "base|tokens.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|base.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|envelope.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|presentes.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|scenes.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|space.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "atual|tokens.css": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "console.error: Failed to load resource: net::ERR_FAILED"
+   ]
+  }
+ },
+ "apis": {
+  "base|sem_Element.animate": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|sem_matchMedia": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|localStorage_lanca": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|sem_AudioContext": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|canvas_getContext_null": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|hardwareConcurrency_undefined": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|sem_getAnimations_e_decode": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "base|sem_URLSearchParams": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "pageerror: URLSearchParams is not a constructor"
+   ]
+  },
+  "base|sem_Promise.race": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": false,
+   "pageHidden": "true",
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "pageerror: Promise.race is not a function"
+   ]
+  },
+  "atual|sem_Element.animate": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|sem_matchMedia": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|localStorage_lanca": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|sem_AudioContext": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|canvas_getContext_null": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|hardwareConcurrency_undefined": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|sem_getAnimations_e_decode": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": []
+  },
+  "atual|sem_URLSearchParams": {
+   "aberto": true,
+   "introNoDom": false,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": null,
+   "errs": [
+    "pageerror: URLSearchParams is not a constructor"
+   ]
+  },
+  "atual|sem_Promise.race": {
+   "aberto": false,
+   "introNoDom": true,
+   "safe": false,
+   "pageHidden": null,
+   "overflowX": false,
+   "pageVisible": true,
+   "introOpacity": "1",
+   "errs": [
+    "pageerror: Promise.race is not a function"
+   ]
+  }
+ }
+}
