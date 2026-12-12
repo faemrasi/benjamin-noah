@@ -69,7 +69,7 @@ def test_rsvp_is_main_action(aberto):
     assert "255, 200, 61" in pg.evaluate("getComputedStyle(document.getElementById('wa')).backgroundImage")          # ouro maciço = ação principal
     assert "255, 200, 61)" not in pg.evaluate("getComputedStyle(document.getElementById('map')).backgroundImage").split("),")[0]   # secundários: vidro azul com filete
     u = urlparse(pg.get_attribute("#wa", "href")); q = parse_qs(u.query)["text"][0]
-    assert u.netloc == "wa.me" and u.path == "/5592991528911" and q == "Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: \nQuantas pessoas: "
+    assert u.netloc == "wa.me" and u.path == "/5592991528911" and q == "Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\nNome: "
     assert pg.get_attribute("#map", "href") == "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac"
     qc = parse_qs(urlparse(pg.get_attribute("#cal", "href")).query); assert qc["dates"] == ["20270122T180000/20270122T220000"] and qc["ctz"] == ["America/Boa_Vista"]
     for s in ("#wa", "#map", "#cal"): assert pg.get_attribute(s, "target") == "_blank" and "noopener" in pg.get_attribute(s, "rel")
