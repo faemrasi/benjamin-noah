@@ -57,53 +57,78 @@ function quadro(t){
   ultimo = t; desenha(t - t0);
 }
 
-/* ---------- foguetes ---------- */
+/* ---------- foguetes ----------
+   Três trajetórias determinísticas calculadas a partir de W/H reais (curvas Bézier reamostradas por comprimento de arco):
+   A diagonal ascendente (embaixo-esquerda -> cima-direita) · B travessia horizontal esq->dir com ondulação suave · C entra pela direita e sobe ao alto-esquerdo.
+   O foguete vive em #orbes (z 2, atrás de #page); sobre blocos importantes a opacidade cai para .22, pré-calculada em keyframes no lançamento. */
 var BLOQ = '.nome,.aninho,#benjamin,#um,.msg,.info,#count,.prazo-txt,.btn-principal,.acoes,.titulo,.sub,.fim,.assin,#frase,#contador,#orbita .mes text,#orbita .mes circle,#terra,.kicker';
+var TRAJS = ['A', 'B', 'C'], NPT = 64, OP_BASE = .95, OP_BAIXA = .26, INT_FOG = [8000, 15000], ultTraj = '';
+function tamF(w){ return (w || W) >= 900 ? 42 : 34; }
+function bez(P, t){ var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+  return { x: a * P[0].x + b * P[1].x + c * P[2].x + d * P[3].x, y: a * P[0].y + b * P[1].y + c * P[2].y + d * P[3].y }; }
+function dbez(P, t){ var u = 1 - t, a = 3 * u * u, b = 6 * u * t, c = 3 * t * t;
+  return { x: a * (P[1].x - P[0].x) + b * (P[2].x - P[1].x) + c * (P[3].x - P[2].x), y: a * (P[1].y - P[0].y) + b * (P[2].y - P[1].y) + c * (P[3].y - P[2].y) }; }
+function controles(nome, w, h){
+  var M = tamF(w) * 2.4, a = Math.min(.05 * h, .06 * w), p = function(x, y){ return { x: x, y: y }; };
+  if (nome === 'A') return [p(-M, h + M), p(.28 * w, .78 * h), p(.5 * w, .3 * h), p(w + M, -M)];
+  if (nome === 'B') return [p(-M, .58 * h), p(.3 * w, .58 * h - a * 1.6), p(.64 * w, .46 * h + a * 1.6), p(w + M, .4 * h)];
+  return [p(w + M, .7 * h), p(.74 * w, .64 * h), p(.4 * w, .42 * h), p(-M, .04 * h)];
+}
+function trajetoria(nome, w, h){
+  w = w || W || window.innerWidth; h = h || H || window.innerHeight; if (TRAJS.indexOf(nome) < 0) nome = 'A';
+  var P = controles(nome, w, h), D = 240, d = [], acc = [0], i, k, t, q, ang0 = 0;
+  for (i = 0; i <= D; i++) d.push(bez(P, i / D));
+  for (i = 1; i <= D; i++) acc.push(acc[i - 1] + Math.hypot(d[i].x - d[i - 1].x, d[i].y - d[i - 1].y));
+  var pts = [], j = 0, tot = acc[D], vx0 = 1e9, vx1 = -1e9, vy0 = 1e9, vy1 = -1e9;
+  for (k = 0; k < NPT; k++){
+    q = tot * k / (NPT - 1); while (j < D - 1 && acc[j + 1] < q) j++;
+    t = (j + (acc[j + 1] > acc[j] ? (q - acc[j]) / (acc[j + 1] - acc[j]) : 0)) / D;
+    var c = bez(P, t), v = dbez(P, t), an = Math.atan2(v.y, v.x) * 180 / Math.PI + 90;      /* o nariz do SVG aponta para cima */
+    an = ((an % 360) + 360) % 360; pts.push({ x: +c.x.toFixed(2), y: +c.y.toFixed(2), ang: +an.toFixed(2) });
+    if (c.x >= 0 && c.x <= w && c.y >= 0 && c.y <= h){ vx0 = Math.min(vx0, c.x); vx1 = Math.max(vx1, c.x); vy0 = Math.min(vy0, c.y); vy1 = Math.max(vy1, c.y); }
+  }
+  return { nome: nome, comprimento: tot, pontos: pts, cobertura: { x: vx1 > vx0 ? +((vx1 - vx0) / w).toFixed(3) : 0, y: vy1 > vy0 ? +((vy1 - vy0) / h).toFixed(3) : 0 } };
+}
 function bloqueios(){
+  if (!document.body.hasAttribute('data-aberto')) return [];          /* envelope: #page está oculta, nada a proteger */
   var q = document.querySelectorAll(BLOQ), out = [], i, r;
-  for (i = 0; i < q.length; i++){ r = q[i].getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.bottom > -80 && r.top < H + 80) out.push(r); }
+  for (i = 0; i < q.length; i++){ r = q[i].getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.bottom > -80 && r.top < H + 80 && getComputedStyle(q[i]).visibility !== 'hidden') out.push(r); }
   return out;
-}
-function faixa(lado){            /* centro do foguete circula só nas bordas; desktop tem faixa mais larga */
-  var larg = W >= 900 ? [.03, .15] : [-.035, .015], a = larg[0] * W, b = larg[1] * W;
-  return lado === 'e' ? [a, b] : [W - b, W - a];
-}
-function lacunas(f, bl, hw){
-  var x0 = f[0] - hw, x1 = f[1] + hw, iv = [], i, g = [], cur = -70, fim = H + 70;
-  for (i = 0; i < bl.length; i++) if (bl[i].right > x0 - 4 && bl[i].left < x1 + 4) iv.push([bl[i].top - 12, bl[i].bottom + 12]);
-  iv.sort(function(a, b){ return a[0] - b[0]; });
-  for (i = 0; i < iv.length; i++){ if (iv[i][0] > cur) g.push([cur, iv[i][0]]); cur = Math.max(cur, iv[i][1]); }
-  if (cur < fim) g.push([cur, fim]);
-  return g.filter(function(z){ return z[1] - z[0] >= 250; });
 }
 var SVG_F = '<svg viewBox="0 0 60 130" focusable="false"><g class="chama"><path d="M24 92c0 14 6 30 6 30s6-16 6-30z" fill="#FFC83D"/><path d="M27 92c0 8 3 16 3 16s3-8 3-16z" fill="#FFF5DC"/></g>' +
   '<path d="M30 4c10 10 14 26 14 46v40H16V50C16 30 20 14 30 4z" fill="#FFF5DC"/><path d="M30 4c10 10 14 26 14 46v40H30z" fill="#C9D4EE"/>' +
   '<path d="M16 62L4 86v10l12-8zM44 62l12 24v10l-12-8z" fill="#FFC83D"/><circle cx="30" cy="44" r="9" fill="#10265C" stroke="#7FA6E8" stroke-width="3"/><circle cx="27" cy="41" r="2.6" fill="#7FA6E8"/>' +
   '<rect x="16" y="86" width="28" height="6" fill="#B8801A"/></svg>';
+/* keyframes de transform + opacidade; a opacidade cai onde o corpo do foguete cruzaria um bloco importante (com 1 amostra de folga) */
+function montaKf(P, tam, hgt, bl){
+  var n = P.length, rad = tam * .95 + 8, dim = [], i, k, r, out = [];
+  for (i = 0; i < n; i++){ dim[i] = false;
+    for (k = 0; k < bl.length && !dim[i]; k++){ r = bl[k]; dim[i] = P[i].x > r.left - rad && P[i].x < r.right + rad && P[i].y > r.top - rad && P[i].y < r.bottom + rad; } }
+  for (i = 0; i < n; i++){
+    var ds = dim[i] || (i > 0 && dim[i - 1]) || (i < n - 1 && dim[i + 1]), e = Math.min(i, n - 1 - i), ent = Math.min(1, e / 3);
+    out.push({ transform: 'translate3d(' + (P[i].x - tam / 2).toFixed(1) + 'px,' + (P[i].y - hgt / 2).toFixed(1) + 'px,0) rotate(' + P[i].ang.toFixed(1) + 'deg) scale(' + (.55 + .45 * ent).toFixed(2) + ')',
+      opacity: +((ds ? OP_BAIXA : OP_BASE) * ent).toFixed(3), offset: i / (n - 1) });
+  }
+  return out;
+}
 function foguete(op){
   op = op || {};
   if (BN.reduce || document.hidden || fogAtivo || !started) return false;
   var host = document.getElementById('orbes'); if (!host || !host.animate) return false;
-  var bl = bloqueios(), tam = W >= 900 ? rnd(28, 38) : rnd(28, 34), hw = tam * (W >= 900 ? .85 : .6), lados = ['e', 'd'].sort(function(){ return Math.random() - .5; }), L = null, f, gs, g;
-  for (var i = 0; i < 2 && !L; i++){ f = faixa(lados[i]); gs = op.forcar ? [[-70, H + 70]] : lacunas(f, bl, hw); if (gs.length) { L = { lado: lados[i], f: f, g: pick(gs) }; } }
-  if (!L) return false;
-  g = L.g; var sobe = Math.random() < .5, topo = g[0] <= -60 ? -60 : g[0] + 52, base = g[1] >= H + 60 ? H + 60 : g[1] - 52;
-  var y0 = sobe ? base : topo, y1 = sobe ? topo : base, curva = pick([-1, 0, 1]), amp = (L.f[1] - L.f[0]) * (curva ? .9 : .25);
-  var xa = rnd(L.f[0], L.f[1]), xs = [xa, xa + curva * amp * .5, xa - curva * amp * .25, xa + curva * amp * .35];
-  xs = xs.map(function(x){ return Math.max(L.f[0], Math.min(L.f[1], x)); });
-  var P = [0, 1, 2, 3].map(function(k){ return { x: xs[k], y: y0 + (y1 - y0) * k / 3 }; });
-  function ang(a, b){ return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90; }
-  var A = [ang(P[0], P[1]), ang(P[0], P[2]), ang(P[1], P[3]), ang(P[2], P[3])];
-  var dist = Math.abs(y1 - y0), dur = op.duracao || Math.max(4500, Math.min(10000, dist / 80 * 1000));
+  var nome = TRAJS.indexOf(op.traj) >= 0 ? op.traj : pick(TRAJS.filter(function(n){ return n !== ultTraj; }));
+  var T = trajetoria(nome), tam = tamF(), hgt = tam * 130 / 60, kf = montaKf(T.pontos, tam, hgt, bloqueios());
+  var dur = op.duracao || Math.max(4000, Math.min(7000, T.comprimento / 280 * 1000));
   var el = document.createElement('div'); el.className = 'foguete'; el.setAttribute('aria-hidden', 'true'); el.style.width = tam + 'px'; el.innerHTML = '<i class="rastro-f"></i>' + SVG_F;
   host.appendChild(el);
-  var pos = function(p, a){ return 'translate3d(' + (p.x - tam / 2).toFixed(1) + 'px,' + (p.y - tam * .54).toFixed(1) + 'px,0) rotate(' + a.toFixed(1) + 'deg)'; };
-  var kf = [{ transform: pos(P[0], A[0]), opacity: 0, offset: 0 }, { transform: pos(P[0], A[0]), opacity: .92, offset: .1 }, { transform: pos(P[1], A[1]), opacity: .95, offset: .36 },
-            { transform: pos(P[2], A[2]), opacity: .95, offset: .7 }, { transform: pos(P[3], A[3]), opacity: .92, offset: .92 }, { transform: pos(P[3], A[3]), opacity: 0, offset: 1 }];
-  var an; try { an = el.animate(kf, { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); } catch (e) { host.removeChild(el); return false; }
-  fogAtivo = { el: el, an: an }; lancados++; rota = L.lado + (sobe ? 's' : 'd') + curva;
+  var an; try { an = el.animate(kf, { duration: dur, easing: 'cubic-bezier(.33,0,.67,1)', fill: 'forwards' }); } catch (e) { host.removeChild(el); return false; }
+  fogAtivo = { el: el, an: an, P: T.pontos, tam: tam, hgt: hgt }; lancados++; rota = nome; ultTraj = nome;
   an.onfinish = function(){ if (el.parentNode) el.parentNode.removeChild(el); if (fogAtivo && fogAtivo.el === el) fogAtivo = null; };
   return true;
+}
+function reOpacidade(){          /* a página rolou durante o voo: recalcula só os blocos (mantém o tempo da animação) */
+  var f = fogAtivo; if (!f || !f.an.effect || !f.an.effect.setKeyframes) return;
+  try { f.an.effect.setKeyframes(montaKf(f.P, f.tam, f.hgt, bloqueios())); } catch (e) {}
 }
 function limpaFoguete(){ if (fogAtivo){ try { fogAtivo.an.cancel(); } catch (e) {} if (fogAtivo.el.parentNode) fogAtivo.el.parentNode.removeChild(fogAtivo.el); fogAtivo = null; } }
 
@@ -116,10 +141,11 @@ function cadente(){
 }
 
 /* ---------- agenda natural ---------- */
+function intervalo(){ return rnd(INT_FOG[0], INT_FOG[1]); }
 function fogMs(){ var o = window.__fogMs; return o ? o : null; }
 function agendaF(primeiro){
   clearTimeout(tmF); if (!run || BN.reduce) return; var o = fogMs();
-  var d = primeiro ? (o ? o[0] : 4500) : (o ? o[1] : rnd(14000, 26000));
+  var d = primeiro ? (o ? o[0] : 4500) : (o ? o[1] : intervalo());
   tmF = setTimeout(function(){ var ok = foguete(); if (ok) agendaF(false); else tmF = setTimeout(function(){ agendaF(true); }, o ? o[1] : 3000); }, d);
 }
 function agendaC(){ clearTimeout(tmC); if (!run || BN.reduce) return; tmC = setTimeout(function(){ cadente(); agendaC(); }, rnd(9000, 16000)); }
@@ -128,6 +154,7 @@ function agendaC(){ clearTimeout(tmC); if (!run || BN.reduce) return; tmC = setT
 var pars = [], tick = false;
 function varre(){ tick = false; sy = window.pageYOffset || 0;
   for (var i = 0; i < pars.length; i++) pars[i].e.style.setProperty('--py', (-sy * pars[i].f).toFixed(1) + 'px');
+  if (fogAtivo) reOpacidade();
   if (estatico && started) desenha(0); }
 function parallax(){ pars = [].slice.call(document.querySelectorAll('[data-p]')).map(function(e){ return { e: e, f: parseFloat(e.getAttribute('data-p')) || 0 }; });
   if (BN.reduce || !pars.length) return;
@@ -142,13 +169,13 @@ function start(){
 }
 function stop(){ run = false; agendado = false; cancelAnimationFrame(id); clearTimeout(tmF); clearTimeout(tmC); limpaFoguete(); }
 document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else if (started && !estatico) start(); });
-var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started && cx){ tamanho(); if (estatico || !run) desenha(0); } }, 180); });
+var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started && cx){ tamanho(); limpaFoguete(); if (estatico || !run) desenha(0); } }, 180); });
 BN.Espaco = {
   get n(){ return LONGE.length + MEDIA.length + GRANDE.length + POEIRA.length || CFG.l + CFG.m + CFG.g + CFG.p; },
   nivel: nivel,
   camadas: function(){ return { longe: CFG.l, media: CFG.m, grande: CFG.g, poeira: CFG.p }; },
   start: start, stop: stop, running: function(){ return run; }, estatico: function(){ return estatico; }, agendado: function(){ return agendado; },
-  foguete: foguete, cadente: cadente, lancados: function(){ return lancados; }, ultimaRota: function(){ return rota; }, parallax: parallax
+  foguete: foguete, trajetoria: trajetoria, intervalo: intervalo, cadente: cadente, lancados: function(){ return lancados; }, ultimaRota: function(){ return rota; }, parallax: parallax
 };
 parallax();
 if (cx && (BN.reduce)) { montaSprites(); tamanho(); popula(); started = true; estatico = true; t0 = performance.now(); desenha(0); }
