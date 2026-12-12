@@ -397,3 +397,27 @@ def test_botoes_nunca_sao_cobertos_pela_decoracao(aberto):
           return [[.5,.5],[.15,.5],[.85,.5],[.5,.2],[.5,.8]].every(([a,b])=>{const t=document.elementFromPoint(r.left+r.width*a,r.top+r.height*b);return t&&(t===e||e.contains(t))})}""", s)
         assert ok, s
     pg.click("#cal", trial=True)         # o toque chega ao botão mesmo com foguete/cadente em cena
+
+
+def test_rodada1_barra_do_navegador_nao_cancela_o_foguete(aberto):
+    """R1-04: só a mudança de LARGURA cancela o voo; recolher a barra (altura) não faz o foguete sumir."""
+    pg = aberto(390, 844)
+    assert pg.evaluate("BN.Espaco.foguete({forcar:true,traj:'B'})")
+    pg.set_viewport_size({"width": 390, "height": 780}); pg.wait_for_timeout(500)
+    assert pg.evaluate("document.querySelectorAll('.foguete').length") == 1
+
+
+def test_rodada1_foguete_nao_voa_nitido_sobre_o_conteudo_dos_presentes(aberto):
+    """R1-03: com o accordion aberto e à vista, nenhum ponto do voo com opacidade ≥.5 cai dentro do texto dos cards."""
+    pg = aberto(390, 844)
+    pg.evaluate("document.querySelector('.presentes').open = true"); pg.wait_for_timeout(700)
+    pg.evaluate("document.querySelector('.pr-cont').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+    pg.add_style_tag(content='#page *{visibility:hidden!important}#page .pr-cont,#page .pr-cont *{visibility:visible!important}')  # só o conteúdo dos presentes conta como bloco
+    for _ in range(8):
+        pg.evaluate("BN.Espaco.foguete({forcar:true,traj:'B'})")
+        dentro = pg.evaluate("""() => { const el = document.querySelector('.foguete'); if (!el) return 0;
+            const r = document.querySelector('.pr-cont').getBoundingClientRect(), w = el.offsetWidth; let n = 0;
+            el.getAnimations()[0].effect.getKeyframes().forEach(k => { const m = /translate3d\\(([-\\d.]+)px,\\s*([-\\d.]+)px/.exec(k.transform || '');
+              if (m && +k.opacity >= .5) { const x = +m[1] + w / 2, y = +m[2] + w; if (x > r.left && x < r.right && y > r.top && y < r.bottom) n++; } }); return n; }""")
+        pg.evaluate("document.querySelectorAll('.foguete').forEach(e => e.getAnimations().forEach(a => a.finish()))"); pg.wait_for_timeout(120)
+        assert dentro == 0

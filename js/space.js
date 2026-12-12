@@ -63,7 +63,7 @@ function quadro(t){
    A cada lançamento geramos VARIANTES da forma (pontos de passagem, altitude, curvatura) e voamos a mais visível com o scroll atual.
    O foguete vive em #voo (z 6: acima da página, abaixo do envelope; pointer-events:none). Opacidade pré-calculada: .95 em áreas livres,
    .25 sobre blocos de texto, 0 ("passa atrás") sobre o rosto e botões. O tempo é distribuído para demorar nos trechos livres e cruzar depressa os cobertos. */
-var BLOQ = '.nome,.aninho,#benjamin,#um,.msg,.info,#count,.prazo-txt,.btn-principal,.acoes,.titulo,.sub,.fim,.assin,#frase,#contador,#orbita .mes text,#orbita .mes circle,#terra,.kicker';
+var BLOQ = '.nome,.aninho,#benjamin,#um,.msg,.info,#count,.prazo-txt,.btn-principal,.acoes,.titulo,.sub,.fim,.assin,.pr-cont,#frase,#contador,#orbita .mes text,#orbita .mes circle,#terra,.kicker';
 var OCULTA = '#benjamin,#um,.btn-principal,.acoes,#wa,#map,#cal,#som,.chip-som,button,summary,a.btn';          /* rosto e botões: o foguete some "atrás" */
 var TRAJS = ['A', 'B', 'C'], NPT = 96, OP_BASE = .95, OP_TEXTO = .25, INT_FOG = [8000, 15000], NVAR = 120, ultTraj = '', voo = null;
 function tamF(w){ return (w || W) >= 900 ? 52 : 44; }
@@ -193,7 +193,7 @@ function foguete(op){
   host.appendChild(el);
   var an; try { an = el.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' }); } catch (e) { host.removeChild(el); return false; }
   fogAtivo = { el: el, an: an, P: T.pontos, tam: tam, hgt: hgt, off: pl.off }; lancados++; rota = nome; ultTraj = nome; ultVoo = { traj: nome, variante: pl.v, visivel: pl.vb.frac, trecho: pl.vb.trecho, duracao: dur };
-  an.onfinish = function(){ if (el.parentNode) el.parentNode.removeChild(el); if (fogAtivo && fogAtivo.el === el) fogAtivo = null; };
+  an.onfinish = function(){ if (el.parentNode) el.parentNode.removeChild(el); if (fogAtivo && fogAtivo.el === el) fogAtivo = null; if (run && !fogMs()) agendaF(false); };
   return true;
 }
 function reOpacidade(){          /* a página rolou durante o voo: recalcula só a opacidade (posições e tempos ficam; mantém o tempo da animação) */
@@ -216,7 +216,7 @@ function fogMs(){ var o = window.__fogMs; return o ? o : null; }
 function agendaF(primeiro){
   clearTimeout(tmF); if (!run || BN.reduce) return; var o = fogMs();
   var d = primeiro ? (o ? o[0] : 4500) : (o ? o[1] : intervalo());
-  tmF = setTimeout(function(){ var ok = foguete(); if (ok) agendaF(false); else tmF = setTimeout(function(){ agendaF(true); }, o ? o[1] : 3000); }, d);
+  tmF = setTimeout(function(){ var ok = foguete(); if (ok) { if (fogMs()) agendaF(false); } else tmF = setTimeout(function(){ agendaF(true); }, o ? o[1] : 3000); }, d);
 }
 function agendaC(){ clearTimeout(tmC); if (!run || BN.reduce) return; tmC = setTimeout(function(){ cadente(); agendaC(); }, rnd(9000, 16000)); }
 
@@ -240,7 +240,10 @@ function start(){
 }
 function stop(){ run = false; agendado = false; cancelAnimationFrame(id); clearTimeout(tmF); clearTimeout(tmC); limpaFoguete(); }
 document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else if (started && !estatico) start(); });
-var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started && cx){ tamanho(); limpaFoguete(); if (estatico || !run) desenha(0); } }, 180); });
+var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started && cx){ var w0 = W; tamanho(); if (W !== w0) limpaFoguete(); else if (fogAtivo) reOpacidade(); if (estatico || !run) desenha(0); } }, 180); });
+/* a página ficou visível ou o layout mudou (abrir presentes): a opacidade do foguete acompanha os blocos reais */
+document.addEventListener('bn:aberto', function(){ if (fogAtivo) reOpacidade(); });
+document.addEventListener('toggle', function(){ if (fogAtivo) reOpacidade(); }, true);
 BN.Espaco = {
   get n(){ return LONGE.length + MEDIA.length + GRANDE.length + POEIRA.length || CFG.l + CFG.m + CFG.g + CFG.p; },
   nivel: nivel,

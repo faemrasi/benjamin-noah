@@ -139,3 +139,14 @@ def test_rsvp_maps_calendar_untouched(aberto):
 def test_hidden_without_js(make_page, site_url):
     pg = make_page(390, 844, java_script_enabled=False); pg.goto(site_url)
     assert not pg.locator(D).is_visible() and pg.locator("#wa").is_visible()           # seção opcional: sem JS não aparece vazia
+
+
+def test_rodada1_categorias_nao_ficam_sozinhas_em_768(make_page, site_url):
+    """R1-01: em ≥600px 'Livrinhos' e 'Outras sugestões' dividem a mesma linha."""
+    from conftest import FORCE8
+    pg = make_page(768, 1024); pg.add_init_script(FORCE8); pg.goto(site_url)
+    pg.click("#pular"); pg.wait_for_function("document.body.hasAttribute('data-aberto')"); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelector('.presentes').open = true"); pg.wait_for_timeout(700)
+    r = pg.evaluate("""() => { const t = n => document.querySelector('.pr-cat[data-cat='+n+']'); const a = t('livros') || t('livrinhos'), b = t('outras');
+        const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return [Math.abs(A.top - B.top), A.width, B.width]; }""")
+    assert r[0] < 4 and r[1] < 600 and r[2] < 600
