@@ -1,37 +1,64 @@
-/* Abertura: envelope (≈2 s). Só transform/opacity animam. */
+/* Abertura: envelope vivo (≈2 s). #intro é transparente: nebulosas, estrelas e planetas compartilhados (#fundo/#sky/#orbes) aparecem atrás.
+   O envelope em si é estático (nada de flutuar/balançar); o movimento vem do cenário. Só transform/opacity animam. */
 #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(56px,env(safe-area-inset-top)) 20px max(72px,env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse at 50% 40%,rgba(36,101,206,.28),transparent 60%),var(--c-fundo);transition:opacity .5s var(--ease-suave)}
+  background:radial-gradient(ellipse 72% 46% at 50% 46%,rgba(36,101,206,.2),transparent 72%),radial-gradient(ellipse 42% 26% at 50% 60%,rgba(255,200,61,.07),transparent 72%);
+  transition:opacity .5s var(--ease-suave)}
 #intro.is-out{opacity:0;pointer-events:none}
-.env-col{display:flex;flex-direction:column;align-items:center;gap:22px}
-#envelope{--w:min(84vw,520px,calc((100svh - 200px) * 1.42));position:relative;width:var(--w);aspect-ratio:7/5;padding:0;border:0;background:none;border-radius:12px;perspective:1100px;cursor:pointer;
-  filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));transition:transform var(--t-curto) var(--ease-suave)}
-#envelope:hover{transform:translateY(-3px)}
-#envelope:focus-visible{outline-offset:8px}
+.env-col{display:flex;flex-direction:column;align-items:center;gap:26px}
+#envelope{--w:min(84vw,520px,calc((100svh - 200px) * 1.42));position:relative;width:var(--w);aspect-ratio:7/5;padding:0;border:0;background:none;border-radius:12px;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#envelope:focus-visible{outline-offset:10px}
 #envelope>span{position:absolute;display:block}
-.papel{background-color:#10265C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.18))}
-.costas{inset:0;border-radius:12px;background-color:#0b1c4a}
-.carta{left:6%;right:6%;top:7%;bottom:10%;border-radius:8px;background:linear-gradient(180deg,#FFF9EA,#FFF0CC);box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8%;
-  transition:transform .6s var(--ease-suave)}
+.papel{--ruido:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-color:#10265C;background-image:var(--ruido),linear-gradient(160deg,rgba(127,166,232,.14),rgba(0,0,0,.16))}
+/* costas + forro: sombra de contato natural (sem filter, para não repintar a cada quadro do selo) */
+.costas{inset:0;border-radius:12px;background-color:#0b1c4a;
+  background-image:var(--ruido),repeating-linear-gradient(135deg,rgba(255,200,61,.06) 0 2px,transparent 2px 11px),linear-gradient(160deg,rgba(127,166,232,.1),rgba(0,0,0,.28));
+  box-shadow:0 26px 38px -10px rgba(0,0,0,.6),0 8px 14px rgba(0,0,0,.3),0 0 34px rgba(36,101,206,.3),0 0 0 1px rgba(127,166,232,.22)}
+.carta{left:6%;right:6%;top:7%;bottom:10%;border-radius:8px;background:linear-gradient(180deg,#FFF9EA,#FFF0CC);box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 0 0 1px rgba(184,128,26,.28);display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8%;
+  transition:transform .65s var(--ease-suave)}
 .carta-1{font-family:var(--f-nome);font-weight:700;font-size:calc(var(--w) * .13);line-height:1;color:var(--c-ouro-escuro)}
 .carta-nome{font-family:var(--f-nome);font-weight:600;font-size:calc(var(--w) * .06);color:var(--c-superficie);margin-top:4px}
-.frente{inset:0;border-radius:12px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background-color:#122a66}
+.frente{inset:0;border-radius:12px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background-color:#17337c}
+.frente svg,.aba svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .filete{position:absolute;inset:9px;border:1px solid rgba(255,200,61,.5);border-radius:7px}
-.pt{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:var(--c-lunar);opacity:.7}
-.pt.g{background:var(--c-ouro);width:4px;height:4px}
-.aba{left:0;right:0;top:0;height:58%;z-index:3;transform-origin:50% 0;transform:rotateX(0);transition:transform .55s var(--ease-suave) .12s,z-index 0s linear .4s}
-.aba .papel{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;background-color:#0f2459}
-.aba svg{position:absolute;inset:0;width:100%;height:100%}
+.aba{left:0;right:0;top:0;height:58%;z-index:3;transform-origin:50% 0;transform:rotateX(0);transition:transform .6s var(--ease-suave) .28s,z-index 0s linear .52s}
+.aba .papel{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;background-color:#1a3a86}
+/* selo BN: metal dourado em relevo (aro cônico + disco biselado), halo que respira e anel que pulsa de tempos em tempos */
 .selo{z-index:4;left:50%;top:58%;width:calc(var(--w) * .2);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex!important;align-items:center;justify-content:center;
-  font-family:var(--f-nome);font-weight:700;font-size:calc(var(--w) * .066);letter-spacing:.02em;color:#FFE9A8;text-shadow:0 1px 0 #6b4609;
-  background:radial-gradient(circle at 38% 32%,#E9B64A,#B8801A 52%,#7a520e);box-shadow:inset 0 0 0 3px rgba(255,224,138,.35),inset 0 -4px 8px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.4);
-  transition:transform .3s var(--ease-suave),opacity .25s}
+  font-family:var(--f-nome);font-weight:700;font-size:calc(var(--w) * .074);letter-spacing:.02em;color:#6b4609;
+  text-shadow:0 1px 0 rgba(255,241,191,.8),0 -1px 0 rgba(90,56,6,.5);
+  background:conic-gradient(from 200deg,#FFF1BF,#E9B64A 16%,#8c5f10 32%,#E9B64A 50%,#FFF1BF 64%,#B8801A 82%,#FFF1BF);
+  box-shadow:0 5px 12px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4),0 0 0 1px rgba(255,224,138,.55),0 0 20px rgba(255,200,61,.28);
+  transition:transform .14s var(--ease-suave),opacity .3s var(--ease-suave) .12s}
+.selo::before{content:"";position:absolute;inset:11%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 34% 26%,#FFE9A8,#E9B64A 44%,#B8801A 78%,#8c5f10);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -3px 6px rgba(90,56,6,.6),0 0 0 1px rgba(90,56,6,.45)}
+.selo::after{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;border:2px solid rgba(255,224,138,.85);opacity:0;animation:selo-pulso 4.6s ease-out 1.2s infinite}
+.selo .halo{position:absolute;inset:-50%;border-radius:50%;z-index:-2;display:block;background:radial-gradient(closest-side,transparent 46%,rgba(255,200,61,.34) 58%,transparent 100%);animation:selo-respira 4.6s ease-in-out infinite}
+@keyframes selo-pulso{0%{transform:scale(1);opacity:0}5%{opacity:.75}38%,100%{transform:scale(1.75);opacity:0}}
+@keyframes selo-respira{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1.06);opacity:1}}
+@keyframes selo-flash{from{transform:scale(.9);opacity:1}to{transform:scale(2.5);opacity:0}}
+/* toque: o selo responde na hora (classe .tocado via ponteiro; :active cobre teclado/dispositivos sem eventos de ponteiro) */
+.tocado .selo,#envelope:active .selo{transform:translate(-50%,-50%) scale(.9)}
+.tocado .halo,#envelope:active .halo{animation:none;opacity:1;transform:scale(1.1)}
 #envelope .frente{z-index:2}#envelope .carta{z-index:1}
-.abrindo .selo{transform:translate(-50%,-50%) scale(.6);opacity:0}
+.abrindo .selo{transform:translate(-50%,-50%) scale(.7);opacity:0}
+.abrindo .selo::after{animation:none;opacity:0}
+.abrindo .selo .halo{animation:selo-flash .55s ease-out forwards}
 .abrindo .aba{transform:rotateX(180deg);z-index:0}
 .carta-sobe .carta{transform:translateY(-48%)}
-.toque{font-family:var(--f-nome);font-weight:500;font-size:clamp(1.05rem,4.6vw,1.3rem);color:var(--c-ouro-claro);letter-spacing:.02em;transition:opacity .3s}
-.abrindo .toque{opacity:0}
-#pular{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;min-width:var(--toque);min-height:var(--toque);padding:0 16px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--c-texto-2);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+/* dica: entra discreta e depois respira de leve */
+.toque{font-family:var(--f-nome);font-weight:500;font-size:clamp(1.05rem,4.6vw,1.3rem);color:var(--c-ouro-claro);letter-spacing:.02em;text-shadow:0 1px 10px rgba(6,13,41,.95),0 0 3px rgba(6,13,41,.8);
+  animation:toque-in .9s var(--ease-suave) .45s both,toque-respira 3.8s ease-in-out 1.5s infinite alternate}
+@keyframes toque-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toque-respira{from{opacity:1}to{opacity:.68}}
+@keyframes toque-sai{from{opacity:1}to{opacity:0}}
+.abrindo .toque{opacity:0;animation:toque-sai .25s linear forwards}
+/* partículas luminosas da abertura (WAAPI; criadas e removidas pelo js) */
+.fx{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.lum{position:absolute;left:0;top:0;display:block;opacity:0;pointer-events:none;will-change:transform,opacity;color:var(--c-ouro-claro)}
+.lum.c{border-radius:50%;background:radial-gradient(circle,#FFF5DC 0,#FFE08A 45%,rgba(255,200,61,.5) 100%);box-shadow:0 0 8px 2px rgba(255,200,61,.65)}
+.lum.e{fill:currentColor}
+#pular{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;min-width:var(--toque);min-height:var(--toque);padding:0 16px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--c-texto-2);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 8px rgba(6,13,41,.95)}
 /* música: um botão só, discreto */
 .chip-som{position:fixed;z-index:60;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:var(--toque);height:var(--toque);padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;
   border:1px solid var(--c-linha);background:rgba(16,38,92,.7);color:var(--c-lunar)}
