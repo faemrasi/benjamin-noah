@@ -82,6 +82,6 @@ Rollback: a última versão estável anterior ao polimento é o commit `d3a5512`
 ```
 git revert -m 1 <commit-do-merge>      # preferido: preserva o histórico
 # ou, se necessário:
-git checkout estavel-v3 -- . && git commit -m "rollback para estavel-v3" && git push
+git restore --source=estavel-v3 --staged --worktree :/ && git commit -m "rollback para estavel-v3" && git push origin main
 ```
 Nunca use force push.

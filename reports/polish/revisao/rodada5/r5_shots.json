@@ -1,0 +1,696 @@
+{
+ "foguete-390x844-topo-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": -11,
+    "y": 813,
+    "op": 0.930084
+   },
+   {
+    "x": -10,
+    "y": 468,
+    "op": 0.95
+   },
+   {
+    "x": -9,
+    "y": 114,
+    "op": 0.934645
+   }
+  ],
+  "ultimoVoo": null
+ },
+ "foguete-390x844-topo-head-A": {
+  "ok": true,
+  "dur_ms": 7000,
+  "quadros": [
+   {
+    "x": 98,
+    "y": 581,
+    "op": 0
+   },
+   {
+    "x": 286,
+    "y": 118,
+    "op": 0.95
+   },
+   {
+    "x": 294,
+    "y": 59,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "A",
+   "variante": 27,
+   "visivel": 0.4357032457496136,
+   "trecho": 0.40772797527047916,
+   "duracao": 7000,
+   "avaliadas": 24
+  }
+ },
+ "foguete-390x844-topo-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 146,
+    "y": 130,
+    "op": 0.95
+   },
+   {
+    "x": 224,
+    "y": 123,
+    "op": 0.95
+   },
+   {
+    "x": 301,
+    "y": 117,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "B",
+   "variante": 31,
+   "visivel": 0.8287213114754094,
+   "trecho": 0.8287213114754094,
+   "duracao": 6500,
+   "avaliadas": 5
+  }
+ },
+ "foguete-390x844-topo-head-C": {
+  "ok": true,
+  "dur_ms": 6663.383437999139,
+  "quadros": [
+   {
+    "x": 101,
+    "y": 252,
+    "op": 0.95
+   },
+   {
+    "x": 30,
+    "y": 94,
+    "op": 0.95
+   },
+   {
+    "x": 14,
+    "y": 46,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "C",
+   "variante": 104,
+   "visivel": 0.4598662207357858,
+   "trecho": 0.44113712374581926,
+   "duracao": 6663.383437999139,
+   "avaliadas": 24
+  }
+ },
+ "foguete-390x844-meio-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": -3,
+    "y": 63,
+    "op": 0.930084
+   },
+   {
+    "x": -3,
+    "y": 409,
+    "op": 0.95
+   },
+   {
+    "x": -5,
+    "y": 762,
+    "op": 0.934645
+   }
+  ],
+  "ultimoVoo": null
+ },
+ "foguete-390x844-meio-head-A": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 29,
+    "y": 567,
+    "op": 0.95
+   },
+   {
+    "x": 155,
+    "y": 541,
+    "op": 0.35
+   },
+   {
+    "x": 347,
+    "y": 449,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "A",
+   "variante": 109,
+   "visivel": 0.40189189189189223,
+   "trecho": 0.257837837837838,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-390x844-meio-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 153,
+    "y": 443,
+    "op": 0.95
+   },
+   {
+    "x": 196,
+    "y": 452,
+    "op": 0.95
+   },
+   {
+    "x": 239,
+    "y": 461,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "B",
+   "variante": 53,
+   "visivel": 0.5632748538011694,
+   "trecho": 0.5632748538011694,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-390x844-meio-head-C": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 366,
+    "y": 457,
+    "op": 0.95
+   },
+   {
+    "x": 197,
+    "y": 315,
+    "op": 0.35
+   },
+   {
+    "x": 5,
+    "y": 77,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "C",
+   "variante": 59,
+   "visivel": 0.2765652951699463,
+   "trecho": 0.20357781753130588,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-360x800-topo-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": -12,
+    "y": 774,
+    "op": 0.930084
+   },
+   {
+    "x": -12,
+    "y": 445,
+    "op": 0.95
+   },
+   {
+    "x": -12,
+    "y": 107,
+    "op": 0.934645
+   }
+  ],
+  "ultimoVoo": null
+ },
+ "foguete-360x800-topo-head-A": {
+  "ok": true,
+  "dur_ms": 7000,
+  "quadros": [
+   {
+    "x": 215,
+    "y": 161,
+    "op": 0.35
+   },
+   {
+    "x": 252,
+    "y": 80,
+    "op": 0.95
+   },
+   {
+    "x": 273,
+    "y": 35,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "A",
+   "variante": 106,
+   "visivel": 0.4858195211786371,
+   "trecho": 0.4858195211786371,
+   "duracao": 7000,
+   "avaliadas": 24
+  }
+ },
+ "foguete-360x800-topo-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 96,
+    "y": 305,
+    "op": 0.95
+   },
+   {
+    "x": 180,
+    "y": 308,
+    "op": 0.95
+   },
+   {
+    "x": 264,
+    "y": 309,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "B",
+   "variante": 13,
+   "visivel": 0.84045584045584,
+   "trecho": 0.84045584045584,
+   "duracao": 6500,
+   "avaliadas": 15
+  }
+ },
+ "foguete-360x800-topo-head-C": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 138,
+    "y": 167,
+    "op": 0.35
+   },
+   {
+    "x": 105,
+    "y": 86,
+    "op": 0.95
+   },
+   {
+    "x": 87,
+    "y": 41,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "C",
+   "variante": 36,
+   "visivel": 0.49199318568994876,
+   "trecho": 0.49199318568994876,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-360x800-meio-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": 366,
+    "y": 773,
+    "op": 0.930084
+   },
+   {
+    "x": 366,
+    "y": 443,
+    "op": 0.95
+   },
+   {
+    "x": 368,
+    "y": 106,
+    "op": 0.934645
+   }
+  ],
+  "ultimoVoo": null
+ },
+ "foguete-360x800-meio-head-A": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 208,
+    "y": 405,
+    "op": 0.616704
+   },
+   {
+    "x": 250,
+    "y": 394,
+    "op": 0.95
+   },
+   {
+    "x": 288,
+    "y": 386,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "A",
+   "variante": 105,
+   "visivel": 0.47610146862483316,
+   "trecho": 0.47610146862483316,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-360x800-meio-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 192,
+    "y": 405,
+    "op": 0.896784
+   },
+   {
+    "x": 228,
+    "y": 395,
+    "op": 0.95
+   },
+   {
+    "x": 262,
+    "y": 386,
+    "op": 0.95
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "B",
+   "variante": 0,
+   "visivel": 0.4380000000000003,
+   "trecho": 0.4380000000000003,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-360x800-meio-head-C": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 323,
+    "y": 498,
+    "op": 0.95
+   },
+   {
+    "x": 149,
+    "y": 398,
+    "op": 0.95
+   },
+   {
+    "x": 7,
+    "y": 283,
+    "op": 0.35
+   }
+  ],
+  "ultimoVoo": {
+   "traj": "C",
+   "variante": 94,
+   "visivel": 0.15528169014084514,
+   "trecho": 0.09964788732394375,
+   "duracao": 6500,
+   "avaliadas": 24
+  }
+ },
+ "foguete-390x844-envelope-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": 5,
+    "y": 814,
+    "op": 0.930084
+   },
+   {
+    "x": 3,
+    "y": 468,
+    "op": 0.95
+   },
+   {
+    "x": 3,
+    "y": 115,
+    "op": 0.934645
+   }
+  ]
+ },
+ "foguete-390x844-envelope-head-A": {
+  "ok": true,
+  "dur_ms": 7000,
+  "quadros": [
+   {
+    "x": 137,
+    "y": 703,
+    "op": 0.95
+   },
+   {
+    "x": 176,
+    "y": 401,
+    "op": 0
+   },
+   {
+    "x": 233,
+    "y": 131,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-390x844-envelope-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 106,
+    "y": 227,
+    "op": 0.95
+   },
+   {
+    "x": 195,
+    "y": 225,
+    "op": 0.95
+   },
+   {
+    "x": 284,
+    "y": 223,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-390x844-envelope-head-C": {
+  "ok": true,
+  "dur_ms": 6688.177298956722,
+  "quadros": [
+   {
+    "x": 324,
+    "y": 583,
+    "op": 0
+   },
+   {
+    "x": 111,
+    "y": 185,
+    "op": 0.95
+   },
+   {
+    "x": 83,
+    "y": 102,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-360x800-envelope-base--": {
+  "ok": true,
+  "dur_ms": 10000,
+  "quadros": [
+   {
+    "x": 362,
+    "y": 773,
+    "op": 0.930084
+   },
+   {
+    "x": 362,
+    "y": 444,
+    "op": 0.95
+   },
+   {
+    "x": 362,
+    "y": 106,
+    "op": 0.934645
+   }
+  ]
+ },
+ "foguete-360x800-envelope-head-A": {
+  "ok": true,
+  "dur_ms": 7000,
+  "quadros": [
+   {
+    "x": 46,
+    "y": 646,
+    "op": 0.95
+   },
+   {
+    "x": 192,
+    "y": 336,
+    "op": 0
+   },
+   {
+    "x": 300,
+    "y": 133,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-360x800-envelope-head-B": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 96,
+    "y": 667,
+    "op": 0.95
+   },
+   {
+    "x": 180,
+    "y": 674,
+    "op": 0.95
+   },
+   {
+    "x": 264,
+    "y": 680,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-360x800-envelope-head-C": {
+  "ok": true,
+  "dur_ms": 6500,
+  "quadros": [
+   {
+    "x": 151,
+    "y": 178,
+    "op": 0.95
+   },
+   {
+    "x": 101,
+    "y": 122,
+    "op": 0.95
+   },
+   {
+    "x": 54,
+    "y": 64,
+    "op": 0.95
+   }
+  ]
+ },
+ "foguete-natural-390": {
+  "traj": "C",
+  "variante": 119,
+  "visivel": 0.5596923076923076,
+  "trecho": 0.5596923076923076,
+  "duracao": 6500,
+  "avaliadas": 24
+ },
+ "nome-390-base": {
+  "texto": "Benjamin Noah",
+  "label": null,
+  "w": 350.3125
+ },
+ "nome-390-head": {
+  "texto": "Benjamin Noah",
+  "label": "Benjamin Noah",
+  "w": 358
+ },
+ "nome-1440-base": {
+  "texto": "Benjamin Noah",
+  "label": null,
+  "w": 636.078125
+ },
+ "nome-1440-head": {
+  "texto": "Benjamin Noah",
+  "label": "Benjamin Noah",
+  "w": 696.1875
+ },
+ "envelope15-base": {
+  "intro": true,
+  "aberto": false,
+  "env": [
+   31,
+   273,
+   328,
+   234
+  ],
+  "transform": "none",
+  "pular": true,
+  "foguetes": 1,
+  "anims_env": 0,
+  "env_1s_depois": [
+   31,
+   273,
+   328,
+   234
+  ]
+ },
+ "envelope15-head": {
+  "intro": true,
+  "aberto": false,
+  "env": [
+   31,
+   271,
+   328,
+   234
+  ],
+  "transform": "none",
+  "pular": true,
+  "foguetes": 1,
+  "anims_env": 0,
+  "env_1s_depois": [
+   31,
+   271,
+   328,
+   234
+  ]
+ },
+ "abertura_ms": 2252,
+ "pular_ms": 424,
+ "presentes-390": {
+  "aberto_por_padrao": false,
+  "aberto_apos_clique": true,
+  "tem_2ou3": true,
+  "tem_GouGG": true,
+  "tem_17_18": true,
+  "tem_R$": false,
+  "links_dentro": 0,
+  "fecha_de_novo": true
+ },
+ "presentes-360": {
+  "aberto_por_padrao": false,
+  "aberto_apos_clique": true,
+  "tem_2ou3": true,
+  "tem_GouGG": true,
+  "tem_17_18": true,
+  "tem_R$": false,
+  "links_dentro": 0,
+  "fecha_de_novo": true
+ }
+}

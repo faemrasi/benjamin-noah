@@ -1,0 +1,416 @@
+{
+ "links_base": {
+  "evento": "{\"nome\":\"Benjamin Noah\",\"inicio\":\"2027-01-22T18:00:00-04:00\",\"duracaoMin\":240,\"local\":\"Alcântara's Festas & Eventos\",\"endereco\":\"Av. João Liberato, 610 - Caranã, Boa Vista - RR, 69311-107\",\"mapsUrl\":\"https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac\",\"whatsapp\":\"5592991528911\",\"mensagemWa\":\"Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\\nNome: \\nQuantas pessoas: \",\"prazoRsvp\":\"2027-01-12T23:59:59-04:00\"}",
+  "wa": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20",
+  "map": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+  "cal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&dates=20270122T180000%2F20270122T220000&ctz=America%2FBoa_Vista&details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107",
+  "wa_target": "_blank",
+  "map_target": "_blank",
+  "prazo_txt": "Confirme sua presença até 12/01/2027.",
+  "info": "22/01/2027, sexta-feira, às 18h Alcântara's Festas & EventosAv. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107 | 22/01/2027, sexta-feira, às 18h | Alcântara's Festas & EventosAv. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107"
+ },
+ "links_head": {
+  "evento": "{\"nome\":\"Benjamin Noah\",\"inicio\":\"2027-01-22T18:00:00-04:00\",\"duracaoMin\":240,\"local\":\"Alcântara's Festas & Eventos\",\"endereco\":\"Av. João Liberato, 610 - Caranã, Boa Vista - RR, 69311-107\",\"mapsUrl\":\"https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac\",\"whatsapp\":\"5592991528911\",\"mensagemWa\":\"Olá! Confirmo minha presença na missão especial de 1 aninho do Benjamin Noah! 🚀\\nNome: \\nQuantas pessoas: \",\"prazoRsvp\":\"2027-01-12T23:59:59-04:00\"}",
+  "wa": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20",
+  "map": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+  "cal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&dates=20270122T180000%2F20270122T220000&ctz=America%2FBoa_Vista&details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107",
+  "wa_target": "_blank",
+  "map_target": "_blank",
+  "prazo_txt": "Confirme sua presença até 12/01/2027.",
+  "info": "22/01/2027, sexta-feira, às 18h Alcântara's Festas & EventosAv. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107 | 22/01/2027, sexta-feira, às 18h | Alcântara's Festas & EventosAv. João Liberato, 610 — Caranã, Boa Vista — RR, CEP 69311-107"
+ },
+ "vp": {
+  "320x640": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 320,
+    "cw": 320,
+    "bw": 320
+   },
+   "horizontal": false
+  },
+  "360x800": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 360,
+    "cw": 360,
+    "bw": 360
+   },
+   "horizontal": false
+  },
+  "390x844": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 390,
+    "cw": 390,
+    "bw": 390
+   },
+   "horizontal": false
+  },
+  "430x932": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 430,
+    "cw": 430,
+    "bw": 430
+   },
+   "horizontal": false
+  },
+  "768x1024": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 768,
+    "cw": 768,
+    "bw": 768
+   },
+   "horizontal": false
+  },
+  "1440x900": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 1440,
+    "cw": 1440,
+    "bw": 1440
+   },
+   "horizontal": false
+  },
+  "844x390": {
+   "erros": [],
+   "falhas": [],
+   "scroll": {
+    "sw": 844,
+    "cw": 844,
+    "bw": 844
+   },
+   "horizontal": false
+  }
+ },
+ "sem_js": {
+  "tem_data": true,
+  "tem_local": true,
+  "wa_href": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20",
+  "map_href": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+  "intro_visivel": false,
+  "page_visivel": true,
+  "presentes_visivel": false,
+  "aria_snapshot_len": 2064
+ },
+ "static_href_base": {
+  "wa": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20",
+  "map": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+  "cal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&dates=20270122T180000%2F20270122T220000&ctz=America%2FBoa_Vista&details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107"
+ },
+ "static_href_head": {
+  "wa": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20",
+  "map": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+  "cal": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&dates=20270122T180000%2F20270122T220000&ctz=America%2FBoa_Vista&details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107"
+ },
+ "static_href_iguais": true,
+ "runtime_iguais": {
+  "evento": true,
+  "wa": true,
+  "map": true,
+  "cal": true,
+  "wa_target": true,
+  "map_target": true,
+  "prazo_txt": true,
+  "info": true
+ },
+ "recursos_faltando": [
+  [
+   "meta",
+   "og:type",
+   "website"
+  ],
+  [
+   "meta",
+   "og:locale",
+   "pt_BR"
+  ],
+  [
+   "meta",
+   "og:site_name",
+   "Convite Benjamin Noah"
+  ],
+  [
+   "meta",
+   "og:title",
+   "Benjamin Noah — Minha Primeira Volta ao Sol"
+  ],
+  [
+   "meta",
+   "og:description",
+   "Você é nosso convidado especial! 22/01/2027, 18h — Alcântara's Festas & Eventos."
+  ],
+  [
+   "meta",
+   "og:image:type",
+   "image/jpeg"
+  ],
+  [
+   "meta",
+   "og:image:width",
+   "1200"
+  ],
+  [
+   "meta",
+   "og:image:height",
+   "630"
+  ],
+  [
+   "meta",
+   "og:image:alt",
+   "Benjamin Noah vestido de astronauta ao lado de um número 1 dourado"
+  ],
+  [
+   "meta",
+   "twitter:card",
+   "summary_large_image"
+  ],
+  [
+   "meta",
+   "twitter:title",
+   "Benjamin Noah — Minha Primeira Volta ao Sol"
+  ],
+  [
+   "meta",
+   "twitter:description",
+   "Você é nosso convidado especial! 22/01/2027, 18h — Alcântara's Festas & Eventos."
+  ],
+  [
+   "css",
+   "envelope.css",
+   "%23n"
+  ]
+ ],
+ "refs": [
+  [
+   "link",
+   "href",
+   "https://faemrasi.github.io/benjamin-noah/"
+  ],
+  [
+   "link",
+   "href",
+   "https://faemrasi.github.io/benjamin-noah/assets/favicon.svg"
+  ],
+  [
+   "meta",
+   "og:type",
+   "website"
+  ],
+  [
+   "meta",
+   "og:locale",
+   "pt_BR"
+  ],
+  [
+   "meta",
+   "og:site_name",
+   "Convite Benjamin Noah"
+  ],
+  [
+   "meta",
+   "og:title",
+   "Benjamin Noah — Minha Primeira Volta ao Sol"
+  ],
+  [
+   "meta",
+   "og:description",
+   "Você é nosso convidado especial! 22/01/2027, 18h — Alcântara's Festas & Eventos."
+  ],
+  [
+   "meta",
+   "og:url",
+   "https://faemrasi.github.io/benjamin-noah/"
+  ],
+  [
+   "meta",
+   "og:image",
+   "https://faemrasi.github.io/benjamin-noah/og-benjamin-v2.jpg"
+  ],
+  [
+   "meta",
+   "og:image:secure_url",
+   "https://faemrasi.github.io/benjamin-noah/og-benjamin-v2.jpg"
+  ],
+  [
+   "meta",
+   "og:image:type",
+   "image/jpeg"
+  ],
+  [
+   "meta",
+   "og:image:width",
+   "1200"
+  ],
+  [
+   "meta",
+   "og:image:height",
+   "630"
+  ],
+  [
+   "meta",
+   "og:image:alt",
+   "Benjamin Noah vestido de astronauta ao lado de um número 1 dourado"
+  ],
+  [
+   "meta",
+   "twitter:card",
+   "summary_large_image"
+  ],
+  [
+   "meta",
+   "twitter:title",
+   "Benjamin Noah — Minha Primeira Volta ao Sol"
+  ],
+  [
+   "meta",
+   "twitter:description",
+   "Você é nosso convidado especial! 22/01/2027, 18h — Alcântara's Festas & Eventos."
+  ],
+  [
+   "meta",
+   "twitter:image",
+   "https://faemrasi.github.io/benjamin-noah/og-benjamin-v2.jpg"
+  ],
+  [
+   "link",
+   "href",
+   "assets/benjamin.webp"
+  ],
+  [
+   "link",
+   "href",
+   "https://fonts.googleapis.com"
+  ],
+  [
+   "link",
+   "href",
+   "https://fonts.gstatic.com"
+  ],
+  [
+   "link",
+   "href",
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  [
+   "link",
+   "href",
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  [
+   "link",
+   "href",
+   "css/tokens.css"
+  ],
+  [
+   "link",
+   "href",
+   "css/base.css"
+  ],
+  [
+   "link",
+   "href",
+   "css/space.css"
+  ],
+  [
+   "link",
+   "href",
+   "css/envelope.css"
+  ],
+  [
+   "link",
+   "href",
+   "css/scenes.css"
+  ],
+  [
+   "link",
+   "href",
+   "css/presentes.css"
+  ],
+  [
+   "img",
+   "src",
+   "assets/benjamin.webp"
+  ],
+  [
+   "a",
+   "href",
+   "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20na%20miss%C3%A3o%20especial%20de%201%20aninho%20do%20Benjamin%20Noah!%20%F0%9F%9A%80%0ANome%3A%20%0AQuantas%20pessoas%3A%20"
+  ],
+  [
+   "a",
+   "href",
+   "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac"
+  ],
+  [
+   "a",
+   "href",
+   "https://calendar.google.com/calendar/render?action=TEMPLATE&text=1+aninho+do+Benjamin+Noah+%F0%9F%9A%80&dates=20270122T180000%2F20270122T220000&ctz=America%2FBoa_Vista&details=Venha+comemorar+o+primeiro+aninho+do+Benjamin+Noah%21+Confirme+sua+presen%C3%A7a+at%C3%A9+12%2F01%2F2027.&location=Alc%C3%A2ntara%27s+Festas+%26+Eventos%2C+Av.+Jo%C3%A3o+Liberato%2C+610+-+Caran%C3%A3%2C+Boa+Vista+-+RR%2C+69311-107"
+  ],
+  [
+   "script",
+   "src",
+   "js/config.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/util.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/links.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/countdown.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/presentes.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/space.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/orbit.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/audio.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/envelope.js"
+  ],
+  [
+   "script",
+   "src",
+   "js/main.js"
+  ]
+ ],
+ "js_refs": [
+  [
+   "envelope.js",
+   "assets/benjamin.webp",
+   true
+  ]
+ ]
+}
