@@ -49,6 +49,7 @@
 .baixo .bola::before{animation:none}.baixo .neb::before{animation:none}
 
 /* foguetes (trajetórias A/B/C, rastro dourado que se dissipa) e estrelas cadentes */
+#voo{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}          /* acima de #page (5), abaixo do envelope (50) */
 .foguete{position:absolute;left:0;top:0;opacity:0;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 0 7px rgba(255,200,61,.45))}
 .foguete svg{display:block;width:100%;height:auto;position:relative}
 .foguete .chama{transform-origin:30px 92px;animation:chama .17s ease-in-out infinite alternate}

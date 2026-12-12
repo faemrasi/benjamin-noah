@@ -63,8 +63,11 @@ def test_planetas_ricos_e_laterais(aberto):
 def test_camadas_decorativas_nao_capturam_toque(aberto):
     pg = aberto()
     pg.evaluate("BN.Espaco.foguete({forcar:true})")
-    r = pg.evaluate("""()=>['#fundo','#sky','#orbes','.foguete'].map(s=>{const e=document.querySelector(s);return [s,getComputedStyle(e).pointerEvents,+getComputedStyle(e).zIndex||0]})""")
-    for s, pe, z in r: assert pe == "none" and z < 5, r      # abaixo de #page (z-index 5)
+    r = pg.evaluate("""()=>['#fundo','#sky','#orbes','#voo','.foguete'].map(s=>{const e=document.querySelector(s);return [s,getComputedStyle(e).pointerEvents,+getComputedStyle(e).zIndex||0]})""")
+    for s, pe, z in r:
+        assert pe == "none", r
+        if s in ("#fundo", "#sky", "#orbes"): assert z < 5, r      # céu e planetas: abaixo de #page (z-index 5)
+    assert dict((a, c) for a, b, c in r)["#voo"] == 6 and pg.evaluate("document.querySelector('#voo').parentNode===document.body")   # foguete: acima da página, abaixo do envelope (50)
 
 # ---------- parallax ----------
 def test_parallax_discreto_um_unico_listener(make_page, site_url):
@@ -160,25 +163,93 @@ def test_trajetoria_acompanha_o_viewport_real(espaco):
     b = traj(pg, "B")
     assert a != b and b["pontos"][-1]["x"] > 1440 and a["pontos"][-1]["x"] < 1440      # recalculada a partir de W/H reais
 
+# ---------- foguetes: variantes por lançamento ----------
+@pytest.mark.parametrize("w,h", [(360, 800), (390, 844), (1440, 900)])
+@pytest.mark.parametrize("nome", TRAJ)
+def test_variantes_mantem_forma_cobertura_e_rotacao(espaco, w, h, nome):
+    pg = espaco(w, h)
+    vs = pg.evaluate("n=>Array.from({length:12},(_, i)=>BN.Espaco.trajetoria(n, 0, 0, i+1))", nome)
+    assert len({tuple((p["x"], p["y"]) for p in v["pontos"][::16]) for v in vs}) >= 8          # variantes realmente diferentes
+    assert vs == pg.evaluate("n=>Array.from({length:12},(_, i)=>BN.Espaco.trajetoria(n, 0, 0, i+1))", nome)      # determinísticas
+    for v in vs:
+        pts = v["pontos"]; assert len(pts) >= 12
+        cx, cy = cobertura_visivel(pts, w, h); assert max(cx, cy) >= .6, (nome, cx, cy)
+        a, z = pts[0], pts[-1]
+        if nome == "A": assert (a["x"] < 0 or a["y"] > h) and (z["x"] > w or z["y"] < 0) and a["x"] < .5 * w and z["x"] > .5 * w
+        if nome == "B": assert a["x"] < 0 and z["x"] > w and abs(a["y"] - z["y"]) <= .36 * h + 2 and all(dang(p["ang"], 90) < 60 for p in pts)
+        if nome == "C": assert a["x"] > w and (z["x"] < 0 or z["y"] < 0) and z["x"] < .5 * w
+        for i in range(len(pts) - 1):
+            esperado = math.degrees(math.atan2(pts[i + 1]["y"] - pts[i]["y"], pts[i + 1]["x"] - pts[i]["x"])) + 90
+            assert dang(pts[i]["ang"], esperado) < 16 or dang(pts[i + 1]["ang"], esperado) < 16     # rotação tangente
+        assert max(dang(pts[i]["ang"], pts[i + 1]["ang"]) for i in range(len(pts) - 1)) < 12          # curva suave
+
+def test_foguete_maior_no_celular_e_no_desktop(aberto):
+    pg = aberto(390, 844); pg.evaluate("BN.Espaco.foguete({traj:'B'})")
+    assert 44 <= pg.evaluate("parseFloat(document.querySelector('.foguete').style.width)") <= 48
+    pg2 = aberto(1440, 900); pg2.evaluate("BN.Espaco.foguete({traj:'B'})")
+    assert 44 <= pg2.evaluate("parseFloat(document.querySelector('.foguete').style.width)") <= 60 and pg2.evaluate("parseFloat(document.querySelector('.foguete').style.width)") > 44
+
 # ---------- foguetes: voo real ----------
 def amostra(pg, n=8, passo=420):
+    """Amostra posição, rotação e opacidade reais do foguete ao longo do voo."""
     pts = []
     for _ in range(n):
         pg.wait_for_timeout(passo)
-        pts.append(pg.evaluate("""bq=>{const f=document.querySelector('.foguete');if(!f)return null;const r=f.getBoundingClientRect();
-          const cx=r.left+r.width/2,cy=r.top+r.height/2,m=new DOMMatrix(getComputedStyle(f).transform);
-          const dentro=[...document.querySelectorAll(bq)].filter(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width&&b.height&&s.visibility!=='hidden'&&cx>b.left&&cx<b.right&&cy>b.top&&cy<b.bottom}).length;
-          return {cx,cy,w:r.width,op:+getComputedStyle(f).opacity,rot:Math.atan2(m.b,m.a)*180/Math.PI,dentro}}""", BLOQ_JS.strip("'")))
+        pts.append(pg.evaluate("""()=>{const f=document.querySelector('.foguete');if(!f)return null;const r=f.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(f).transform);
+          return {cx:r.left+r.width/2,cy:r.top+r.height/2,op:+getComputedStyle(f).opacity,rot:Math.atan2(m.b,m.a)*180/Math.PI}}"""))
     return [p for p in pts if p]
 
+LEITURA_KF = """bq=>{const f=document.querySelector('.foguete');const a=f.getAnimations()[0],kf=a.effect.getKeyframes(),tam=parseFloat(f.style.width),hgt=tam*130/60,W=innerWidth,H=innerHeight;
+  const blocos=[...document.querySelectorAll(bq.t)].map(e=>({r:e.getBoundingClientRect(),n:e.id||e.className})).filter(o=>o.r.width&&o.r.height);
+  const ocultos=[...document.querySelectorAll(bq.o)].map(e=>({r:e.getBoundingClientRect(),n:e.id||e.className||e.tagName})).filter(o=>o.r.width&&o.r.height);
+  const pts=kf.map(k=>{const m=/translate3d\\(([-\\d.]+)px,\\s*([-\\d.]+)px/.exec(k.transform);return {x:+m[1]+tam/2,y:+m[2]+hgt/2,op:+k.opacity,t:+k.computedOffset}});
+  return {pts,W,H,dur:a.effect.getTiming().duration,easing:a.effect.getTiming().easing,tam,blocos:blocos.map(o=>[o.r.left,o.r.top,o.r.right,o.r.bottom]),ocultos:ocultos.map(o=>[o.r.left,o.r.top,o.r.right,o.r.bottom,o.n])}}"""
+SEL = dict(t=".nome,.aninho,.msg,.info,#count,.prazo-txt,.sub,.fim,.assin,#frase,#contador,#orbita .mes text,.titulo,.kicker", o="#benjamin,#um,.btn-principal,.acoes,#wa,#map,#cal,#som")
+
+def le_voo(pg, nome):
+    assert pg.evaluate("n=>BN.Espaco.foguete({traj:n})", nome) is True
+    d = pg.evaluate(LEITURA_KF, SEL); pg.evaluate("BN.Espaco.stop();BN.Espaco.start()"); return d
+
+def visivel(d):
+    """Fração do voo (tempo; easing linear) com o foguete dentro da tela e opacidade >= .7, e maior trecho contínuo em segundos."""
+    P = d["pts"]; assert d["easing"] == "linear"
+    ok = lambda p: p["op"] >= .7 and 0 < p["x"] < d["W"] and 0 < p["y"] < d["H"]
+    tot = run = mx = 0
+    for a, b in zip(P, P[1:]):
+        dt = b["t"] - a["t"]
+        if ok(a) and ok(b): tot += dt; run += dt; mx = max(mx, run)
+        else: run = 0
+    return tot, mx * d["dur"] / 1000
+
+def rola_para(pg, pos):
+    pg.evaluate("p=>{document.documentElement.style.scrollBehavior='auto';const m=document.documentElement.scrollHeight-innerHeight;scrollTo(0,p==='topo'?0:p==='meio'?Math.round(m/2):m)}", pos); pg.wait_for_timeout(300)
+
+@pytest.mark.parametrize("w,h", [(390, 844), (360, 800)])
+def test_foguete_fica_bem_visivel_no_celular_em_qualquer_ponto_da_pagina(aberto, w, h):
+    pg = aberto(w, h); fr = []; falhas = []
+    for pos in ("topo", "meio", "fim"):
+        rola_para(pg, pos)
+        for nome in TRAJ:
+            d = le_voo(pg, nome); f, trecho = visivel(d); fr.append(f)
+            assert 4000 <= d["dur"] <= 7000
+            if trecho < 1.2: falhas.append((pos, nome, round(f, 2), round(trecho, 2)))
+            # rosto e botões nunca cobertos: opacidade 0 com o centro sobre eles; texto <= .25
+            for p in d["pts"]:
+                for (l, t, r, b, n) in d["ocultos"]:
+                    if l < p["x"] < r and t < p["y"] < b: assert p["op"] <= .01, (pos, nome, n, p)
+                for (l, t, r, b) in d["blocos"]:
+                    if l < p["x"] < r and t < p["y"] < b: assert p["op"] <= .26, (pos, nome, p)
+    assert falhas == [], falhas                                        # todo voo tem um trecho contínuo >= 1,2 s com opacidade >= .7
+    assert sum(fr) / len(fr) >= .45, (sum(fr) / len(fr), fr)         # fração visível média >= 45%
+
 @pytest.mark.parametrize("nome", TRAJ)
-def test_foguete_voa_pelo_meio_da_tela_na_orientacao_certa(aberto, nome):
-    pg = aberto(1440, 900); pg.evaluate(SCROLL_TOP + "window.scrollTo(0,0)")
+def test_foguete_voa_pelo_meio_da_tela_na_orientacao_certa(espaco, nome):
+    pg = espaco(1440, 900)          # envelope: sem blocos, cruza livre
     assert pg.evaluate("n=>BN.Espaco.foguete({traj:n,duracao:5000})", nome) is True
-    assert pg.evaluate("document.querySelectorAll('.foguete').length") == 1
+    assert pg.evaluate("document.querySelectorAll('#voo .foguete').length") == 1
     pts = amostra(pg, 10, 450); assert len(pts) >= 6
     assert any(.25 * 1440 < p["cx"] < .75 * 1440 and .2 * 900 < p["cy"] < .8 * 900 for p in pts), pts      # passa pelo meio da tela
-    # rotação do elemento acompanha o deslocamento observado
+    assert max(p["op"] for p in pts) > .85
     ok = 0
     for a, b in zip(pts, pts[1:]):
         if math.hypot(b["cx"] - a["cx"], b["cy"] - a["cy"]) < 20: continue
@@ -205,6 +276,13 @@ def test_foguete_alterna_e_nao_repete_a_mesma(aberto):
     assert all(a != b for a, b in zip(vistas, vistas[1:])), vistas          # nunca a mesma duas vezes seguidas
     assert set(vistas) == set(TRAJ), vistas
 
+def test_foguete_escolhe_variante_diferente_conforme_o_conteudo(aberto):
+    pg = aberto(390, 844); vs = set()
+    for pos in ("topo", "meio", "fim"):
+        rola_para(pg, pos); pg.evaluate("BN.Espaco.foguete({traj:'B',duracao:300})"); vs.add(pg.evaluate("BN.Espaco.ultimoVoo().variante"))
+        pg.wait_for_function("document.querySelectorAll('.foguete').length===0", timeout=4000)
+    assert len(vs) >= 2, vs          # o planejador acompanha o scroll atual
+
 def test_foguete_entra_e_sai_naturalmente(aberto):
     pg = aberto(390, 844)
     pg.evaluate("BN.Espaco.foguete({traj:'A',duracao:5000})")
@@ -212,34 +290,25 @@ def test_foguete_entra_e_sai_naturalmente(aberto):
     assert kf[0]["o"] == 0 and kf[-1]["o"] == 0          # nasce e some por fade
     assert "scale" in kf[0]["t"] and kf[0]["t"] != kf[len(kf) // 2]["t"]
 
-@pytest.mark.parametrize("w,h,traj_", [(390, 844, "B"), (390, 844, "A"), (1440, 900, "B"), (1440, 900, "C")])
-def test_foguete_escurece_sobre_blocos_importantes(aberto, w, h, traj_):
-    pg = aberto(w, h)
+def test_foguete_rosto_nunca_coberto_em_tempo_real(aberto):
+    pg = aberto(390, 844)
     pg.evaluate(SCROLL_TOP + "document.getElementById('benjamin-sec').scrollIntoView({block:'center'})"); pg.wait_for_timeout(250)
-    assert pg.evaluate("t=>BN.Espaco.foguete({traj:t,duracao:6000})", traj_) is True
-    pts = amostra(pg, 12, 450); assert len(pts) >= 8
-    sobre = [p for p in pts if p["dentro"]]
-    assert sobre, pts                                           # a travessia passa sobre blocos importantes
-    for p in sobre: assert p["op"] <= .3, p                     # ... e nunca os cobre: opacidade <= .3
-    if w >= 900:                                                # com coluna central estreita sobra céu livre: aí o foguete aparece
-        livres = [p for p in pts if not p["dentro"] and 0 < p["cx"] < w]
-        assert any(p["op"] > .6 for p in livres), pts
-
-def test_foguete_reavalia_blocos_quando_a_pagina_rola(aberto):
-    pg = aberto(1440, 900); pg.evaluate(SCROLL_TOP + "window.scrollTo(0,0)"); pg.wait_for_timeout(200)
-    pg.evaluate("BN.Espaco.foguete({traj:'B',duracao:7000})")
-    k0 = pg.evaluate("document.querySelector('.foguete').getAnimations()[0].effect.getKeyframes().map(k=>+k.opacity)")
-    pg.evaluate("window.scrollTo(0,700)"); pg.wait_for_timeout(300)
-    k1 = pg.evaluate("document.querySelector('.foguete').getAnimations()[0].effect.getKeyframes().map(k=>+k.opacity)")
-    assert k0 != k1 and len(k0) == len(k1)           # keyframes de opacidade acompanham a rolagem durante o voo
+    assert pg.evaluate("BN.Espaco.foguete({traj:'A',duracao:7000})") is True
+    r = pg.evaluate("document.querySelector('#benjamin').getBoundingClientRect().toJSON()")
+    n = 0
+    for _ in range(14):
+        pg.wait_for_timeout(450)
+        p = pg.evaluate("""()=>{const f=document.querySelector('.foguete');if(!f)return null;const r=f.getBoundingClientRect();return {cx:r.left+r.width/2,cy:r.top+r.height/2,op:+getComputedStyle(f).opacity}}""")
+        if p and r["left"] < p["cx"] < r["right"] and r["top"] < p["cy"] < r["bottom"]:
+            n += 1; assert p["op"] <= .05, p
+    assert pg.evaluate("document.elementFromPoint(195, 330).closest('#benjamin')!==null")          # o toque continua chegando à arte
 
 def test_foguete_sem_blocos_no_envelope_cruza_com_opacidade_plena(make_page, site_url):
     pg = make_page(390, 844); pg.add_init_script(FORCE8); pg.goto(site_url); espera_bn(pg); pg.wait_for_function("BN.Espaco.running()")
     assert pg.evaluate("document.body.hasAttribute('data-aberto')") is False
     assert pg.evaluate("BN.Espaco.foguete({traj:'B',duracao:6000})") is True
-    ops = [pg.evaluate("+getComputedStyle(document.querySelector('.foguete')).opacity") for _ in range(1) if pg.wait_for_timeout(500) is None]
-    ops += [pg.evaluate("+getComputedStyle(document.querySelector('.foguete')).opacity") for _ in range(5) if pg.wait_for_timeout(500) is None]
-    assert max(ops) > .85 and min(ops[2:]) > .6, ops
+    ops = pg.evaluate("document.querySelector('.foguete').getAnimations()[0].effect.getKeyframes().map(k=>+k.opacity)")
+    assert max(ops) >= .9 and min(ops[6:-6]) >= .9, ops          # sem blocos: opacidade plena do começo ao fim (exceto fade de entrada/saída)
 
 def test_foguete_tem_rastro_dourado_que_some(aberto):
     pg = aberto(390, 844); pg.evaluate("BN.Espaco.foguete({traj:'A',duracao:5000})")
@@ -260,11 +329,22 @@ def test_foguete_pausa_com_aba_oculta_sem_vazar(aberto):
 
 def test_foguete_sem_vazamento_de_dom(aberto):
     pg = aberto(390, 844)
+    n0 = pg.evaluate("document.getElementsByTagName('*').length")
     for n in TRAJ * 2:
         assert pg.evaluate("n=>BN.Espaco.foguete({traj:n,duracao:300})", n) is True
         pg.wait_for_function("document.querySelectorAll('.foguete').length===0", timeout=4000)
     assert pg.evaluate("document.getElementById('orbes').children.length") == 3          # só os 3 planetas
+    assert pg.evaluate("document.getElementById('voo').children.length") == 0
+    assert pg.evaluate("document.getElementsByTagName('*').length") <= n0
     assert pg.evaluate("document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.classList.contains('foguete')).length") == 0
+
+def test_foguete_reavalia_blocos_quando_a_pagina_rola(aberto):
+    pg = aberto(390, 844); pg.evaluate(SCROLL_TOP + "window.scrollTo(0,0)"); pg.wait_for_timeout(200)
+    pg.evaluate("BN.Espaco.foguete({traj:'C',duracao:7000})")
+    k0 = pg.evaluate("document.querySelector('.foguete').getAnimations()[0].effect.getKeyframes().map(k=>+k.opacity)")
+    pg.evaluate("window.scrollTo(0,700)"); pg.wait_for_timeout(400)
+    k1 = pg.evaluate("document.querySelector('.foguete').getAnimations()[0].effect.getKeyframes().map(k=>+k.opacity)")
+    assert k0 != k1 and len(k0) == len(k1)           # opacidade acompanha a rolagem durante o voo
 
 def test_foguete_intervalos_entre_8_e_15_segundos(aberto):
     pg = aberto(390, 844)
