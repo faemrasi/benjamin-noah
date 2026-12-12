@@ -1,0 +1,64 @@
+# Revisão independente — Rodada 2: direção de arte, UI/UX e motion
+
+Projeto: convite "Benjamin Noah" · branch `feat/benjamin-final-polish` (HEAD 487bc6f). Revisor somente leitura: nenhum código-fonte foi alterado e nada foi commitado. A suíte de testes NÃO foi rodada.
+
+## Objetivo
+Avaliar, com capturas e gravações reais (Playwright Chromium, servidor `python3 -m http.server`, fontes do Google com stub, ou seja Fredoka/Nunito em fallback, `hardwareConcurrency` forçado a 8 para nível gráfico 1/2), os 3 problemas originais do celular e a seção de presentes: atmosfera do envelope, estrelas, trajetórias A/B/C do foguete (envelope e página aberta em topo/meio/fim), rotação, rastro, destaque do nome, protagonismo do personagem, hierarquia, transição de abertura (~2 s → volta ao Sol), presentes fechada/aberta e equilíbrio riqueza × simplicidade.
+
+## Método e medições
+- Viewports: 360×800, 390×844, 430×932, 768×1024, 1440×900.
+- Envelope estático: `getBoundingClientRect()` de `#envelope` e `.selo` com 1,5 s e 17 s de carga, nos 5 viewports → idênticos (sem flutuação). Sem erros de console/pageerror.
+- Foguete: `BN.Espaco.foguete({traj})` com `__fogMs=[999999,999999]` (evita o lançamento natural interferir), amostragem a cada ~100 ms de posição, ângulo e opacidade calculada do `.foguete` (WAAPI), em 4 estados (envelope, topo, meio, fim) × A/B/C × 5 viewports (60 voos) + multi-exposição por frames reais nos 2 viewports de celular + 3 repetições no envelope. "Visível" = centro dentro da tela e opacidade ≥ .7.
+- Rotação × movimento: erro angular mediano 0,1° em todos os voos (o nariz acompanha a tangente; os "máx" de 26–120° nos logs são artefato do cálculo na virada 359°/1°).
+- Gravação real: `record_video` 390×844 (envelope, foguete forçado com `__fogMs=[800,99999]`, toque, abertura).
+- Abertura: do toque até `body[data-aberto]` = 1,59 s; `#intro` removido em 2,24 s (alvo ≈2 s: OK).
+
+## Evidências (`reports/polish/revisao/rodada2/`, 23 arquivos: 22 JPEG q70 + 1 WebM, todos < 1,5 MB)
+- Envelope após 17 s: `env-360x800-15s.jpg`, `env-390x844-15s.jpg`, `env-430x932-15s.jpg`, `env-768x1024-15s.jpg`, `env-1440x900-15s.jpg`
+- Foguete (multi-exposição A|B|C, 3 voos por imagem): `roc-390x844-env.jpg`, `roc-390x844-topo.jpg`, `roc-390x844-meio.jpg`, `roc-360x800-topo.jpg`, `roc-360x800-meio.jpg`, `roc-360x800-fim.jpg`
+- Foguete frames reais: `roc-360x800-fim-B-frames.jpg` (4 instantes: foguete some em todo o trajeto na tela), `roc-1440x900-env-C-frame.jpg` (só o rastro sai de trás do envelope)
+- Abertura: `abertura-390x844-quadros.jpg` (4 quadros 0,3 s), `abertura-sem-particulas-390.jpg` (950 ms após o toque: nenhuma partícula), `video-envelope-foguete-abertura-390x844.webm` (13 s: foguete cruzando o envelope, toque e abertura)
+- Nome: `nome-mobile-360-390-430.jpg`, `nome-768x1024.jpg`, `nome-1440x900.jpg`, `nome-brilho-390.jpg` (5 instantes do ciclo de brilho)
+- Presentes (fechada | aberta topo | aberta fim): `presentes-360x800.jpg`, `presentes-390x844.jpg`, `presentes-768x1024.jpg`
+
+## Arquivos/componentes revisados
+`js/space.js` (trajetórias, `bloqueios`, `plano`, `niveis`), `css/space.css` (`#voo` z6, `.foguete`, `.rastro-f`), `js/envelope.js`, `css/envelope.css`, `css/scenes.css` (`.nome`, `.titulo-nome`, `.fx`), `index.html` (`#intro`, h1 SVG, `details.presentes`), `js/presentes.js`, `css/presentes.css`.
+
+## O que está bom (verificado visualmente)
+- Envelope: céu vivo com nebulosa roxa/azul, planeta gigante azul parcialmente visível à direita, planeta anelado à esquerda, lua dourada, centenas de estrelas e estrelas de 4 pontas distribuídas em cima/baixo/laterais, 5 viewports. Papel com dobras, filete dourado, constelações e selo BN metálico: premium e legível; texto "Toque para abrir seu convite" legível. Envelope fisicamente estático (rects idênticos).
+- Rastro e rotação do foguete: chama + rastro laranja/dourado que se dissipa, nariz alinhado ao movimento (vídeo e frames).
+- Nome: dourado vibrante com luz no topo, contorno azul, aro luminoso e extrusão leve, sem "marrom"; legível de 360 a 1440; continua o elemento tipográfico mais forte nos celulares. Personagem com bom protagonismo (rosto livre, halo azul atrás, planetas ao redor sem competir).
+- Transição envelope → volta ao Sol: selo responde, aba abre, carta emerge, fade para a órbita e contador reiniciando em 1 dia.
+- Presentes: fechada com 66–72 px (compacta, secundária ao botão dourado "Confirmar presença", 60 px), summary ≥ 44 px, chips dourados de tamanho ("2 ou 3", "G ou GG", "17/18 ou superior") com bom destaque; aberta em 1 coluna (≤ 600 px) e 2 colunas (768+), sem rolagem horizontal (`scrollWidth == clientWidth` nos 5 viewports).
+
+## Achados
+
+| id | sev | arquivo:linha / descrição visual | causa (evidência) | correção mínima sugerida |
+|---|---|---|---|---|
+| R2-01 | P1 | Envelope, trajetória B (e parcialmente A/C), `roc-390x844-env.jpg`, vídeo, `roc-1440x900-env-C-frame.jpg`. O foguete B atravessa o envelope por trás: aparece só nos 8% laterais. Medido (3 voos cada, 390×844): fora do envelope e com opac. ≥.7 = B 4%, C 51%, A 59% do voo; 360×800: B 4%, C 35% (um voo 8%), A 59%. É o defeito original nº 1 ("só nos cantos") reaparecendo na tela de abertura. | `js/space.js:122-123` `bloqueios()` devolve `[]` antes de `data-aberto`, então `plano()` (l.159) escolhe a variante só pela `centralidade` (l.155), que prefere o meio da tela, justamente onde `#intro` (z50, `css/envelope.css`) cobre o `#voo` (z6). O envelope ocupa 84vw × ~28vh no meio. | Enquanto `#intro` existir, `bloqueios()` retorna o rect de `#envelope` (e do `.toque`) como bloco z=0 (opac. 0 só é aceitável nele), para a escolha da variante evitar a faixa do envelope e priorizar o céu livre acima/abaixo. |
+| R2-02 | P1 | Página aberta no fim (RSVP/presentes/assinatura), `roc-360x800-fim.jpg`, `roc-360x800-fim-B-frames.jpg`. Em 360×800 o foguete B passa a y≈395 (sobre "Confirmar presença") com opacidade 0 durante todo o trecho dentro da tela: 0 de 95 amostras com opac. ≥.7 (C: 1 de 94, máx .78). Em 390×844 fim: visível 18%/22%/23% do voo (A/B/C), maior trecho contínuo 0,7–1,5 s. Para o usuário o foguete "não aparece" ao final da página. | `js/space.js:66-67` `BLOQ`+`OCULTA` cobrem quase toda a altura do fim da página (`.info`, `#count`, `.prazo-txt`, `.btn-principal`, `.acoes`, `summary`, `.fim`, `.assin`); `OCULTA` força opacidade 0 (l.136 `NIVOP`) e `plano()` não tem piso de visibilidade: aceita a melhor variante mesmo com `vb.frac ≈ 0`. | Em `plano()`, se `vb.frac < .4`, retornar falso (o `agendaF` já tenta de novo em 3 s e o foguete vai aparecer assim que houver área livre), ou, no fim, usar opacidade ≥ .35 (não 0) sobre botões e 0 só sobre `#benjamin,#um`; alternativa: reservar uma faixa livre entre `details.presentes` e `.fim`. |
+| R2-03 | P2 | Abertura: as 18 partículas luminosas nunca aparecem (`abertura-sem-particulas-390.jpg`, vídeo; o quadro entre carta e fade fica parado ~0,6 s). DOM tem 18 filhos e `.lum` com opacidade .75, mas o contêiner está invisível. | Colisão de classe: `js/envelope.js:21` cria `<div class="fx">`; `css/envelope.css:57` define `.fx{position:fixed;inset:0…}`, porém `css/scenes.css:38` (carregado depois) define `.fx` das fagulhas da órbita com `width/height:12px; opacity:0; clip-path:polygon(...)`. Medido: contêiner 12×12 px, `opacity:0`, `clip-path` de estrela → filhos ocultos. | Renomear o contêiner da abertura para `.fx-ab` (envelope.js:21 + envelope.css:57) ou prefixar `#intro .fx`; manter `.fx` da órbita. |
+| R2-04 | P2 | Página aberta topo/meio, `roc-360x800-meio.jpg`, `roc-390x844-meio.jpg`: o foguete é claro só em parte do voo. Fração do voo com opac. ≥.7: 390×844 meio A 50% / C 36%, topo A 67%; 360×800 meio A 50% / C 36–37%, topo A 47–59%; 430×932 meio C 35% (1,6 s contínuos). Em 360×800 topo A (variante 91 de 390 / 104 de 360) o caminho é quase vertical rente à borda (cobertura x 21–33%, y 96%), parecido com o "canto" original. | O planejador otimiza "visibilidade" entre variantes, mas todas passam sobre `.msg/.info/#count/.titulo` (z=1, opac .25) que tomam o meio da tela; a seleção também aceita a variante que "foge" para as margens. | Subir `OP_TEXTO` de .25 para ~.45 (o foguete continua atrás do texto em leitura, mas se vê) e/ou exigir cobertura x ou y ≥ .6 também após o desempate (já é pedido) e `trecho ≥ .35`; em tela estreita preferir B (horizontal) nas zonas de espaço livre entre blocos. |
+| R2-05 | P2 | Nome com largura fixa de 300 px em todos os viewports (`nome-1440x900.jpg`: ocupa ~21% da largura; `nome-768x1024.jpg`; em 390 sobra ~45 px de cada lado). Medido: `.titulo-nome` e `.nome` = 299,95 px em 360, 390, 430, 768 e 1440. A regra pretendia `min(7.77em,100%)` (≈ 358 px em celular, ≈ 696 px em desktop). Em desktop a hierarquia fica fraca (nome ≈ 63 px de altura frente a título de 37 px; mais discreto que o planeta e a órbita) e em celular o nome é ~16% menor do que o desenhado. | `css/scenes.css:53,56`: `.titulo-nome{display:flex;max-width:100%}` encolhe ao conteúdo e `.nome{width:min(7.77em,100%)}` é percentual de largura indefinida → o `<svg class="nome-art">` sem `width` cai no tamanho padrão de 300 px. | `.titulo-nome{width:100%}` (ou `.nome{width:min(7.77em,calc(100vw - 32px))}`); conferir margens laterais em 320/360 (estrelas `.spk.t1/.t2` usam % negativos) e re-medir o `.aninho` logo abaixo. |
+| R2-06 | P3 | `nome-brilho-390.jpg`: o brilho ocasional do nome é quase imperceptível; a varredura aparece só como leve clareada sobre uma letra e os `n-flare` (18–22 u. SVG, ~7 px) não se notam; luminosidade média do recorte varia ≤ 1/255 durante 11 s. O "brilho ocasional" pedido existe mas não comunica. | `css/scenes.css:66-67` e stops de `#nVarre` em `index.html` (opacidade .45–.78 só na faixa estreita) e flares pequenos. | Aumentar `n-flare` (≈ 34–40 u.) e a opacidade pico da varredura (~.9), mantendo intervalo ≥ 8 s. |
+| R2-07 | P3 | Presentes aberta: 1.680 px de altura em 390×844 (1.762 em 360×800) = a página passa de 1.845 px para 3.455 px; o botão "Confirmar presença" sai de vista e não há controle de fechar no fim; é preciso rolar de volta ao summary (`presentes-390x844.jpg`). Em 768 a coluna "Calçados" deixa vazio ao lado (`presentes-768x1024.jpg`), aceitável. Fechada está correto (+~69 px). | `js/presentes.js`/`css/presentes.css`: conteúdo oficial completo em 1 coluna ≤ 600 px, sem âncora de retorno. | `summary{position:sticky;top:8px}` enquanto aberto, ou um botão "Recolher" discreto após a mensagem final. |
+| R2-08 | P3 | Fim da abertura (`abertura-390x844-quadros.jpg`, 4º quadro): a carta fica 0,6 s imóvel e depois uma cópia semitransparente da carta "1 / Benjamin Noah" fica sobre o Sol/contador enquanto a página entra, lendo como "fantasma". | `css/envelope.css`: fade de `#intro` de 500 ms (`is-out`) com a carta ainda no topo. | Fazer a carta subir/escurecer nos últimos 250 ms (ou `opacity` da `.carta` primeiro) e iniciar o fade do `#intro` já com a carta em 0. |
+
+## Resumo
+P0: 0 · P1: 2 · P2: 3 · P3: 3
+
+## Veredito
+**Aprovado com ressalvas; não publicar sem corrigir R2-01 e R2-02.** A direção de arte do envelope, do nome e da seção de presentes está forte e consistente (espaço vivo, nome dourado legível, presentes compacta e discreta). Porém o problema original nº 1 só foi resolvido pela metade: o foguete cruza a tela, mas por trás do envelope (B quase invisível) e some no fim da página no celular (360×800 sem nenhum instante claramente visível). R2-03 (partículas invisíveis por colisão de classe `.fx`) é correção de uma linha de CSS/JS e devolve a "vida" planejada à abertura; R2-04/R2-05 melhoram a visibilidade do foguete e a hierarquia do nome em tablet/desktop.
+
+Observação de metodologia: as imagens de multi-exposição sobrepõem vários quadros do foguete (aparência "empilhada" do rastro); a avaliação do desenho do foguete foi feita no vídeo e nos quadros reais.
+
+## Correções aplicadas (coordenador)
+| Achado | Sev. | Correção | Evidência (RED→GREEN) |
+|---|---|---|---|
+| R2-01 | P1 | `bloqueios()` inclui `#envelope,.toque` (z=0) quando o envelope está fechado → o planejador evita passar atrás | test_rodada2_foguete_do_envelope_nao_passa_atras_dele |
+| R2-02 | P1 | só lança se fração visível ≥ MIN_VIS (.3); a agenda tenta de novo; OP_TEXTO .25→.35 | test_rodada2_so_lanca_foguete_que_sera_visto_no_fim_da_pagina |
+| R2-03 | P2 | contêiner das partículas renomeado `.fx` → `.fx-ab` (conflito com `.fx` das faíscas) | test_rodada2_particulas_da_abertura_aparecem |
+| R2-04 | P2 | efeito conjunto de R2-02 (OP_TEXTO .35 + piso de visibilidade) | test_foguete_fica_bem_visivel_no_celular… (atualizado) |
+| R2-05 | P2 | largura do nome: `min(7.77·--nf, 94vw)` em vez de % circular | test_rodada2_nome_cresce_com_a_tela |
+| R2-06/07/08 | P3 | registrados; não alteram a experiência essencial |
+Observação: o teste "bem visível" foi ajustado — no fim da página o foguete pode ser recusado (R2-02), por design.

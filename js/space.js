@@ -65,7 +65,7 @@ function quadro(t){
    .25 sobre blocos de texto, 0 ("passa atrás") sobre o rosto e botões. O tempo é distribuído para demorar nos trechos livres e cruzar depressa os cobertos. */
 var BLOQ = '.nome,.aninho,#benjamin,#um,.msg,.info,#count,.prazo-txt,.btn-principal,.acoes,.titulo,.sub,.fim,.assin,.pr-cont,#frase,#contador,#orbita .mes text,#orbita .mes circle,#terra,.kicker';
 var OCULTA = '#benjamin,#um,.btn-principal,.acoes,#wa,#map,#cal,#som,.chip-som,button,summary,a.btn';          /* rosto e botões: o foguete some "atrás" */
-var TRAJS = ['A', 'B', 'C'], NPT = 96, OP_BASE = .95, OP_TEXTO = .25, INT_FOG = [8000, 15000], NVAR = 120, ultTraj = '', voo = null;
+var TRAJS = ['A', 'B', 'C'], NPT = 96, OP_BASE = .95, OP_TEXTO = .35, MIN_VIS = .3, INT_FOG = [8000, 15000], NVAR = 120, ultTraj = '', voo = null;
 function tamF(w){ return (w || W) >= 900 ? 52 : 44; }
 function semente(n){ var a = n >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function bez(P, t){ var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
@@ -120,7 +120,11 @@ function trajetoria(nome, w, h, v){          /* v = 0 (padrão): forma base; v >
   T.nome = nome; T.variante = v; return T;
 }
 function bloqueios(){          /* [{r, z}] z=0: some (rosto/botões) · z=1: texto (.25) */
-  if (!document.body.hasAttribute('data-aberto')) return [];          /* envelope: #page está oculta, nada a proteger */
+  if (!document.body.hasAttribute('data-aberto')){          /* envelope: o foguete evita passar ATRÁS dele (z6 < z50), onde não seria visto */
+    var ev = document.querySelectorAll('#envelope,.toque'), o2 = [], k;
+    for (k = 0; k < ev.length; k++){ var rr = ev[k].getBoundingClientRect(); if (rr.width > 0) o2.push({ r: rr, z: 0 }); }
+    return o2;
+  }
   var q = document.querySelectorAll(BLOQ + ',' + OCULTA), out = [], i, r, e;
   for (i = 0; i < q.length; i++){ e = q[i]; r = e.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && r.bottom > -80 && r.top < H + 80 && getComputedStyle(e).visibility !== 'hidden') out.push({ r: r, z: e.matches(OCULTA) ? 0 : 1 }); }
@@ -188,6 +192,7 @@ function foguete(op){
   var host = camada(); if (!host || !host.animate) return false;
   var nome = TRAJS.indexOf(op.traj) >= 0 ? op.traj : pick(TRAJS.filter(function(n){ return n !== ultTraj; }));
   var tam = tamF(), hgt = tam * 130 / 60, bl = bloqueios(), pl = plano(nome, bl, tam), T = pl.T, kf = montaKf(T.pontos, tam, hgt, pl.lv, pl.off);
+  if (!op.forcar && pl.vb.frac < MIN_VIS) return false;          /* só lança se for ser visto; a agenda tenta de novo logo depois (a página rola) */
   var dur = op.duracao || pl.dur;
   var el = document.createElement('div'); el.className = 'foguete'; el.setAttribute('aria-hidden', 'true'); el.style.width = tam + 'px'; el.innerHTML = '<i class="rastro-f"></i>' + SVG_F;
   host.appendChild(el);
@@ -239,7 +244,7 @@ function start(){
   if (run) return; run = true; agendado = true; id = requestAnimationFrame(quadro); agendaF(true); agendaC();
 }
 function stop(){ run = false; agendado = false; cancelAnimationFrame(id); clearTimeout(tmF); clearTimeout(tmC); limpaFoguete(); }
-document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else if (started && !estatico) start(); });
+document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else if (!estatico) start(); });
 var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (started && cx){ var w0 = W; tamanho(); if (W !== w0) limpaFoguete(); else if (fogAtivo) reOpacidade(); if (estatico || !run) desenha(0); } }, 180); });
 /* a página ficou visível ou o layout mudou (abrir presentes): a opacidade do foguete acompanha os blocos reais */
 document.addEventListener('bn:aberto', function(){ if (fogAtivo) reOpacidade(); });

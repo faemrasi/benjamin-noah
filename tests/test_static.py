@@ -51,3 +51,10 @@ def test_benjamin_webp_faithful():
 
 def test_old_og_removed():
     assert not (ROOT / "og.jpg").exists()
+
+
+def test_rodada3_main_nao_nasce_aria_hidden():
+    """R3-02: sem JS o conteúdo precisa ser lido por leitor de tela; antes de abrir ele já fica oculto por visibility."""
+    import pathlib, re
+    h = (pathlib.Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+    assert not re.search(r'<main[^>]*aria-hidden', h)

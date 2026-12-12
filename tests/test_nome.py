@@ -137,3 +137,13 @@ def test_fallback_font_keeps_layout(aberto):
     pg = aberto(360, 800)
     r = pg.evaluate("""()=>{const t=document.querySelector('#nome text');return {fam:getComputedStyle(t).fontFamily,tl:t.getComputedTextLength(),w:document.getElementById('nome').getBoundingClientRect().width}}""")
     assert "Fredoka" in r["fam"] and abs(r["tl"] - 717) <= 3 and r["w"] <= 360 - 24, r
+
+
+def test_rodada2_nome_cresce_com_a_tela(aberto):
+    """R2-05: antes o nome tinha ~300 px em todos os viewports; agora ocupa a coluna (≥80% em celular) e cresce no desktop."""
+    larg = {}
+    for w, h in VPS:
+        pg = aberto(w, h, espera=200)
+        larg[w] = pg.evaluate("document.getElementById('nome').getBoundingClientRect().width")
+    for w in (360, 390, 430): assert larg[w] >= w * .80, larg
+    assert larg[1440] >= 480 and larg[1440] > larg[390] * 1.2, larg

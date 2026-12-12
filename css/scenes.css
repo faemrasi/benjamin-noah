@@ -53,7 +53,7 @@ html.js #frase.on,.safe #frase{opacity:1;background-position:34% 0;animation:rev
 .titulo-nome{position:relative;display:flex;justify-content:center;max-width:100%}
 /* Nome: arte SVG em camadas (sombra > contorno azul > aro luminoso > extrusão dourada > face com bisel > reflexo e varredura).
    O texto real fica na <text id="nm"> (com textLength: a largura não depende da fonte carregada). */
-.nome{position:relative;margin:0;font-size:clamp(2.4rem,13vw,5.6rem);line-height:0;width:min(7.77em,100%);font-family:var(--f-nome),'Baloo 2',system-ui,sans-serif;font-weight:700}
+.nome{position:relative;margin:0;--nf:clamp(2.4rem,13vw,5.6rem);font-size:var(--nf);line-height:0;width:min(calc(7.77 * var(--nf)),94vw);max-width:100%;font-family:var(--f-nome),'Baloo 2',system-ui,sans-serif;font-weight:700}
 .nome-art{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 55%}
 .nome-art text{font-family:var(--f-nome),'Baloo 2',system-ui,sans-serif}
 .n-varre{transform:translateX(-200px)}

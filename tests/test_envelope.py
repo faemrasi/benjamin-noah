@@ -158,3 +158,53 @@ def test_reduced_motion_envelope_is_fully_still(make_page, site_url):
     assert pg.evaluate("document.getElementById('intro').getAnimations({subtree:true}).length") == 0
     assert pg.locator("#envelope .selo").is_visible() and pg.get_by_text("Toque para abrir seu convite").is_visible()
     assert pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.toque')).opacity)") > .9
+
+
+def test_rodada2_particulas_da_abertura_aparecem(make_page, site_url):
+    """R2-03: o contêiner das partículas não pode herdar o estilo opacity:0 de 12 px das faíscas da celebração."""
+    pg = carrega(make_page, site_url); pg.click("#envelope"); pg.wait_for_timeout(1100)
+    r = pg.evaluate("""() => { const c = document.querySelector('.fx-ab'); if (!c) return null; const s = getComputedStyle(c); const f = c.firstElementChild;
+        return { w: c.getBoundingClientRect().width, op: s.opacity, filhos: c.children.length, fop: f ? getComputedStyle(f).opacity : null }; }""")
+    assert r and r["w"] >= 300 and float(r["op"]) == 1 and r["filhos"] >= 4, r
+
+
+def test_rodada2_foguete_do_envelope_nao_passa_atras_dele(make_page, site_url):
+    """R2-01: com o envelope fechado, ≥50% dos pontos do voo que estão na tela ficam fora do envelope/legenda."""
+    pg = carrega(make_page, site_url, init="window.__fogMs=[99999,99999]")
+    for traj in ("A", "B", "C"):
+        for _ in range(3):
+            pg.evaluate("document.querySelectorAll('.foguete').forEach(e=>e.getAnimations().forEach(a=>a.finish()))"); pg.wait_for_timeout(80)
+            assert pg.evaluate(f"BN.Espaco.foguete({{traj:'{traj}',duracao:400}})")
+            frac = pg.evaluate("""() => { const el = document.querySelector('.foguete'), w = el.offsetWidth, H = innerHeight, W = innerWidth;
+                const R = ['#envelope', '.toque'].map(s => document.querySelector(s).getBoundingClientRect()); let ok = 0, n = 0;
+                el.getAnimations()[0].effect.getKeyframes().forEach(k => { const m = /translate3d\\(([-\\d.]+)px,\\s*([-\\d.]+)px/.exec(k.transform || ''); if (!m) return;
+                  const x = +m[1] + w / 2, y = +m[2] + w; const dentroTela = x > 0 && x < W && y > 0 && y < H; if (dentroTela) n++; const atras = R.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
+                  if (dentroTela && !atras) ok++; }); return n ? ok / n : 0; }""")
+            assert frac >= .5, (traj, frac)
+
+
+def test_rodada3_se_o_ceu_falhar_o_convite_abre_mesmo_assim(make_page, site_url):
+    """R3-01: js/space.js indisponível não pode prender o convite no envelope (Pular e toque funcionam)."""
+    pg = make_page(390, 844); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
+    pg.route("**/js/space.js", lambda r: r.abort()); pg.add_init_script(FORCE8); pg.goto(site_url)
+    pg.wait_for_function("window.BN && BN.Abertura"); pg.click("#pular"); aberto(pg); pg.wait_for_timeout(700)
+    assert pg.locator("#intro").count() == 0 or not pg.locator("#intro").is_visible()
+    assert pg.locator("#wa").is_visible()
+
+
+def test_rodada3_pagina_aberta_em_aba_oculta_inicia_o_ceu_ao_ficar_visivel(make_page, site_url):
+    """R3-03: carregada em segundo plano, a página não fica sem céu quando a aba aparece."""
+    pg = make_page(390, 844); pg.add_init_script(FORCE8 + "window.__h = true; Object.defineProperty(document, 'hidden', {get: () => window.__h});")
+    pg.goto(site_url); pg.wait_for_function("window.BN && BN.Espaco"); pg.wait_for_timeout(300)
+    assert pg.evaluate("BN.Espaco.running()") is False
+    pg.evaluate("window.__h = false; document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(500)
+    assert pg.evaluate("BN.Espaco.running()") is True
+
+
+def test_rodada3_safe_area_lateral_em_paisagem(make_page, site_url):
+    """R3-04: com recorte lateral (notch em paisagem), Pular e o chip de som ficam fora da zona insegura."""
+    pg = make_page(844, 390); pg.add_init_script(FORCE8)
+    cdp = pg.context.new_cdp_session(pg); cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 0, "right": 47, "bottom": 0, "left": 47}})
+    pg.goto(site_url); pg.wait_for_function("window.BN && BN.Abertura"); pg.wait_for_timeout(300)
+    r = pg.evaluate("() => ({ p: document.getElementById('pular').getBoundingClientRect().right, s: document.getElementById('som').getBoundingClientRect().right })")
+    assert r["p"] <= 844 - 47 + 1 and r["s"] <= 844 - 47 + 1, r

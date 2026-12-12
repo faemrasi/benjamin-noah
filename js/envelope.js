@@ -5,6 +5,8 @@ var BN = window.BN = window.BN || {};
 var intro = BN.$('#intro'), env = BN.$('#envelope'), pular = BN.$('#pular'), page = BN.$('#page');
 var st = 'idle', timers = [], fin = false, fx = null, anims = [];
 var t = function(fn, ms){ timers.push(setTimeout(fn, ms)); };
+/* o céu é decoração: se falhar, o convite abre do mesmo jeito */
+function espaco(fn, a){ try { if (BN.Espaco && BN.Espaco[fn]) return BN.Espaco[fn](a); } catch (e) {} }
 var arte = new Promise(function(res){ /* a arte do Benjamin já vem carregando enquanto o envelope abre */
   var i = new Image(), ok = function(){ res(); }; i.src = 'assets/benjamin.webp';
   (i.decode ? i.decode() : new Promise(function(r){ i.onload = r; i.onerror = r; })).then(ok, ok); setTimeout(ok, 6000);
@@ -18,7 +20,7 @@ function limpaFx(){
 function particulas(){
   if (BN.reduce || !env || !env.animate || !intro.parentNode) return;
   var r = env.getBoundingClientRect(), n = BN.perf && BN.perf.baixo ? 8 : 18, i;
-  fx = document.createElement('div'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); intro.appendChild(fx);
+  fx = document.createElement('div'); fx.className = 'fx-ab'; fx.setAttribute('aria-hidden', 'true'); intro.appendChild(fx);
   var ox = r.left + r.width / 2, oy = r.top + r.height * .36;
   for (i = 0; i < n; i++) {
     var estrela = i % 3 === 0, tam = estrela ? 15 + Math.random() * 13 : 5 + Math.random() * 6, el;
@@ -45,7 +47,7 @@ function abrirPagina(){
   window.scrollTo(0, 0);
   var ae = document.activeElement; /* o foco não fica perdido no <body> quando o envelope some */
   if (page && (!ae || ae === document.body || (intro && intro.contains(ae)))) { page.setAttribute('tabindex', '-1'); try { page.focus({ preventScroll: true }); } catch (e) {} }
-  BN.Espaco.start();
+  espaco('start');
   try { document.dispatchEvent(new Event('bn:aberto')); } catch (e) {}
 }
 /* ms = duração do fade; limite = até quando vale esperar a arte (null = não espera) */
@@ -63,7 +65,7 @@ function open(){
   if (BN.reduce) { finish(250, limite); return; }
   intro.classList.remove('tocado'); intro.classList.add('abrindo');             /* 0 ms: selo responde + brilho dourado */
   t(function(){ intro.classList.add('carta-sobe'); }, 640);                      /* aba já abriu (280–880 ms): a carta emerge */
-  t(function(){ particulas(); try { BN.Espaco.cadente(); } catch (e) {} }, 720);  /* partículas luminosas + cadente do cenário */
+  t(function(){ particulas(); espaco('cadente'); }, 720);  /* partículas luminosas + cadente do cenário */
   t(function(){ finish(500, limite); }, 1550);                                   /* transição para #volta; órbita começa em bn:aberto */
 }
 function skip(){ if (fin) return; st = 'running'; timers.forEach(clearTimeout); timers = []; limpaFx(); if (env) env.setAttribute('disabled', ''); finish(250, null); }
@@ -79,5 +81,5 @@ if (!intro) { abrirPagina(); return; }
 env.addEventListener('click', open);
 pular.addEventListener('click', skip);
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && intro.parentNode) skip(); });
-BN.Espaco.start();
+espaco('start');
 })();

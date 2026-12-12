@@ -206,8 +206,10 @@ LEITURA_KF = """bq=>{const f=document.querySelector('.foguete');const a=f.getAni
   return {pts,W,H,dur:a.effect.getTiming().duration,easing:a.effect.getTiming().easing,tam,blocos:blocos.map(o=>[o.r.left,o.r.top,o.r.right,o.r.bottom]),ocultos:ocultos.map(o=>[o.r.left,o.r.top,o.r.right,o.r.bottom,o.n])}}"""
 SEL = dict(t=".nome,.aninho,.msg,.info,#count,.prazo-txt,.sub,.fim,.assin,#frase,#contador,#orbita .mes text,.titulo,.kicker", o="#benjamin,#um,.btn-principal,.acoes,#wa,#map,#cal,#som")
 
-def le_voo(pg, nome):
-    assert pg.evaluate("n=>BN.Espaco.foguete({traj:n})", nome) is True
+def le_voo(pg, nome, pode_recusar=False):
+    ok = pg.evaluate("n=>BN.Espaco.foguete({traj:n})", nome)
+    if pode_recusar and not ok: return None          # R2-02: no fim da página o foguete só é lançado se for ser visto
+    assert ok is True
     d = pg.evaluate(LEITURA_KF, SEL); pg.evaluate("BN.Espaco.stop();BN.Espaco.start()"); return d
 
 def visivel(d):
@@ -230,15 +232,17 @@ def test_foguete_fica_bem_visivel_no_celular_em_qualquer_ponto_da_pagina(aberto,
     for pos in ("topo", "meio", "fim"):
         rola_para(pg, pos)
         for nome in TRAJ:
-            d = le_voo(pg, nome); f, trecho = visivel(d); fr.append(f)
+            d = le_voo(pg, nome, pode_recusar=(pos == "fim"))
+            if d is None: continue
+            f, trecho = visivel(d); fr.append(f)
             assert 4000 <= d["dur"] <= 7000
             if trecho < 1.2: falhas.append((pos, nome, round(f, 2), round(trecho, 2)))
-            # rosto e botões nunca cobertos: opacidade 0 com o centro sobre eles; texto <= .25
+            # rosto e botões nunca cobertos: opacidade 0 com o centro sobre eles; texto <= .35
             for p in d["pts"]:
                 for (l, t, r, b, n) in d["ocultos"]:
                     if l < p["x"] < r and t < p["y"] < b: assert p["op"] <= .01, (pos, nome, n, p)
                 for (l, t, r, b) in d["blocos"]:
-                    if l < p["x"] < r and t < p["y"] < b: assert p["op"] <= .26, (pos, nome, p)
+                    if l < p["x"] < r and t < p["y"] < b: assert p["op"] <= .36, (pos, nome, p)
     assert falhas == [], falhas                                        # todo voo tem um trecho contínuo >= 1,2 s com opacidade >= .7
     assert sum(fr) / len(fr) >= .45, (sum(fr) / len(fr), fr)         # fração visível média >= 45%
 
@@ -421,3 +425,14 @@ def test_rodada1_foguete_nao_voa_nitido_sobre_o_conteudo_dos_presentes(aberto):
               if (m && +k.opacity >= .5) { const x = +m[1] + w / 2, y = +m[2] + w; if (x > r.left && x < r.right && y > r.top && y < r.bottom) n++; } }); return n; }""")
         pg.evaluate("document.querySelectorAll('.foguete').forEach(e => e.getAnimations().forEach(a => a.finish()))"); pg.wait_for_timeout(120)
         assert dentro == 0
+
+
+def test_rodada2_so_lanca_foguete_que_sera_visto_no_fim_da_pagina(aberto):
+    """R2-02: no fim da página (360×800) o foguete não é lançado com visibilidade <30% (a agenda tenta de novo)."""
+    pg = aberto(360, 800)
+    pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(300)
+    for traj in ("A", "B", "C"):
+        for _ in range(3):
+            pg.evaluate("document.querySelectorAll('.foguete').forEach(e=>e.getAnimations().forEach(a=>a.finish()))"); pg.wait_for_timeout(80)
+            if pg.evaluate(f"BN.Espaco.foguete({{traj:'{traj}',duracao:300}})"):
+                assert pg.evaluate("BN.Espaco.ultimoVoo().visivel") >= .3, traj
