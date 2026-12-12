@@ -28,12 +28,12 @@ def test_benjamin_img_intact(aberto):
 def test_gold_one_and_name(aberto):
     pg = aberto()
     assert pg.locator("#um .ext").count() >= 6 and pg.locator("#um .brilho").count() == 1      # número 1 premium: extrusão + brilho ocasional
-    r = pg.evaluate("(()=>{const n=document.getElementById('nome'),c=getComputedStyle(n);return [c.fontFamily,c.backgroundImage,n.tagName,n.dataset.t,n.textContent,getComputedStyle(n,'::before').webkitTextStrokeWidth]})()")
-    assert r[0].startswith("Fredoka") and "linear-gradient" in r[1] and r[2] == "H1"      # degradê dourado
-    assert r[3] == r[4] == "Benjamin Noah" and r[5] != "0px"                               # extrusão/contorno 3D vêm do mesmo texto
+    r = pg.evaluate("(()=>{const n=document.getElementById('nome'),c=getComputedStyle(n),t=n.querySelector('text');return [c.fontFamily,t.getAttribute('fill')||getComputedStyle(t).fill,n.tagName,n.dataset.t,n.textContent.trim(),n.getAttribute('aria-label')]})()")
+    assert r[0].startswith("Fredoka") and "nOuro" in r[1] and r[2] == "H1"      # degradê dourado (SVG em camadas, texto real)
+    assert r[3] == r[4] == r[5] == "Benjamin Noah"                               # h1 semântico: texto real uma só vez, aria-label e data-t
     assert pg.locator("#benjamin-sec").get_by_text("Há quase um ano, uma pequena estrela chegou para iluminar o nosso universo.", exact=False).is_visible()
 
-PERMITIDAS = {"flutua", "flutua2", "cintila", "deriva-neb", "giro", "respira", "gira", "chama", "sopro", "brilho", "varre"}
+PERMITIDAS = {"flutua", "flutua2", "cintila", "deriva-neb", "giro", "respira", "gira", "chama", "sopro", "brilho", "varre", "nome-varre", "nome-flare"}
 
 def test_motion_budget(aberto):
     pg = aberto(espera=1500)
@@ -135,11 +135,11 @@ def test_phrases_not_repeated(aberto):
 
 def test_name_is_the_biggest_text_and_accessible(aberto):
     pg = aberto(390, 844)
-    r = pg.evaluate("""()=>{const fs=e=>parseFloat(getComputedStyle(e).fontSize);const pb=getComputedStyle(document.getElementById('nome'),'::before').content;
-      return {nome:fs(document.getElementById('nome')),outros:Math.max(...['.titulo','#frase','.fim','.msg','#dia'].map(s=>fs(document.querySelector(s)))),pb,w:document.getElementById('nome').getBoundingClientRect().width}}""")
+    r = pg.evaluate("""()=>{const fs=e=>parseFloat(getComputedStyle(e).fontSize);
+      return {nome:fs(document.getElementById('nome')),outros:Math.max(...['.titulo','#frase','.fim','.msg','#dia'].map(s=>fs(document.querySelector(s)))),w:document.getElementById('nome').getBoundingClientRect().width}}""")
     assert r["nome"] >= r["outros"] and r["w"] <= 358 + 2, r
-    assert pg.get_by_role("heading", level=1).inner_text() == "Benjamin Noah"
-    assert "\"\"" in r["pb"] or r["pb"].endswith('/ ""') or r["pb"] == '"Benjamin Noah"', r["pb"]
+    assert pg.get_by_role("heading", level=1).inner_text().strip() == "Benjamin Noah"
+    assert pg.get_by_role("heading", level=1, name="Benjamin Noah").count() == 1
 
 def test_stage_has_two_small_planets_and_gold_stars(aberto):
     pg = aberto()
