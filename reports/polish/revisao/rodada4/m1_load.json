@@ -1,0 +1,1322 @@
+[
+ {
+  "tree": "base",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 149,
+  "load": 167,
+  "fcp": 180,
+  "lcp": 180,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 64,
+    "max": 64,
+    "tbt": 14
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 1.3,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 155,
+  "load": 178,
+  "fcp": 164,
+  "lcp": 164,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 63,
+    "max": 63,
+    "tbt": 13
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 62.1,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "base",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 114,
+  "load": 129,
+  "fcp": 132,
+  "lcp": 132,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 1.4,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 120,
+  "load": 140,
+  "fcp": 140,
+  "lcp": 140,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 65,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "base",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 127,
+  "load": 158,
+  "fcp": 164,
+  "lcp": 164,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 54,
+    "max": 54,
+    "tbt": 4
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 1.2,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 1,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 144,
+  "load": 176,
+  "fcp": 184,
+  "lcp": 184,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 54,
+    "max": 54,
+    "tbt": 4
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 62.2,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "base",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 418,
+  "load": 474,
+  "fcp": 276,
+  "lcp": 276,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 88,
+    "max": 88,
+    "tbt": 38
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 1,
+    "sum": 52,
+    "max": 52,
+    "tbt": 2
+   }
+  },
+  "launch_ms": 8.3,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 320,
+  "load": 379,
+  "fcp": 292,
+  "lcp": 292,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 160,
+    "max": 160,
+    "tbt": 110
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 1,
+    "sum": 68,
+    "max": 68,
+    "tbt": 18
+   }
+  },
+  "launch_ms": 237.2,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "base",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 304,
+  "load": 341,
+  "fcp": 284,
+  "lcp": 284,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 1,
+    "sum": 55,
+    "max": 55,
+    "tbt": 5
+   }
+  },
+  "launch_ms": 7.8,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 406,
+  "load": 456,
+  "fcp": 224,
+  "lcp": 224,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 52,
+    "max": 52,
+    "tbt": 2
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 254.4,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "base",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 16,
+  "bytes": 418114,
+  "per": [
+   [
+    "index.html",
+    19126
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6494
+   ],
+   [
+    "css/envelope.css",
+    5599
+   ],
+   [
+    "css/scenes.css",
+    14266
+   ],
+   [
+    "js/config.js",
+    1079
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/space.js",
+    13208
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    2735
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 298,
+  "load": 352,
+  "fcp": 356,
+  "lcp": 356,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 143,
+    "max": 143,
+    "tbt": 93
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 1.7,
+  "launched": true,
+  "dom": 331,
+  "fails": [],
+  "errs": []
+ },
+ {
+  "tree": "atual",
+  "rate": 4,
+  "hc": 8,
+  "nreq": 18,
+  "bytes": 455535,
+  "per": [
+   [
+    "index.html",
+    27297
+   ],
+   [
+    "assets/benjamin.webp",
+    331705
+   ],
+   [
+    "css/tokens.css",
+    1737
+   ],
+   [
+    "css/base.css",
+    1024
+   ],
+   [
+    "css/space.css",
+    6888
+   ],
+   [
+    "css/envelope.css",
+    8862
+   ],
+   [
+    "css/scenes.css",
+    14963
+   ],
+   [
+    "css/presentes.css",
+    6254
+   ],
+   [
+    "js/config.js",
+    3176
+   ],
+   [
+    "js/util.js",
+    866
+   ],
+   [
+    "js/links.js",
+    1241
+   ],
+   [
+    "js/countdown.js",
+    2869
+   ],
+   [
+    "js/presentes.js",
+    4674
+   ],
+   [
+    "js/space.js",
+    21703
+   ],
+   [
+    "js/orbit.js",
+    5792
+   ],
+   [
+    "js/audio.js",
+    9856
+   ],
+   [
+    "js/envelope.js",
+    6111
+   ],
+   [
+    "js/main.js",
+    517
+   ]
+  ],
+  "ext": [
+   "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+  ],
+  "dcl": 459,
+  "load": 518,
+  "fcp": 404,
+  "lcp": 404,
+  "cls": 0,
+  "lt": {
+   "load": {
+    "n": 1,
+    "sum": 189,
+    "max": 189,
+    "tbt": 139
+   },
+   "abrir": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   },
+   "foguete": {
+    "n": 0,
+    "sum": 0,
+    "max": 0,
+    "tbt": 0
+   }
+  },
+  "launch_ms": 308.5,
+  "launched": true,
+  "dom": 537,
+  "fails": [],
+  "errs": []
+ }
+]

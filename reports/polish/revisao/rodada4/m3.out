@@ -1,0 +1,16 @@
+base 8 envelope total 20 run 20 inf 20 infRun 20 css 20 waapi 0 trans 0 elems 10 fora 1
+base 8 pagina_topo total 22 run 21 inf 20 infRun 20 css 22 waapi 0 trans 0 elems 11 fora 1
+base 8 pagina_fim total 22 run 20 inf 20 infRun 20 css 22 waapi 0 trans 0 elems 11 fora 16
+base 8 com_foguete total 25 run 23 inf 22 infRun 22 css 24 waapi 1 trans 0 elems 14 fora 19
+atual 8 envelope total 24 run 23 inf 23 infRun 23 css 24 waapi 0 trans 0 elems 13 fora 1
+atual 8 pagina_topo total 26 run 24 inf 23 infRun 23 css 26 waapi 0 trans 0 elems 14 fora 1
+atual 8 pagina_fim total 26 run 23 inf 23 infRun 23 css 26 waapi 0 trans 0 elems 14 fora 20
+atual 8 com_foguete total 29 run 26 inf 25 infRun 25 css 28 waapi 1 trans 0 elems 17 fora 22
+base 2 envelope total 12 run 12 inf 12 infRun 12 css 12 waapi 0 trans 0 elems 6 fora 1
+base 2 pagina_topo total 14 run 13 inf 12 infRun 12 css 14 waapi 0 trans 0 elems 7 fora 1
+base 2 pagina_fim total 14 run 12 inf 12 infRun 12 css 14 waapi 0 trans 0 elems 7 fora 13
+base 2 com_foguete total 17 run 15 inf 14 infRun 14 css 16 waapi 1 trans 0 elems 10 fora 16
+atual 2 envelope total 15 run 14 inf 14 infRun 14 css 15 waapi 0 trans 0 elems 8 fora 1
+atual 2 pagina_topo total 18 run 16 inf 15 infRun 15 css 18 waapi 0 trans 0 elems 10 fora 1
+atual 2 pagina_fim total 18 run 15 inf 15 infRun 15 css 18 waapi 0 trans 0 elems 10 fora 17
+atual 2 com_foguete total 21 run 18 inf 17 infRun 17 css 20 waapi 1 trans 0 elems 13 fora 19

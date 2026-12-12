@@ -1,0 +1,58 @@
+{
+ "links": [
+  {
+   "href": "https://wa.me/5592991528911?text=Ol%C3%A1!%20Confirmo%20minh",
+   "target": "_blank",
+   "rel": "noopener",
+   "https": true
+  },
+  {
+   "href": "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA?g_st=ac",
+   "target": "_blank",
+   "rel": "noopener",
+   "https": true
+  },
+  {
+   "href": "https://calendar.google.com/calendar/render?action=TEMPLATE&",
+   "target": "_blank",
+   "rel": "noopener",
+   "https": true
+  }
+ ],
+ "opener_#wa": true,
+ "opener_#map": true,
+ "opener_#cal": true,
+ "referer": {
+  "https://wa.me/5592991528911": "http://127.0.0.1:8102/",
+  "https://maps.app.goo.gl/3s75SvYQvBAu6dHVA": "http://127.0.0.1:8102/",
+  "https://calendar.google.com/calendar/render": "http://127.0.0.1:8102/"
+ },
+ "storage": {
+  "ls": {},
+  "ss": [],
+  "cookie": ""
+ },
+ "sw": 0,
+ "csp_meta": false,
+ "referrer_meta": false,
+ "inline_scripts": 1,
+ "inline_handlers": 1,
+ "sem_presentes.js": {
+  "visivel": true,
+  "corpoVazio": true
+ },
+ "sem_config.js": {
+  "visivel": true,
+  "corpoVazio": true
+ },
+ "launch_hc2_4x_base": [
+  6.3,
+  5,
+  3.5
+ ],
+ "launch_hc2_4x_atual": [
+  337.9,
+  185.5,
+  125.9
+ ]
+}

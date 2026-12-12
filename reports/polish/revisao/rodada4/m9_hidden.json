@@ -1,0 +1,318 @@
+{
+ "base": {
+  "visivel_com_foguete": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "15810:function(){ cadente(); agendaC(); }",
+    "1200:function(){ var ok = foguete(); if (ok) agendaF(false); else"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 23,
+   "rafCreated": 700,
+   "tmCreated": 14
+  },
+  "visivel_foguete_em_voo": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 3,
+   "tm": [
+    "15810:function(){ cadente(); agendaC(); }",
+    "1700:function(){ if (e.parentNode) e.parentNode.removeChild(e); }",
+    "1200:function(){ agendaF(true); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 1,
+   "anims": 30,
+   "rafCreated": 760,
+   "tmCreated": 16
+  },
+  "oculta_t0": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 1,
+   "tm": [
+    "1700:function(){ if (e.parentNode) e.parentNode.removeChild(e); }"
+   ],
+   "iv": 0,
+   "ivs": [],
+   "foguetes": 0,
+   "cad": 1,
+   "anims": 21,
+   "rafCreated": 762,
+   "tmCreated": 16
+  },
+  "oculta_t4s": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 0,
+   "tm": [],
+   "iv": 0,
+   "ivs": [],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 20,
+   "rafCreated": 762,
+   "tmCreated": 16
+  },
+  "oculta_rafCriados_em_4s": 0,
+  "oculta_timeoutsCriados_em_4s": 0,
+  "volta_visivel": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "1200:function(){ var ok = foguete(); if (ok) agendaF(false); else",
+    "15541:function(){ cadente(); agendaC(); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 26,
+   "rafCreated": 886,
+   "tmCreated": 18
+  },
+  "volta_visivel_5s": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "15541:function(){ cadente(); agendaC(); }",
+    "1200:function(){ agendaF(true); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 0,
+   "anims": 26,
+   "rafCreated": 1366,
+   "tmCreated": 22
+  },
+  "errs": [],
+  "load_oculto_4s": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 2,
+   "tm": [
+    "7000:function(){if(!(window.BN&&BN.Abertura)&&!document.body.hasA",
+    "6000:function(){ res(); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 20,
+   "rafCreated": 0,
+   "tmCreated": 2
+  },
+  "load_oculto_running": false,
+  "load_oculto_depois_visivel": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 2,
+   "tm": [
+    "7000:function(){if(!(window.BN&&BN.Abertura)&&!document.body.hasA",
+    "6000:function(){ res(); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 20,
+   "rafCreated": 0,
+   "tmCreated": 2
+  },
+  "load_oculto_depois_running": false
+ },
+ "atual": {
+  "visivel_com_foguete": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "9249:function(){ cadente(); agendaC(); }",
+    "1200:function(){ var ok = foguete(); if (ok) { if (fogMs()) agend"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 0,
+   "anims": 30,
+   "rafCreated": 707,
+   "tmCreated": 17
+  },
+  "visivel_foguete_em_voo": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 3,
+   "tm": [
+    "9249:function(){ cadente(); agendaC(); }",
+    "1700:function(){ if (e.parentNode) e.parentNode.removeChild(e); }",
+    "1200:function(){ agendaF(true); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 1,
+   "anims": 34,
+   "rafCreated": 767,
+   "tmCreated": 19
+  },
+  "oculta_t0": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 1,
+   "tm": [
+    "1700:function(){ if (e.parentNode) e.parentNode.removeChild(e); }"
+   ],
+   "iv": 0,
+   "ivs": [],
+   "foguetes": 0,
+   "cad": 1,
+   "anims": 25,
+   "rafCreated": 769,
+   "tmCreated": 19
+  },
+  "oculta_t4s": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 0,
+   "tm": [],
+   "iv": 0,
+   "ivs": [],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 24,
+   "rafCreated": 769,
+   "tmCreated": 19
+  },
+  "oculta_rafCriados_em_4s": 0,
+  "oculta_timeoutsCriados_em_4s": 0,
+  "volta_visivel": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "1200:function(){ var ok = foguete(); if (ok) { if (fogMs()) agend",
+    "10364:function(){ cadente(); agendaC(); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 30,
+   "rafCreated": 891,
+   "tmCreated": 21
+  },
+  "volta_visivel_5s": {
+   "raf": 2,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque",
+    "function quadro(ts){ if (est !== 'girando') retu"
+   ],
+   "timers": 2,
+   "tm": [
+    "10364:function(){ cadente(); agendaC(); }",
+    "1200:function(){ agendaF(true); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 0,
+   "anims": 30,
+   "rafCreated": 1369,
+   "tmCreated": 25
+  },
+  "errs": [],
+  "load_oculto_4s": {
+   "raf": 0,
+   "rafSrc": [],
+   "timers": 2,
+   "tm": [
+    "7000:function(){if(!(window.BN&&BN.Abertura)&&!document.body.hasA",
+    "6000:function(){ res(); }"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 0,
+   "cad": 0,
+   "anims": 24,
+   "rafCreated": 0,
+   "tmCreated": 2
+  },
+  "load_oculto_running": false,
+  "load_oculto_depois_visivel": {
+   "raf": 1,
+   "rafSrc": [
+    "function quadro(t){ if (!run) return; id = reque"
+   ],
+   "timers": 4,
+   "tm": [
+    "7000:function(){if(!(window.BN&&BN.Abertura)&&!document.body.hasA",
+    "6000:function(){ res(); }",
+    "12781:function(){ cadente(); agendaC(); }",
+    "1200:function(){ var ok = foguete(); if (ok) { if (fogMs()) agend"
+   ],
+   "iv": 1,
+   "ivs": [
+    "1000:function(){ if (BN.Contagem.render(el, alvo).estado === 'pas"
+   ],
+   "foguetes": 1,
+   "cad": 0,
+   "anims": 27,
+   "rafCreated": 91,
+   "tmCreated": 5
+  },
+  "load_oculto_depois_running": true
+ }
+}

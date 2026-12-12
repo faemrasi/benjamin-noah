@@ -65,7 +65,7 @@ function quadro(t){
    .25 sobre blocos de texto, 0 ("passa atrás") sobre o rosto e botões. O tempo é distribuído para demorar nos trechos livres e cruzar depressa os cobertos. */
 var BLOQ = '.nome,.aninho,#benjamin,#um,.msg,.info,#count,.prazo-txt,.btn-principal,.acoes,.titulo,.sub,.fim,.assin,.pr-cont,#frase,#contador,#orbita .mes text,#orbita .mes circle,#terra,.kicker';
 var OCULTA = '#benjamin,#um,.btn-principal,.acoes,#wa,#map,#cal,#som,.chip-som,button,summary,a.btn';          /* rosto e botões: o foguete some "atrás" */
-var TRAJS = ['A', 'B', 'C'], NPT = 96, OP_BASE = .95, OP_TEXTO = .35, MIN_VIS = .3, INT_FOG = [8000, 15000], NVAR = 120, ultTraj = '', voo = null;
+var TRAJS = ['A', 'B', 'C'], NPT = 96, OP_BASE = .95, OP_TEXTO = .35, MIN_VIS = .3, INT_FOG = [8000, 15000], NVAR = 24, NVAR_FRACO = 12, NSORTEIO = 120, BOA_VIS = .7, ultTraj = '', voo = null;
 function tamF(w){ return (w || W) >= 900 ? 52 : 44; }
 function semente(n){ var a = n >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function bez(P, t){ var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
@@ -161,13 +161,16 @@ function centralidade(P){          /* 0..1: quão perto do centro da tela o cami
   return Math.max(0, 1 - m / (.5 * Math.min(W, H)));
 }
 function plano(nome, bl, tam){          /* escolhe, entre NVAR variantes (0 = forma base), a de maior visibilidade; desempate aleatório */
-  var melhor = null, v, T, lv, off, vb, sc, dur;
-  for (v = 0; v < NVAR; v++){
+  var melhor = null, v, T, lv, off, vb, sc, dur, N = nivel === 0 ? NVAR_FRACO : NVAR;
+  for (var i = 0; i < N; i++){
+    v = i ? 1 + Math.floor(Math.random() * (NSORTEIO - 1)) : 0;          /* forma base + variantes sorteadas: poucas avaliações, mas variadas */
     T = trajetoria(nome, W, H, v); lv = niveis(T.pontos, tam, bl); off = tempos(T.pontos, lv); vb = visibilidade(T.pontos, lv, off);
     dur = Math.max(6500, Math.min(7000, T.comprimento / 150 * 1000));
-    sc = vb.frac + .5 * Math.min(1, vb.trecho * dur / 2000) + .12 * centralidade(T.pontos) + Math.random() * .02;
+    sc = vb.frac + .5 * Math.min(1, vb.trecho * dur / 2000) + .28 * centralidade(T.pontos) + Math.random() * .02;
     if (!melhor || sc > melhor.sc) melhor = { sc: sc, T: T, lv: lv, off: off, vb: vb, dur: dur, v: v };
+    if (i >= 3 && vb.frac >= BOA_VIS && vb.trecho * dur >= 2500) break;          /* já é boa o bastante: não gasta mais CPU na thread principal (R4-01) */
   }
+  melhor.avaliadas = Math.min(i + 1, N);
   return melhor;
 }
 var SVG_F = '<svg viewBox="0 0 60 130" focusable="false"><g class="chama"><path d="M24 92c0 14 6 30 6 30s6-16 6-30z" fill="#FFC83D"/><path d="M27 92c0 8 3 16 3 16s3-8 3-16z" fill="#FFF5DC"/></g>' +
@@ -197,7 +200,7 @@ function foguete(op){
   var el = document.createElement('div'); el.className = 'foguete'; el.setAttribute('aria-hidden', 'true'); el.style.width = tam + 'px'; el.innerHTML = '<i class="rastro-f"></i>' + SVG_F;
   host.appendChild(el);
   var an; try { an = el.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' }); } catch (e) { host.removeChild(el); return false; }
-  fogAtivo = { el: el, an: an, P: T.pontos, tam: tam, hgt: hgt, off: pl.off }; lancados++; rota = nome; ultTraj = nome; ultVoo = { traj: nome, variante: pl.v, visivel: pl.vb.frac, trecho: pl.vb.trecho, duracao: dur };
+  fogAtivo = { el: el, an: an, P: T.pontos, tam: tam, hgt: hgt, off: pl.off }; lancados++; rota = nome; ultTraj = nome; ultVoo = { traj: nome, variante: pl.v, visivel: pl.vb.frac, trecho: pl.vb.trecho, duracao: dur, avaliadas: pl.avaliadas };
   an.onfinish = function(){ if (el.parentNode) el.parentNode.removeChild(el); if (fogAtivo && fogAtivo.el === el) fogAtivo = null; if (run && !fogMs()) agendaF(false); };
   return true;
 }
