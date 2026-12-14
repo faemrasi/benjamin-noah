@@ -22,7 +22,7 @@ BN.PRESENTES = {
   categorias: [
     { id: 'roupas', icone: 'camiseta', nome: 'Roupinhas', tamanho: { rotulo: 'Tamanho', chips: ['2 ou 3', 'G ou GG'] },
       itens: ['Conjuntos infantis', 'Camisetas', 'Shorts e bermudas', 'Macacões', 'Pijamas', 'Roupas de passeio', 'Bodys infantis'] },
-    { id: 'calcados', icone: 'calcado', nome: 'Calçados', tamanho: { rotulo: 'Numeração', chips: ['17/18 ou superior'] },
+    { id: 'calcados', icone: 'calcado', nome: 'Calçados', tamanho: { rotulo: 'Numeração', chips: ['19/20 ou superior'] },
       itens: ['Tênis infantis', 'Sandálias', 'Sapatinhos confortáveis'] },
     { id: 'brinquedos', icone: 'brinquedo', nome: 'Brinquedos', faixa: { texto: 'Adequados para crianças de 12 meses ou mais', destaque: '12 meses ou mais' },
       itens: ['Brinquedos educativos', 'Brinquedos sensoriais', 'Blocos grandes de montar', 'Brinquedos musicais', 'Carrinhos infantis', 'Brinquedos de encaixe',
