@@ -55,7 +55,7 @@ def test_open_close_by_keyboard_enter_and_space(aberto):
 
 def test_exact_official_texts_when_open(aberto):
     pg = aberto(); abrir(pg); t = norm(pg.inner_text(D))
-    for s in (ABERTO, INTRO, FIM, NOTA, "Tamanho 2 ou 3 | G ou GG", "Numeração 17/18 ou superior", "Adequados para crianças de 12 meses ou mais"):
+    for s in (ABERTO, INTRO, FIM, NOTA, "Tamanho 2 ou 3 | G ou GG", "Numeração 19/20 ou superior", "Adequados para crianças de 12 meses ou mais"):
         assert s in t, s
     assert pg.evaluate("[...document.querySelectorAll('.pr-nome')].map(e=>e.textContent)") == list(CATS)
     for nome, itens in CATS.items():
@@ -67,7 +67,7 @@ def test_exact_official_texts_when_open(aberto):
 def test_sizes_are_gold_chips(aberto):
     pg = aberto(); abrir(pg)
     chips = pg.evaluate("[...document.querySelectorAll('.pr-chip')].map(e=>[e.textContent,getComputedStyle(e).backgroundImage,getComputedStyle(e).color])")
-    assert [c[0] for c in chips] == ["2 ou 3", "G ou GG", "17/18 ou superior"], chips
+    assert [c[0] for c in chips] == ["2 ou 3", "G ou GG", "19/20 ou superior"], chips
     for _, bg, cor in chips:
         assert "255, 200, 61" in bg and cor == "rgb(26, 18, 4)"                      # dourado vibrante, texto escuro (contraste ≥7)
     f = lambda s: pg.evaluate("s=>parseFloat(getComputedStyle(document.querySelector(s)).fontSize)", s)
